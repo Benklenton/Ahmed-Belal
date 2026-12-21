@@ -4,16 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>أحمد بلال | مصمم جرافيك وطباعة وبراندينج</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body {
       background: #0d0f14;
       color: #f4f6fb;
@@ -23,7 +16,6 @@
       align-items: center;
       padding: 20px;
     }
-
     .card {
       width: 100%;
       max-width: 410px;
@@ -34,29 +26,88 @@
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
-
     .avatar {
       width: 96px;
       height: 96px;
       border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #3b82f6;
       margin: 0 auto 14px;
       background: #1f2532;
+      border: 3px solid #3b82f6;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.8rem;
       font-weight: 800;
       color: #60a5fa;
-      overflow: hidden;
     }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; }
+    .role { color: #94a3b8; font-size: 0.95rem; margin-bottom: 8px; }
+    .brand {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      font-weight: 600;
     }
+    .links { display: flex; flex-direction: column; gap: 12px; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .btn-primary { background: #3b82f6; color: #ffffff; }
+    .btn-whatsapp { background: #22c55e; color: #052e16; }
+    .btn-outline { background: #1f2532; color: #f4f6fb; border: 1px solid #2e3647; }
+    .footer { margin-top: 22px; font-size: 0.78rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="avatar">أب</div>
+    <h1>أحمد بلال</h1>
+    <p class="role">مصمم جرافيك وطباعة وبراندينج</p>
+    <span class="brand">مطبعة سرور • طنطا</span>
 
-    h1 {
+    <div class="links">
+      <a class="btn btn-primary" href="#" onclick="saveContact(); return false;">حفظ جهة الاتصال</a>
+      <a class="btn btn-whatsapp" href="https://wa.me/201021699718" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+      <a class="btn btn-outline" href="tel:+201021699718">اتصال مباشر</a>
+      <a class="btn btn-outline" href="mailto:ahmefbelal2@gmail.com">البريد الإلكتروني</a>
+    </div>
+
+    <div class="footer">NFC Digital Business Card</div>
+  </div>
+
+  <script>
+    function saveContact() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:بلال;أحمد;;;",
+        "FN:أحمد بلال",
+        "ORG:مطبعة سرور",
+        "TITLE:Graphic Designer",
+        "TEL;TYPE=CELL:+201021699718",
+        "EMAIL:ahmefbelal2@gmail.com",
+        "END:VCARD"
+      ].join("\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Ahmed_Belal.vcf";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
