@@ -9,9 +9,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #060608;
-      --card-bg: rgba(14, 14, 18, 0.84);
-      --card-border: rgba(255, 122, 0, 0.24);
+      --bg-dark: #050507;
+      --card-bg: rgba(13, 13, 17, 0.88);
+      --card-border: rgba(255, 122, 0, 0.28);
       --orange-glow: #ff7a00;
       --orange-bright: #ff9e2c;
       --orange-deep: #d9480f;
@@ -50,22 +50,22 @@
     .orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(105px);
-      opacity: 0.34;
+      filter: blur(110px);
+      opacity: 0.36;
       z-index: 0;
       pointer-events: none;
-      animation: floatOrb 11s ease-in-out infinite alternate;
+      animation: floatOrb 10s ease-in-out infinite alternate;
     }
     .orb-1 {
-      width: 340px;
-      height: 340px;
+      width: 360px;
+      height: 360px;
       background: var(--orange-glow);
       top: -90px;
       right: -90px;
     }
     .orb-2 {
-      width: 300px;
-      height: 300px;
+      width: 320px;
+      height: 320px;
       background: var(--orange-deep);
       bottom: -90px;
       left: -90px;
@@ -74,7 +74,7 @@
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(26px, -22px) scale(1.12); }
+      100% { transform: translate(32px, -28px) scale(1.14); }
     }
 
     .scene {
@@ -92,11 +92,11 @@
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--card-border);
       border-radius: 28px;
-      padding: 30px 24px 26px;
+      padding: 32px 24px 26px;
       box-shadow:
-        0 25px 75px rgba(0, 0, 0, 0.85),
-        0 0 38px rgba(255, 122, 0, 0.14),
-        inset 0 1px 0 rgba(255, 158, 44, 0.25);
+        0 25px 75px rgba(0, 0, 0, 0.88),
+        0 0 42px rgba(255, 122, 0, 0.16),
+        inset 0 1px 0 rgba(255, 158, 44, 0.28);
       transform-style: preserve-3d;
       transition: transform 0.18s ease-out, box-shadow 0.25s ease;
       overflow: hidden;
@@ -107,70 +107,39 @@
       inset: 0;
       background: radial-gradient(
         circle at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 138, 0, 0.18),
-        transparent 56%
+        rgba(255, 138, 0, 0.2),
+        transparent 58%
       );
       pointer-events: none;
       z-index: 3;
     }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 22px;
-      position: relative;
-      z-index: 4;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      background: rgba(255, 122, 0, 0.12);
-      border: 1px solid rgba(255, 122, 0, 0.35);
-      color: var(--orange-bright);
-      box-shadow: 0 0 18px rgba(255, 122, 0, 0.16);
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--orange-bright);
-      box-shadow: 0 0 12px var(--orange-glow);
-      animation: pulse 1.7s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.55; }
-    }
-
-    .ps-tool-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 122, 0, 0.12);
-      border: 1px solid rgba(255, 122, 0, 0.35);
-      color: var(--orange-bright);
-    }
-
     .avatar-wrap {
       position: relative;
-      width: 140px;
-      height: 140px;
+      width: 146px;
+      height: 146px;
       margin: 0 auto 20px;
       display: grid;
       place-items: center;
       z-index: 4;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 122, 0, 0.55);
+      animation: nfcPulseRing 2.6s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .pulse-ring:nth-child(2) {
+      animation-delay: 1.3s;
+    }
+
+    @keyframes nfcPulseRing {
+      0% { transform: scale(0.96); opacity: 0.85; }
+      100% { transform: scale(1.24); opacity: 0; }
     }
 
     .avatar-ring {
@@ -184,8 +153,8 @@
         #ff4d00,
         var(--orange-bright)
       );
-      box-shadow: 0 0 24px rgba(255, 122, 0, 0.45);
-      animation: spinRing 6s linear infinite;
+      box-shadow: 0 0 26px rgba(255, 122, 0, 0.5);
+      animation: spinRing 5.5s linear infinite;
       -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
       mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
     }
@@ -195,13 +164,15 @@
     }
 
     .avatar-wrap img {
-      width: 130px;
-      height: 130px;
+      width: 136px;
+      height: 136px;
       border-radius: 50%;
       object-fit: cover;
       object-position: center top;
       border: 3px solid #09090b;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+      position: relative;
+      z-index: 2;
     }
 
     .identity {
@@ -212,11 +183,11 @@
     }
 
     .name-ar {
-      font-size: 27px;
+      font-size: 28px;
       font-weight: 800;
       line-height: 1.3;
       color: #ffffff;
-      text-shadow: 0 0 22px rgba(255, 122, 0, 0.25);
+      text-shadow: 0 0 24px rgba(255, 122, 0, 0.28);
     }
 
     .name-en {
@@ -224,7 +195,7 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--orange-bright);
-      letter-spacing: 1px;
+      letter-spacing: 1.1px;
       margin-top: 3px;
     }
 
@@ -235,8 +206,8 @@
       border-radius: 12px;
       font-size: 13px;
       font-weight: 700;
-      background: rgba(255, 122, 0, 0.12);
-      border: 1px solid rgba(255, 122, 0, 0.32);
+      background: rgba(255, 122, 0, 0.13);
+      border: 1px solid rgba(255, 122, 0, 0.35);
       color: #ffedd5;
     }
 
@@ -245,8 +216,8 @@
       font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
       font-size: 13px;
       font-weight: 800;
-      color: var(--orange-glow);
-      text-shadow: 0 0 14px rgba(255, 122, 0, 0.35);
+      color: var(--orange-bright);
+      text-shadow: 0 0 14px rgba(255, 122, 0, 0.4);
     }
 
     .contact-list {
@@ -266,7 +237,7 @@
       padding: 12px 14px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 122, 0, 0.16);
+      border: 1px solid rgba(255, 122, 0, 0.18);
       text-decoration: none;
       color: var(--text-main);
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
@@ -274,9 +245,9 @@
 
     .contact-item:hover {
       transform: translateY(-2px);
-      background: rgba(255, 122, 0, 0.08);
-      border-color: rgba(255, 122, 0, 0.55);
-      box-shadow: 0 0 20px rgba(255, 122, 0, 0.14);
+      background: rgba(255, 122, 0, 0.09);
+      border-color: rgba(255, 122, 0, 0.6);
+      box-shadow: 0 0 22px rgba(255, 122, 0, 0.16);
     }
 
     .contact-meta {
@@ -292,8 +263,8 @@
       border-radius: 12px;
       display: grid;
       place-items: center;
-      background: rgba(255, 122, 0, 0.12);
-      border: 1px solid rgba(255, 122, 0, 0.28);
+      background: rgba(255, 122, 0, 0.13);
+      border: 1px solid rgba(255, 122, 0, 0.3);
       color: var(--orange-bright);
       flex-shrink: 0;
     }
@@ -324,8 +295,8 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: rgba(255, 122, 0, 0.12);
-      border: 1px solid rgba(255, 122, 0, 0.32);
+      background: rgba(255, 122, 0, 0.13);
+      border: 1px solid rgba(255, 122, 0, 0.35);
       color: var(--orange-bright);
       border-radius: 10px;
       padding: 6px 10px;
@@ -372,24 +343,24 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--orange-bright), var(--orange-glow));
       color: #060608;
-      box-shadow: 0 8px 26px rgba(255, 122, 0, 0.35);
+      box-shadow: 0 8px 26px rgba(255, 122, 0, 0.38);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(255, 122, 0, 0.55);
+      box-shadow: 0 12px 32px rgba(255, 122, 0, 0.58);
     }
 
     .btn-secondary {
-      background: rgba(255, 122, 0, 0.08);
+      background: rgba(255, 122, 0, 0.09);
       color: var(--orange-bright);
-      border: 1px solid rgba(255, 122, 0, 0.34);
+      border: 1px solid rgba(255, 122, 0, 0.36);
     }
 
     .btn-secondary:hover {
       transform: translateY(-2px);
-      background: rgba(255, 122, 0, 0.16);
-      box-shadow: 0 0 20px rgba(255, 122, 0, 0.22);
+      background: rgba(255, 122, 0, 0.18);
+      box-shadow: 0 0 20px rgba(255, 122, 0, 0.24);
     }
 
     .toast {
@@ -426,23 +397,11 @@
     <div class="nfc-card" id="card">
       <div class="glare" id="glare"></div>
 
-      <div class="top-bar">
-        <span class="badge">
-          <span class="pulse-dot"></span>
-          DIGITAL NFC CARD
-        </span>
-        <!-- أيقونة أداة التحديد/التحريك المستوحاة من الفوتوشوب -->
-        <span class="ps-tool-badge" title="Photoshop Tool • Move & Selection">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 3l14 9-7 2-3 7-4-18z"/>
-          </svg>
-        </span>
-      </div>
-
       <div class="avatar-wrap">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
         <div class="avatar-ring"></div>
-        <!-- احفظ الصورة البرتقالية السوداء باسم avatar.png بجوار ملف index.html -->
-        <img src="avatar.png" alt="أحمد بلال - Ahmed Belal" />
+        <img id="profile-img" src="avatar.png" alt="أحمد بلال - Ahmed Belal" />
       </div>
 
       <div class="identity">
@@ -453,7 +412,6 @@
       </div>
 
       <div class="contact-list">
-        <!-- أداة قلم الحبر Pen Tool للهاتف -->
         <a class="contact-item" href="tel:01021699718">
           <div class="contact-meta">
             <div class="icon-box" title="Pen Tool">
@@ -478,7 +436,6 @@
           </button>
         </a>
 
-        <!-- أداة القطارة Eyedropper للبريد الإلكتروني -->
         <a class="contact-item" href="mailto:Ahmefbelal2@gmail.com">
           <div class="contact-meta">
             <div class="icon-box" title="Eyedropper Tool">
@@ -503,7 +460,6 @@
           </button>
         </a>
 
-        <!-- أداة القص Crop Tool للوكيشن -->
         <a class="contact-item" href="https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8" target="_blank" rel="noopener noreferrer">
           <div class="contact-meta">
             <div class="icon-box" title="Crop Tool">
@@ -528,7 +484,6 @@
       </div>
 
       <div class="actions">
-        <!-- أداة الفرشاة Brush لحفظ جهة الاتصال -->
         <button type="button" class="btn-primary" onclick="downloadVCard()">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 2l4 4-10 10H8v-4L18 2z"/>
@@ -537,7 +492,6 @@
           حفظ جهة الاتصال
         </button>
 
-        <!-- أداة العصا السحرية Magic Wand للواتساب -->
         <a class="btn-secondary" href="https://wa.me/201021699718" target="_blank" rel="noopener noreferrer">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M15 4V2"/>
@@ -558,145 +512,5 @@
   <div class="toast" id="toast">تم النسخ</div>
 
   <script>
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let width, height, particles;
-    const pointer = { x: null, y: null };
-
-    function resizeCanvas() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      const count = Math.min(70, Math.floor((width * height) / 17000));
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.72,
-        vy: (Math.random() - 0.5) * 0.72,
-        r: Math.random() * 2.5 + 1.2,
-        light: 50 + Math.floor(Math.random() * 18)
-      }));
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('mousemove', (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-    });
-    window.addEventListener('mouseleave', () => {
-      pointer.x = null;
-      pointer.y = null;
-    });
-
-    function animateBg() {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-
-        if (pointer.x !== null && pointer.y !== null) {
-          const dx = pointer.x - p.x;
-          const dy = pointer.y - p.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 135) {
-            p.x -= dx * 0.012;
-            p.y -= dy * 0.012;
-          }
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(28, 100%, ${p.light}%, 0.85)`;
-        ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 120) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(255, 122, 0, ${(1 - d / 120) * 0.22})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-      }
-
-      requestAnimationFrame(animateBg);
-    }
-
-    resizeCanvas();
-    animateBg();
-
-    const card = document.getElementById('card');
-    const glare = document.getElementById('glare');
-
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateY = ((x - centerX) / centerX) * 8;
-      const rotateX = -((y - centerY) / centerY) * 8;
-
-      card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-      glare.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
-      glare.style.setProperty('--my', `${(y / rect.height) * 100}%`);
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'rotateX(0deg) rotateY(0deg)';
-    });
-
-    const toast = document.getElementById('toast');
-    let toastTimer;
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-    }
-
-    function copyText(event, text, msg) {
-      event.preventDefault();
-      event.stopPropagation();
-      navigator.clipboard.writeText(text).then(() => showToast(msg));
-    }
-
-    function downloadVCard() {
-      const vcard = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        'N:Belal;Ahmed;;;',
-        'FN:Ahmed Belal - أحمد بلال',
-        'ORG:Waves Printing',
-        'TITLE:مصمم جرافيك - Graphic Designer',
-        'TEL;TYPE=CELL,VOICE:01021699718',
-        'EMAIL;TYPE=PREF,INTERNET:Ahmefbelal2@gmail.com',
-        'URL:https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8',
-        'NOTE:Waves Printing - https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8',
-        'END:VCARD'
-      ].join('\n');
-
-      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'Ahmed-Belal-Waves-Printing.vcf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showToast('تم تحميل ملف جهة الاتصال');
-    }
-  </script>
-</body>
-</html>
+    // استخدام الصورة البرتقالية السوداء المرفقة تلقائياً أو الاحتياط بـ avatar.png
+    const fallbackAvatar = "
