@@ -88,7 +88,7 @@
       100% { transform: translate(30px, 25px) scale(1.15); }
     }
 
-    /* Floating Photoshop Tools Canvas */
+    /* Interactive Particles Canvas */
     #ps-canvas {
       position: fixed;
       inset: 0;
@@ -96,7 +96,7 @@
       pointer-events: none;
     }
 
-    /* Floating Ps Tool Badges */
+    /* Floating Design Tool Elements */
     .floating-tools {
       position: fixed;
       inset: 0;
@@ -155,7 +155,7 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Subtle Photoshop Bounding Box Corners */
+    /* Subtle Bounding Box Corners */
     .card::before, .card::after {
       content: '';
       position: absolute;
@@ -176,39 +176,43 @@
       border-width: 0 0 2px 2px;
     }
 
-    /* Sound Toggle Button */
+    /* Mute / Sound Toggle Button */
     .sound-btn {
       position: absolute;
       top: 16px;
       left: 16px;
-      background: rgba(255, 106, 0, 0.12);
-      border: 1px solid rgba(255, 106, 0, 0.35);
-      color: var(--text);
+      background: var(--orange);
+      border: 1px solid rgba(255, 106, 0, 0.5);
+      color: #09090b;
       padding: 6px 12px;
       border-radius: 99px;
       font-size: 12px;
+      font-weight: 800;
       font-family: 'Cairo', sans-serif;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 0 0 15px var(--orange-glow);
       transition: all 0.25s ease;
     }
-    .sound-btn:hover, .sound-btn.active {
-      background: var(--orange);
-      color: #000;
-      font-weight: 700;
-      box-shadow: 0 0 15px var(--orange-glow);
+    .sound-btn.muted {
+      background: rgba(255, 106, 0, 0.12);
+      border-color: rgba(255, 106, 0, 0.35);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: none;
     }
     .sound-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--orange);
+      background: #09090b;
       animation: pulseDot 1.4s infinite;
     }
-    .sound-btn.active .sound-dot {
-      background: #000;
+    .sound-btn.muted .sound-dot {
+      background: var(--muted);
+      animation: none;
     }
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
@@ -261,27 +265,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-
-    /* Ps Badge on Avatar */
-    .ps-badge {
-      position: absolute;
-      bottom: 2px;
-      right: 4px;
-      background: #001e36;
-      border: 2px solid #31a8ff;
-      color: #31a8ff;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      font-size: 13px;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 12px rgba(49, 168, 255, 0.55);
-      z-index: 2;
     }
 
     /* Typography */
@@ -470,13 +453,13 @@
   <div class="orb orb-2"></div>
   <canvas id="ps-canvas"></canvas>
 
-  <!-- Floating Photoshop Tool Elements -->
+  <!-- Floating Design Elements -->
   <div class="floating-tools" id="floatingTools"></div>
 
   <main class="card">
-    <button class="sound-btn" id="soundToggle" type="button" onclick="toggleAmbient()">
+    <button class="sound-btn" id="soundToggle" type="button" onclick="toggleMute(event)">
       <span class="sound-dot"></span>
-      <span id="soundLabel">تشغيل الصوت</span>
+      <span id="soundLabel">كتم الصوت</span>
     </button>
 
     <div class="avatar-wrap">
@@ -486,7 +469,6 @@
         <!-- <img src="photo.jpg" alt="Ahmed Belal"> -->
         <span>AB</span>
       </div>
-      <div class="ps-badge">Ps</div>
     </div>
 
     <h1>أحمد بلال</h1>
@@ -552,10 +534,10 @@
   <div class="toast" id="toast">تم تجهيز ملف جهة الاتصال ✅</div>
 
   <script>
-    // 1. Floating Photoshop Tool Chips
-    const tools = ['Ps', 'Ai', 'T', '✎', '⌘', '⬚', '◈', '⊞', '✂', 'CMYK', 'RGB', '300dpi'];
+    // 1. Floating Design Tool Chips (without Photoshop badge)
+    const tools = ['Ai', 'T', '✎', '⌘', '⬚', '◈', '⊞', '✂', 'CMYK', 'RGB', '300dpi', '✦'];
     const container = document.getElementById('floatingTools');
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 15; i++) {
       const el = document.createElement('div');
       el.className = 'tool-chip';
       const size = Math.random() * 24 + 34;
@@ -620,79 +602,148 @@
     }
     animate();
 
-    // 3. Web Audio API (Stylish Click & Ambient Synth Sound)
+    // 3. Sleek Autoplay Ambient Sound + Mute Button
     let audioCtx = null;
-    let ambientPlaying = false;
+    let isMuted = false;
+    let ambientStarted = false;
     let masterGain = null;
-    let oscs = [];
+    let pulseTimer = null;
 
-    function initAudio() {
+    function createSleekAmbient() {
       if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx.state === 'suspended') {
+        return audioCtx.resume();
+      }
+      return Promise.resolve();
+    }
+
+    function startAmbientSound() {
+      if (ambientStarted || isMuted) return;
+      createSleekAmbient().then(() => {
+        if (!audioCtx || audioCtx.state !== 'running' || ambientStarted || isMuted) return;
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        masterGain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 1.4);
+        masterGain.connect(audioCtx.destination);
+
+        // Sleek modern ambient chord (Fmaj7#11 / warm studio pad)
+        const padFreqs = [87.31, 130.81, 174.61, 220.00, 261.63];
+        padFreqs.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const subGain = audioCtx.createGain();
+          const filter = audioCtx.createBiquadFilter();
+
+          osc.type = i === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          osc.detune.setValueAtTime((i - 2) * 4.5, audioCtx.currentTime);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(520, audioCtx.currentTime);
+
+          subGain.gain.setValueAtTime(i === 0 ? 0.45 : 0.16, audioCtx.currentTime);
+
+          osc.connect(filter);
+          filter.connect(subGain);
+          subGain.connect(masterGain);
+          osc.start();
+        });
+
+        // Subtle soft rhythmic shimmer every 3.2s
+        pulseTimer = setInterval(() => {
+          if (!audioCtx || audioCtx.state !== 'running' || isMuted || !masterGain) return;
+          const chime = audioCtx.createOscillator();
+          const chimeGain = audioCtx.createGain();
+          const notes = [440, 523.25, 659.25, 587.33];
+          const note = notes[Math.floor(Math.random() * notes.length)];
+
+          chime.type = 'sine';
+          chime.frequency.setValueAtTime(note, audioCtx.currentTime);
+
+          chimeGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          chimeGain.gain.exponentialRampToValueAtTime(0.018, audioCtx.currentTime + 0.15);
+          chimeGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+
+          chime.connect(chimeGain);
+          chimeGain.connect(masterGain);
+          chime.start();
+          chime.stop(audioCtx.currentTime + 1.45);
+        }, 3200);
+
+        ambientStarted = true;
+        updateMuteUI();
+      }).catch(() => {});
+    }
+
+    function updateMuteUI() {
+      const btn = document.getElementById('soundToggle');
+      const label = document.getElementById('soundLabel');
+      if (isMuted) {
+        btn.classList.add('muted');
+        label.textContent = 'تشغيل الصوت';
+      } else {
+        btn.classList.remove('muted');
+        label.textContent = 'كتم الصوت';
+      }
+    }
+
+    function toggleMute(e) {
+      if (e) e.stopPropagation();
+      isMuted = !isMuted;
+      updateMuteUI();
+
+      if (isMuted) {
+        if (masterGain && audioCtx) {
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.setValueAtTime(masterGain.gain.value || 0.01, audioCtx.currentTime);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
+        }
+      } else {
+        if (!ambientStarted) {
+          startAmbientSound();
+        } else if (masterGain && audioCtx) {
+          createSleekAmbient().then(() => {
+            masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+            masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            masterGain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.6);
+          });
+        }
+        playClick();
+      }
     }
 
     function playClick() {
-      try {
-        initAudio();
+      if (isMuted) return;
+      createSleekAmbient().then(() => {
+        if (!audioCtx || audioCtx.state !== 'running') return;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.08);
-        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+        osc.frequency.setValueAtTime(560, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(210, audioCtx.currentTime + 0.075);
+        gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.085);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.09);
-      } catch (e) {}
+        osc.stop(audioCtx.currentTime + 0.085);
+      }).catch(() => {});
     }
 
-    function toggleAmbient() {
-      initAudio();
-      playClick();
-      const btn = document.getElementById('soundToggle');
-      const label = document.getElementById('soundLabel');
+    // Attempt autoplay immediately on load + unlock seamlessly on first touch/click if browser blocks autoplay
+    window.addEventListener('DOMContentLoaded', () => {
+      startAmbientSound();
+    });
 
-      if (!ambientPlaying) {
-        masterGain = audioCtx.createGain();
-        masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        masterGain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 1.2);
-        masterGain.connect(audioCtx.destination);
-
-        // Warm futuristic chord (A minor 9 vibe)
-        const freqs = [110, 164.81, 220, 261.63];
-        oscs = freqs.map((f, idx) => {
-          const osc = audioCtx.createOscillator();
-          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-          osc.frequency.value = f;
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.value = 420;
-          osc.connect(filter);
-          filter.connect(masterGain);
-          osc.start();
-          return osc;
-        });
-
-        ambientPlaying = true;
-        btn.classList.add('active');
-        label.textContent = 'الصوت يعمل';
-      } else {
-        if (masterGain) {
-          masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
-          setTimeout(() => {
-            oscs.forEach(o => { try { o.stop(); } catch (e) {} });
-            oscs = [];
-          }, 450);
-        }
-        ambientPlaying = false;
-        btn.classList.remove('active');
-        label.textContent = 'تشغيل الصوت';
+    const unlockOnInteraction = () => {
+      if (!isMuted) {
+        startAmbientSound();
       }
-    }
+    };
+    window.addEventListener('pointerdown', unlockOnInteraction, { once: true });
+    window.addEventListener('keydown', unlockOnInteraction, { once: true });
 
     // 4. Save Contact (vCard Download)
     function saveVCard() {
