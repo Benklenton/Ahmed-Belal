@@ -51,7 +51,7 @@
       position: fixed;
       border-radius: 50%;
       filter: blur(115px);
-      opacity: 0.42;
+      opacity: 0.4;
       z-index: 0;
       pointer-events: none;
       animation: floatOrb 9s ease-in-out infinite alternate;
@@ -75,6 +75,69 @@
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
       100% { transform: translate(38px, -32px) scale(1.16); }
+    }
+
+    /* زر صوت الخلفية الشيك */
+    .sound-toggle {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(15, 15, 20, 0.85);
+      border: 1px solid rgba(255, 122, 0, 0.4);
+      color: var(--orange-bright);
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 20px rgba(255, 122, 0, 0.18);
+      transition: all 0.2s ease;
+    }
+
+    .sound-toggle:hover {
+      background: rgba(255, 122, 0, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .sound-toggle.playing {
+      background: rgba(255, 122, 0, 0.2);
+      box-shadow: 0 0 24px rgba(255, 122, 0, 0.4);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--orange-bright);
+      transition: height 0.2s ease;
+    }
+
+    .sound-toggle.playing .eq-bars span:nth-child(1) {
+      animation: eqAnim 0.8s ease-in-out infinite;
+    }
+    .sound-toggle.playing .eq-bars span:nth-child(2) {
+      animation: eqAnim 0.65s ease-in-out infinite 0.15s;
+    }
+    .sound-toggle.playing .eq-bars span:nth-child(3) {
+      animation: eqAnim 0.9s ease-in-out infinite 0.3s;
+    }
+
+    @keyframes eqAnim {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
     }
 
     .scene {
@@ -394,6 +457,14 @@
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
 
+  <!-- زر تشغيل/إيقاف موسيقى الخلفية الهادئة -->
+  <button type="button" class="sound-toggle" id="soundBtn" onclick="toggleAmbientSound()">
+    <span class="eq-bars">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="soundLabel">صوت الخلفية</span>
+  </button>
+
   <div class="scene">
     <div class="nfc-card" id="card">
       <div class="glare" id="glare"></div>
@@ -402,7 +473,7 @@
         <div class="pulse-ring"></div>
         <div class="pulse-ring"></div>
         <div class="avatar-ring"></div>
-        <!-- ضع صورتك الشخصية باسم avatar.png في نفس فولدر index.html أو استبدل المسار برابط صورتك المباشر -->
+        <!-- احفظ الصورة المرفقة باسم avatar.png في نفس فولدر index.html -->
         <img id="profile-img" src="avatar.png" alt="أحمد بلال - Ahmed Belal" />
       </div>
 
@@ -514,6 +585,92 @@
   <div class="toast" id="toast">تم النسخ</div>
 
   <script>
+    // صوت خلفية إلكتروني هادئ ومريح (Web Audio API بدون ملفات خارجية)
+    let audioCtx = null;
+    let ambientInterval = null;
+    let isSoundPlaying = false;
+    const soundBtn = document.getElementById("soundBtn");
+    const soundLabel = document.getElementById("soundLabel");
+
+    function playSoftPad(freq, duration, peakGain = 0.035) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const subOsc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+
+      subOsc.type = "sine";
+      subOsc.frequency.setValueAtTime(freq * 0.5, now);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(750, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.45);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(filter);
+      subOsc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      subOsc.start(now);
+      osc.stop(now + duration + 0.05);
+      subOsc.stop(now + duration + 0.05);
+    }
+
+    function toggleAmbientSound() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      if (!isSoundPlaying) {
+        isSoundPlaying = true;
+        soundBtn.classList.add("playing");
+        soundLabel.textContent = "الصوت يعمل";
+
+        // نغمات هادئة متناغمة في الخلفية
+        const chords = [
+          [220, 277.18, 329.63], // A minor warm
+          [196, 246.94, 293.66], // G major warm
+          [174.61, 220, 261.63], // F major warm
+          [164.81, 246.94, 329.63] // E ambient
+        ];
+        let step = 0;
+
+        const triggerChord = () => {
+          const chord = chords[step % chords.length];
+          chord.forEach((f, idx) => {
+            setTimeout(() => {
+              if (isSoundPlaying) playSoftPad(f, 3.8, 0.022);
+            }, idx * 140);
+          });
+          step++;
+        };
+
+        triggerChord();
+        ambientInterval = setInterval(triggerChord, 3200);
+      } else {
+        isSoundPlaying = false;
+        soundBtn.classList.remove("playing");
+        soundLabel.textContent = "صوت الخلفية";
+        if (ambientInterval) {
+          clearInterval(ambientInterval);
+          ambientInterval = null;
+        }
+      }
+    }
+
+    // خلفية متحركة واضحة: موجات ضوئية برتقالية + أيقونات أدوات الفوتوشوب العائمة
     const canvas = document.getElementById("bg-canvas");
     const ctx = canvas.getContext("2d");
     let width, height, items, tick = 0;
@@ -663,6 +820,7 @@
     resizeCanvas();
     animateBg();
 
+    // حركة ميل ثلاثية الأبعاد ولمعان على الكارت
     const card = document.getElementById("card");
     const glare = document.getElementById("glare");
 
