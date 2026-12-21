@@ -10,10 +10,10 @@
   <style>
     :root {
       --bg-dark: #050507;
-      --card-bg: rgba(13, 13, 17, 0.88);
-      --card-border: rgba(255, 122, 0, 0.28);
+      --card-bg: rgba(14, 14, 19, 0.88);
+      --card-border: rgba(255, 122, 0, 0.34);
       --orange-glow: #ff7a00;
-      --orange-bright: #ff9e2c;
+      --orange-bright: #ffa426;
       --orange-deep: #d9480f;
       --text-main: #f8fafc;
       --text-muted: #a1a1aa;
@@ -50,22 +50,22 @@
     .orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.36;
+      filter: blur(115px);
+      opacity: 0.42;
       z-index: 0;
       pointer-events: none;
-      animation: floatOrb 10s ease-in-out infinite alternate;
+      animation: floatOrb 9s ease-in-out infinite alternate;
     }
     .orb-1 {
-      width: 360px;
-      height: 360px;
+      width: 380px;
+      height: 380px;
       background: var(--orange-glow);
       top: -90px;
       right: -90px;
     }
     .orb-2 {
-      width: 320px;
-      height: 320px;
+      width: 340px;
+      height: 340px;
       background: var(--orange-deep);
       bottom: -90px;
       left: -90px;
@@ -74,7 +74,7 @@
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(32px, -28px) scale(1.14); }
+      100% { transform: translate(38px, -32px) scale(1.16); }
     }
 
     .scene {
@@ -94,9 +94,9 @@
       border-radius: 28px;
       padding: 32px 24px 26px;
       box-shadow:
-        0 25px 75px rgba(0, 0, 0, 0.88),
-        0 0 42px rgba(255, 122, 0, 0.16),
-        inset 0 1px 0 rgba(255, 158, 44, 0.28);
+        0 25px 80px rgba(0, 0, 0, 0.9),
+        0 0 48px rgba(255, 122, 0, 0.2),
+        inset 0 1px 0 rgba(255, 164, 38, 0.32);
       transform-style: preserve-3d;
       transition: transform 0.18s ease-out, box-shadow 0.25s ease;
       overflow: hidden;
@@ -107,7 +107,7 @@
       inset: 0;
       background: radial-gradient(
         circle at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 138, 0, 0.2),
+        rgba(255, 145, 0, 0.22),
         transparent 58%
       );
       pointer-events: none;
@@ -116,8 +116,8 @@
 
     .avatar-wrap {
       position: relative;
-      width: 146px;
-      height: 146px;
+      width: 150px;
+      height: 150px;
       margin: 0 auto 20px;
       display: grid;
       place-items: center;
@@ -128,18 +128,18 @@
       position: absolute;
       inset: -6px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 122, 0, 0.55);
-      animation: nfcPulseRing 2.6s ease-out infinite;
+      border: 2px solid rgba(255, 138, 0, 0.65);
+      animation: nfcPulseRing 2.4s ease-out infinite;
       pointer-events: none;
     }
 
     .pulse-ring:nth-child(2) {
-      animation-delay: 1.3s;
+      animation-delay: 1.2s;
     }
 
     @keyframes nfcPulseRing {
-      0% { transform: scale(0.96); opacity: 0.85; }
-      100% { transform: scale(1.24); opacity: 0; }
+      0% { transform: scale(0.96); opacity: 0.9; }
+      100% { transform: scale(1.28); opacity: 0; }
     }
 
     .avatar-ring {
@@ -150,11 +150,11 @@
         from 0deg,
         var(--orange-bright),
         var(--orange-glow),
-        #ff4d00,
+        #ff4500,
         var(--orange-bright)
       );
-      box-shadow: 0 0 26px rgba(255, 122, 0, 0.5);
-      animation: spinRing 5.5s linear infinite;
+      box-shadow: 0 0 28px rgba(255, 122, 0, 0.6);
+      animation: spinRing 5s linear infinite;
       -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
       mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
     }
@@ -164,15 +164,16 @@
     }
 
     .avatar-wrap img {
-      width: 136px;
-      height: 136px;
+      width: 140px;
+      height: 140px;
       border-radius: 50%;
       object-fit: cover;
       object-position: center top;
       border: 3px solid #09090b;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
       position: relative;
       z-index: 2;
+      background: #141419;
     }
 
     .identity {
@@ -187,7 +188,7 @@
       font-weight: 800;
       line-height: 1.3;
       color: #ffffff;
-      text-shadow: 0 0 24px rgba(255, 122, 0, 0.28);
+      text-shadow: 0 0 24px rgba(255, 122, 0, 0.32);
     }
 
     .name-en {
@@ -206,8 +207,8 @@
       border-radius: 12px;
       font-size: 13px;
       font-weight: 700;
-      background: rgba(255, 122, 0, 0.13);
-      border: 1px solid rgba(255, 122, 0, 0.35);
+      background: rgba(255, 122, 0, 0.14);
+      border: 1px solid rgba(255, 122, 0, 0.38);
       color: #ffedd5;
     }
 
@@ -217,7 +218,7 @@
       font-size: 13px;
       font-weight: 800;
       color: var(--orange-bright);
-      text-shadow: 0 0 14px rgba(255, 122, 0, 0.4);
+      text-shadow: 0 0 16px rgba(255, 122, 0, 0.45);
     }
 
     .contact-list {
@@ -237,7 +238,7 @@
       padding: 12px 14px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 122, 0, 0.18);
+      border: 1px solid rgba(255, 122, 0, 0.2);
       text-decoration: none;
       color: var(--text-main);
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
@@ -245,9 +246,9 @@
 
     .contact-item:hover {
       transform: translateY(-2px);
-      background: rgba(255, 122, 0, 0.09);
-      border-color: rgba(255, 122, 0, 0.6);
-      box-shadow: 0 0 22px rgba(255, 122, 0, 0.16);
+      background: rgba(255, 122, 0, 0.1);
+      border-color: rgba(255, 138, 0, 0.65);
+      box-shadow: 0 0 22px rgba(255, 122, 0, 0.18);
     }
 
     .contact-meta {
@@ -263,8 +264,8 @@
       border-radius: 12px;
       display: grid;
       place-items: center;
-      background: rgba(255, 122, 0, 0.13);
-      border: 1px solid rgba(255, 122, 0, 0.3);
+      background: rgba(255, 122, 0, 0.14);
+      border: 1px solid rgba(255, 122, 0, 0.34);
       color: var(--orange-bright);
       flex-shrink: 0;
     }
@@ -295,8 +296,8 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: rgba(255, 122, 0, 0.13);
-      border: 1px solid rgba(255, 122, 0, 0.35);
+      background: rgba(255, 122, 0, 0.14);
+      border: 1px solid rgba(255, 122, 0, 0.38);
       color: var(--orange-bright);
       border-radius: 10px;
       padding: 6px 10px;
@@ -312,7 +313,7 @@
       background: var(--orange-glow);
       color: #060608;
       border-color: var(--orange-bright);
-      box-shadow: 0 0 14px rgba(255, 122, 0, 0.45);
+      box-shadow: 0 0 16px rgba(255, 122, 0, 0.5);
     }
 
     .actions {
@@ -343,24 +344,24 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--orange-bright), var(--orange-glow));
       color: #060608;
-      box-shadow: 0 8px 26px rgba(255, 122, 0, 0.38);
+      box-shadow: 0 8px 28px rgba(255, 122, 0, 0.42);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(255, 122, 0, 0.58);
+      box-shadow: 0 12px 34px rgba(255, 122, 0, 0.62);
     }
 
     .btn-secondary {
-      background: rgba(255, 122, 0, 0.09);
+      background: rgba(255, 122, 0, 0.1);
       color: var(--orange-bright);
-      border: 1px solid rgba(255, 122, 0, 0.36);
+      border: 1px solid rgba(255, 122, 0, 0.38);
     }
 
     .btn-secondary:hover {
       transform: translateY(-2px);
       background: rgba(255, 122, 0, 0.18);
-      box-shadow: 0 0 20px rgba(255, 122, 0, 0.24);
+      box-shadow: 0 0 22px rgba(255, 122, 0, 0.26);
     }
 
     .toast {
@@ -371,7 +372,7 @@
       background: #111115;
       color: var(--orange-bright);
       border: 1px solid rgba(255, 122, 0, 0.55);
-      box-shadow: 0 0 24px rgba(255, 122, 0, 0.3);
+      box-shadow: 0 0 24px rgba(255, 122, 0, 0.35);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
@@ -401,6 +402,7 @@
         <div class="pulse-ring"></div>
         <div class="pulse-ring"></div>
         <div class="avatar-ring"></div>
+        <!-- ضع صورتك الشخصية باسم avatar.png في نفس فولدر index.html أو استبدل المسار برابط صورتك المباشر -->
         <img id="profile-img" src="avatar.png" alt="أحمد بلال - Ahmed Belal" />
       </div>
 
@@ -512,5 +514,219 @@
   <div class="toast" id="toast">تم النسخ</div>
 
   <script>
-    // استخدام الصورة البرتقالية السوداء المرفقة تلقائياً أو الاحتياط بـ avatar.png
-    const fallbackAvatar = "
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+    let width, height, items, tick = 0;
+    const pointer = { x: null, y: null };
+    const toolTypes = ["pen", "crop", "wand", "marquee", "eyedropper", "brush"];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(28, Math.max(14, Math.floor((width * height) / 48000)));
+      items = Array.from({ length: count }, (_, idx) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 1.15,
+        vy: (Math.random() - 0.5) * 1.15,
+        size: 18 + Math.random() * 14,
+        angle: (Math.random() - 0.5) * 0.6,
+        spin: (Math.random() - 0.5) * 0.012,
+        alpha: 0.36 + Math.random() * 0.38,
+        tool: toolTypes[idx % toolTypes.length]
+      }));
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("mousemove", (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    });
+    window.addEventListener("mouseleave", () => {
+      pointer.x = null;
+      pointer.y = null;
+    });
+
+    function drawTool(item) {
+      ctx.save();
+      ctx.translate(item.x, item.y);
+      ctx.rotate(item.angle);
+      ctx.strokeStyle = `rgba(255, 148, 20, ${item.alpha})`;
+      ctx.fillStyle = `rgba(255, 168, 46, ${item.alpha * 0.9})`;
+      ctx.lineWidth = 1.75;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      const s = item.size * 0.5;
+      if (item.tool === "pen") {
+        ctx.beginPath();
+        ctx.moveTo(0, -s);
+        ctx.lineTo(s * 0.7, s * 0.35);
+        ctx.lineTo(0, s);
+        ctx.lineTo(-s * 0.7, s * 0.35);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, -s * 0.1, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (item.tool === "crop") {
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.5, -s);
+        ctx.lineTo(-s * 0.5, s * 0.5);
+        ctx.lineTo(s, s * 0.5);
+        ctx.moveTo(s * 0.5, s);
+        ctx.lineTo(s * 0.5, -s * 0.5);
+        ctx.lineTo(-s, -s * 0.5);
+        ctx.stroke();
+      } else if (item.tool === "wand") {
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.8, s * 0.8);
+        ctx.lineTo(s * 0.7, -s * 0.7);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(s * 0.75, -s * 0.75, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (item.tool === "marquee") {
+        ctx.setLineDash([4, 3]);
+        ctx.strokeRect(-s * 0.8, -s * 0.8, s * 1.6, s * 1.6);
+        ctx.setLineDash([]);
+      } else if (item.tool === "eyedropper") {
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.7, s * 0.7);
+        ctx.lineTo(s * 0.6, -s * 0.6);
+        ctx.moveTo(s * 0.35, -s * 0.85);
+        ctx.lineTo(s * 0.85, -s * 0.35);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.8, s * 0.7);
+        ctx.lineTo(s * 0.6, -s * 0.7);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(-s * 0.85, s * 0.75, 3.6, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function drawWaves() {
+      tick += 0.024;
+      for (let w = 0; w < 3; w++) {
+        ctx.beginPath();
+        const baseY = height * (0.24 + w * 0.26);
+        for (let x = 0; x <= width; x += 16) {
+          const y =
+            baseY +
+            Math.sin(x * 0.005 + tick + w * 1.5) * (30 + w * 10) +
+            Math.cos(x * 0.0025 - tick * 0.8) * 14;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(255, 130, 0, ${0.16 - w * 0.03})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+    }
+
+    function animateBg() {
+      ctx.clearRect(0, 0, width, height);
+      drawWaves();
+
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        it.x += it.vx;
+        it.y += it.vy;
+        it.angle += it.spin;
+
+        if (it.x < -30) it.x = width + 30;
+        if (it.x > width + 30) it.x = -30;
+        if (it.y < -30) it.y = height + 30;
+        if (it.y > height + 30) it.y = -30;
+
+        if (pointer.x !== null && pointer.y !== null) {
+          const dx = pointer.x - it.x;
+          const dy = pointer.y - it.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 160) {
+            it.x -= dx * 0.016;
+            it.y -= dy * 0.016;
+          }
+        }
+
+        drawTool(it);
+      }
+
+      requestAnimationFrame(animateBg);
+    }
+
+    resizeCanvas();
+    animateBg();
+
+    const card = document.getElementById("card");
+    const glare = document.getElementById("glare");
+
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateY = ((x - centerX) / centerX) * 9.5;
+      const rotateX = -((y - centerY) / centerY) * 9.5;
+
+      card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+      glare.style.setProperty("--mx", `${(x / rect.width) * 100}%`);
+      glare.style.setProperty("--my", `${(y / rect.height) * 100}%`);
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function copyText(event, text, msg) {
+      event.preventDefault();
+      event.stopPropagation();
+      navigator.clipboard.writeText(text).then(() => showToast(msg));
+    }
+
+    function downloadVCard() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Belal;Ahmed;;;",
+        "FN:Ahmed Belal - أحمد بلال",
+        "ORG:Waves Printing",
+        "TITLE:مصمم جرافيك - Graphic Designer",
+        "TEL;TYPE=CELL,VOICE:01021699718",
+        "EMAIL;TYPE=PREF,INTERNET:Ahmefbelal2@gmail.com",
+        "URL:https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8",
+        "NOTE:Waves Printing - https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8",
+        "END:VCARD"
+      ].join("\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Ahmed-Belal-Waves-Printing.vcf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("تم تحميل ملف جهة الاتصال");
+    }
+  </script>
+</body>
+</html>
