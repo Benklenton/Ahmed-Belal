@@ -3,20 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أحمد بلال | مصمم جرافيك - Waves Printing</title>
+  <title>أحمد بلال — بطاقة NFC الذكية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Theme tokens & compact spacing variables */
     :root {
-      --bg-dark: #070709;
-      --card-bg: rgba(16, 16, 20, 0.88);
-      --orange: #ff6a00;
-      --orange-glow: rgba(255, 106, 0, 0.35);
-      --orange-soft: rgba(255, 106, 0, 0.12);
+      --bg-obsidian: #070709;
+      --surface-card: rgba(16, 15, 20, 0.92);
+      --surface-row: rgba(255, 255, 255, 0.03);
+      --surface-hover: rgba(255, 106, 0, 0.11);
+      --orange-core: #ff6a00;
+      --orange-bright: #ff8e2b;
+      --orange-glow: rgba(255, 106, 0, 0.36);
+      --orange-tint: rgba(255, 106, 0, 0.14);
+      --border-orange: rgba(255, 106, 0, 0.28);
+      --border-line: rgba(255, 255, 255, 0.07);
       --text-main: #f5f5f7;
       --text-muted: #a1a1aa;
-      --border: rgba(255, 106, 0, 0.22);
     }
 
     * {
@@ -25,518 +30,754 @@
       padding: 0;
     }
 
+    html,
     body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      width: 100%;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 14px;
       overflow-x: hidden;
-      position: relative;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
     }
 
-    /* خلفية متحركة بأدوات التصميم */
-    .design-bg {
+    /* Animated graphic design tools backdrop */
+    .vector-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
-      overflow: hidden;
       pointer-events: none;
+      overflow: hidden;
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 106, 0, 0.12), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(255, 106, 0, 0.08), transparent 45%),
-        var(--bg-dark);
+        radial-gradient(circle at 18% 16%, rgba(255, 106, 0, 0.14), transparent 44%),
+        radial-gradient(circle at 84% 84%, rgba(255, 142, 43, 0.1), transparent 46%),
+        var(--bg-obsidian);
     }
 
-    .tool-float {
+    .artboard-mesh {
       position: absolute;
-      color: rgba(255, 106, 0, 0.16);
-      animation: floatTool 14s ease-in-out infinite;
-      filter: drop-shadow(0 0 8px rgba(255, 106, 0, 0.15));
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 106, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 106, 0, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92), transparent 88%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92), transparent 88%);
     }
 
-    .tool-1 { top: 8%; right: 10%; width: 54px; animation-delay: 0s; }
-    .tool-2 { top: 22%; left: 12%; width: 46px; animation-delay: -3s; }
-    .tool-3 { bottom: 18%; right: 14%; width: 50px; animation-delay: -6s; }
-    .tool-4 { bottom: 10%; left: 10%; width: 52px; animation-delay: -9s; }
-    .tool-5 { top: 52%; right: 6%; width: 40px; animation-delay: -5s; }
-    .tool-6 { top: 65%; left: 7%; width: 44px; animation-delay: -11s; }
-
-    @keyframes floatTool {
-      0%, 100% {
-        transform: translateY(0px) rotate(0deg);
-      }
-      50% {
-        transform: translateY(-18px) rotate(8deg);
-      }
+    .floating-tool {
+      position: absolute;
+      color: rgba(255, 128, 28, 0.16);
+      filter: drop-shadow(0 0 8px rgba(255, 106, 0, 0.16));
+      animation: toolDrift 12s ease-in-out infinite;
     }
 
-    .card-wrapper {
+    .tool-a { top: 5%; right: 4%; width: clamp(28px, 3.6vw, 42px); animation-delay: 0s; }
+    .tool-b { top: 18%; left: 4%; width: clamp(26px, 3.4vw, 40px); animation-delay: -2.2s; }
+    .tool-c { bottom: 16%; right: 5%; width: clamp(28px, 3.6vw, 42px); animation-delay: -4.4s; }
+    .tool-d { bottom: 6%; left: 5%; width: clamp(26px, 3.4vw, 40px); animation-delay: -6.6s; }
+    .tool-e { top: 50%; right: 2%; width: clamp(24px, 3vw, 36px); animation-delay: -8.8s; }
+    .tool-f { top: 64%; left: 2.5%; width: clamp(26px, 3.2vw, 38px); animation-delay: -10.5s; }
+
+    @keyframes toolDrift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(5deg); }
+    }
+
+    /* Compact responsive container */
+    .viewport-wrap {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 430px;
-    }
-
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 28px 22px 24px;
-      box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.75),
-        0 0 35px rgba(255, 106, 0, 0.14);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      top: -80px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 240px;
-      height: 150px;
-      background: radial-gradient(circle, rgba(255, 106, 0, 0.28), transparent 70%);
-      pointer-events: none;
-    }
-
-    .top-bar {
+      min-height: 100vh;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      position: relative;
-      z-index: 2;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(5px, 0.8vw, 8px) clamp(8px, 1.6vw, 14px);
+      gap: 5px;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--orange-soft);
-      border: 1px solid rgba(255, 106, 0, 0.35);
-      color: #ff9447;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
+    .card-grid {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      align-items: start;
     }
 
-    .sound-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-main);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.25s ease;
+    @media (min-width: 840px) {
+      .card-grid {
+        grid-template-columns: minmax(265px, 0.82fr) minmax(380px, 1.35fr);
+      }
     }
 
-    .sound-btn:hover {
-      border-color: var(--orange);
-      box-shadow: 0 0 14px var(--orange-glow);
+    .panel {
+      background: var(--surface-card);
+      border: 1px solid var(--border-orange);
+      border-radius: 15px;
+      padding: 9px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.72),
+        0 0 18px rgba(255, 106, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
+    /* Crisp vector icons */
+    .ico {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Profile block */
     .profile-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      margin-bottom: 22px;
+    }
+
+    .avatar-holder {
       position: relative;
-      z-index: 2;
+      width: clamp(78px, 10vw, 96px);
+      height: clamp(78px, 10vw, 96px);
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, var(--orange-bright), #ff4800, #ffb066);
+      box-shadow: 0 0 18px var(--orange-glow);
+      margin-bottom: 5px;
+      cursor: pointer;
     }
 
-    .avatar-ring {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 14px;
-      border-radius: 24px;
-      padding: 2px;
-      background: linear-gradient(135deg, #ff6a00, #ff9d42, #3b1800);
-      box-shadow: 0 0 28px rgba(255, 106, 0, 0.4);
-    }
-
-    .avatar-inner {
+    .avatar-holder img {
       width: 100%;
       height: 100%;
-      border-radius: 22px;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
       background: #121216;
+    }
+
+    .avatar-edit-badge {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #141318;
+      border: 1px solid var(--orange-bright);
+      color: var(--orange-bright);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
-      font-weight: 800;
-      color: #ff852e;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
     }
 
-    h1 {
-      font-size: 25px;
+    .profile-name {
+      font-size: clamp(18px, 2vw, 22px);
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 4px;
+      line-height: 1.15;
     }
 
-    .role {
-      font-size: 14px;
-      font-weight: 600;
-      color: #ff8c3b;
-      margin-bottom: 4px;
+    .profile-role {
+      margin-top: 2px;
+      font-size: clamp(11.8px, 1.25vw, 13px);
+      font-weight: 700;
+      color: var(--orange-bright);
+      line-height: 1.2;
     }
 
-    .company {
-      font-size: 13px;
+    .profile-org {
+      margin-top: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-line);
+      font-size: 10.8px;
       color: var(--text-muted);
     }
 
-    .primary-actions {
+    /* Primary action buttons */
+    .primary-btns {
+      margin-top: 7px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 5px;
     }
 
-    .btn {
-      display: flex;
+    .btn-primary,
+    .btn-outline {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 14px;
-      border-radius: 16px;
+      gap: 5px;
+      padding: 6px 8px;
+      border-radius: 9px;
       font-family: 'Cairo', sans-serif;
-      font-size: 14px;
+      font-size: 11.8px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
-    .btn:active {
-      transform: scale(0.97);
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7b00, #ff4d00);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(255, 106, 0, 0.34);
     }
 
-    .btn-orange {
-      background: linear-gradient(135deg, #ff6a00, #e65100);
-      color: #fff;
-      box-shadow: 0 6px 22px rgba(255, 106, 0, 0.35);
-    }
-
-    .btn-orange:hover {
-      box-shadow: 0 8px 28px rgba(255, 106, 0, 0.55);
+    .btn-primary:hover {
       transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(255, 106, 0, 0.5);
     }
 
-    .btn-dark {
-      background: rgba(255, 255, 255, 0.04);
+    .btn-outline {
+      background: var(--surface-row);
       color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 106, 0, 0.28);
     }
 
-    .btn-dark:hover {
-      border-color: var(--orange);
-      box-shadow: 0 0 16px rgba(255, 106, 0, 0.22);
+    .btn-outline:hover {
+      transform: translateY(-1px);
+      background: var(--orange-tint);
+      border-color: var(--orange-core);
     }
 
-    .btn-full {
-      width: 100%;
-      margin-bottom: 18px;
+    .btn-span-full {
+      grid-column: 1 / -1;
     }
 
-    .links-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    /* Mode tabs */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border-line);
+      margin-bottom: 7px;
     }
 
-    .link-item {
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 7px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Cairo', sans-serif;
+      font-size: 11.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(255, 106, 0, 0.28), rgba(255, 106, 0, 0.12));
+      color: #ffffff;
+      border: 1px solid rgba(255, 106, 0, 0.45);
+      box-shadow: 0 0 10px rgba(255, 106, 0, 0.18);
+    }
+
+    .tab-view {
+      display: none;
+      animation: tabFade 0.18s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Links list */
+    .links-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+
+    @media (min-width: 560px) {
+      .links-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .link-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 15px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--surface-row);
+      border: 1px solid var(--border-line);
       color: var(--text-main);
       text-decoration: none;
-      transition: all 0.25s ease;
+      transition: all 0.16s ease;
+      min-width: 0;
     }
 
-    .link-item:hover {
-      border-color: var(--orange);
-      background: rgba(255, 106, 0, 0.08);
-      box-shadow: 0 0 18px rgba(255, 106, 0, 0.18);
+    .link-row:hover {
+      border-color: var(--orange-core);
+      background: var(--surface-hover);
+      box-shadow: 0 0 12px rgba(255, 106, 0, 0.16);
       transform: translateY(-1px);
     }
 
-    .link-left {
+    .link-main {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
     }
 
-    .icon-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--orange-soft);
-      border: 1px solid rgba(255, 106, 0, 0.28);
-      color: #ff852e;
+    .link-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--orange-tint);
+      border: 1px solid rgba(255, 106, 0, 0.3);
+      color: var(--orange-bright);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .link-title {
-      font-size: 14px;
-      font-weight: 700;
-      display: block;
+    .link-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
-    .link-sub {
-      font-size: 11px;
+    .link-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .link-desc {
+      font-size: 10.2px;
       color: var(--text-muted);
-      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
     }
 
-    .arrow {
-      color: #ff852e;
-      font-size: 16px;
+    .link-desc.ltr {
+      direction: ltr;
+      text-align: right;
+    }
+
+    .link-go {
+      color: var(--orange-bright);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Service request builder */
+    .service-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+
+    @media (min-width: 600px) {
+      .service-choices {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 7px;
+      border-radius: 9px;
+      background: var(--surface-row);
+      border: 1px solid var(--border-line);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-size: 11.2px;
       font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .toast {
+    .choice-btn:hover {
+      border-color: rgba(255, 106, 0, 0.45);
+      background: rgba(255, 106, 0, 0.06);
+    }
+
+    .choice-btn.selected {
+      background: rgba(255, 106, 0, 0.18);
+      border-color: var(--orange-core);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 106, 0, 0.22);
+    }
+
+    .choice-ico {
+      color: var(--orange-bright);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+
+    @media (min-width: 560px) {
+      .notes-grid {
+        grid-template-columns: 1fr 1.4fr;
+      }
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.42);
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 11.5px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .field-input:focus {
+      border-color: var(--orange-core);
+    }
+
+    .field-input::placeholder {
+      color: #71717a;
+    }
+
+    .request-btns {
+      margin-top: 5px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.8fr;
+      gap: 5px;
+    }
+
+    @media (max-width: 480px) {
+      .request-btns {
+        grid-template-columns: 1fr 1fr;
+      }
+      .copy-summary-btn {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .mini-footer {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 10.2px;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .toast-bar {
       position: fixed;
-      bottom: 20px;
+      bottom: 10px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #18181d;
-      color: #fff;
-      border: 1px solid var(--orange);
-      box-shadow: 0 0 24px rgba(255, 106, 0, 0.4);
-      padding: 10px 18px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(20, 18, 25, 0.96);
+      color: #ffffff;
+      border: 1px solid var(--orange-core);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), 0 0 14px rgba(255, 106, 0, 0.35);
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 11.2px;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.3s ease;
-      z-index: 10;
+      transition: all 0.2s ease;
+      z-index: 60;
     }
 
-    .toast.show {
+    .toast-bar.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <div class="design-bg" aria-hidden="true">
-    <!-- أداة Pen Tool -->
-    <svg class="tool-float tool-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+  <!-- Floating Graphic Design Tools Backdrop -->
+  <div class="vector-backdrop" aria-hidden="true">
+    <div class="artboard-mesh"></div>
+
+    <!-- Pen Tool -->
+    <svg class="floating-tool tool-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
       <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
       <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
       <circle cx="11" cy="11" r="2"></circle>
     </svg>
-    <!-- أداة Layers -->
-    <svg class="tool-float tool-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+
+    <!-- Layers -->
+    <svg class="floating-tool tool-b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
       <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
       <polyline points="2 17 12 22 22 17"></polyline>
       <polyline points="2 12 12 17 22 12"></polyline>
     </svg>
-    <!-- أداة Crop / Frame -->
-    <svg class="tool-float tool-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-      <path d="M6 2v14a2 2 0 0 0 2 2h14"></path>
-      <path d="M18 22V8a2 2 0 0 0-2-2H2"></path>
+
+    <!-- Bezier Curve -->
+    <svg class="floating-tool tool-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M3 17c4-10 14-10 18 0"></path>
+      <rect x="2" y="16" width="4" height="4" rx="1"></rect>
+      <rect x="18" y="16" width="4" height="4" rx="1"></rect>
+      <circle cx="12" cy="6" r="2"></circle>
     </svg>
-    <!-- أداة Eyedropper / Color -->
-    <svg class="tool-float tool-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+
+    <!-- Color Eyedropper -->
+    <svg class="floating-tool tool-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
       <path d="m2 22 1-1h3l9-9"></path>
       <path d="M3 21v-3l9-9"></path>
       <path d="m15 6 3-3 3 3-3 3z"></path>
       <path d="m13 8 3 3"></path>
     </svg>
-    <!-- أداة Vector Node -->
-    <svg class="tool-float tool-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+
+    <!-- Vector Box -->
+    <svg class="floating-tool tool-e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
       <rect x="3" y="3" width="18" height="18" rx="3"></rect>
       <circle cx="12" cy="12" r="3"></circle>
     </svg>
-    <!-- أداة Brush -->
-    <svg class="tool-float tool-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-      <path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"></path>
-      <path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"></path>
+
+    <!-- Design Compass -->
+    <svg class="floating-tool tool-f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="12" cy="6" r="2"></circle>
+      <path d="m10.5 7.5-5.5 13.5"></path>
+      <path d="m13.5 7.5 5.5 13.5"></path>
+      <path d="M6 16h12"></path>
     </svg>
   </div>
 
-  <main class="card-wrapper">
-    <section class="card">
-      <div class="top-bar">
-        <span class="badge">NFC SMART CARD</span>
-        <button type="button" class="sound-btn" id="soundToggle" aria-label="تشغيل أو كتم الصوت">
-          <span id="soundIcon">🔊</span>
-          <span id="soundLabel">الصوت</span>
-        </button>
-      </div>
+  <div class="viewport-wrap">
+    <main class="card-grid">
+      <!-- Profile & Primary Actions -->
+      <section class="panel">
+        <div class="profile-box">
+          <div class="avatar-holder" id="avatarTrigger" title="تغيير الصورة الشخصية">
+            <img id="avatarImg" alt="أحمد بلال" />
+            <span class="avatar-edit-badge" aria-hidden="true">
+              <svg class="ico" style="width:12px;height:12px;" viewBox="0 0 24 24">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </span>
+            <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" />
+          </div>
 
-      <div class="profile-box">
-        <div class="avatar-ring">
-          <div class="avatar-inner">AB</div>
+          <h1 class="profile-name">أحمد بلال</h1>
+          <p class="profile-role">مصمم جرافيك • Graphic Designer</p>
+          <div class="profile-org">
+            <svg class="ico" style="width:12px;height:12px;color:var(--orange-bright);" viewBox="0 0 24 24">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span>Waves Printing</span>
+          </div>
         </div>
-        <h1>أحمد بلال</h1>
-        <p class="role">مصمم جرافيك</p>
-        <p class="company">Waves Printing</p>
-      </div>
 
-      <div class="primary-actions">
-        <a href="tel:01021699718" class="btn btn-orange" onclick="playClickSound()">
-          <span>📞</span>
-          <span>اتصال</span>
-        </a>
-        <a href="https://wa.me/201021699718" target="_blank" rel="noopener noreferrer" class="btn btn-dark" onclick="playClickSound()">
-          <span>💬</span>
-          <span>واتساب</span>
-        </a>
-      </div>
+        <div class="primary-btns">
+          <a href="tel:01021699718" class="btn-primary">
+            <svg class="ico" viewBox="0 0 24 24">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>اتصال</span>
+          </a>
 
-      <button type="button" class="btn btn-dark btn-full" id="saveVcardBtn">
-        <span>💾</span>
-        <span>حفظ جهة الاتصال (vCard)</span>
-      </button>
+          <a href="https://wa.me/201021699718" target="_blank" rel="noopener noreferrer" class="btn-outline">
+            <svg class="ico" viewBox="0 0 24 24">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>واتساب</span>
+          </a>
 
-      <div class="links-list">
-        <a href="mailto:Ahmefbelal2@gmail.com" class="link-item" onclick="playClickSound()">
-          <span class="link-left">
-            <span class="icon-box">✉️</span>
-            <span>
-              <span class="link-title">البريد الإلكتروني</span>
-              <span class="link-sub">Ahmefbelal2@gmail.com</span>
-            </span>
-          </span>
-          <span class="arrow">←</span>
-        </a>
+          <button type="button" class="btn-outline btn-span-full" id="downloadVcardBtn">
+            <svg class="ico" viewBox="0 0 24 24">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span>حفظ جهة الاتصال (.vcf)</span>
+          </button>
+        </div>
+      </section>
 
-        <a href="https://www.facebook.com/share/1MoxzTt5Be/" target="_blank" rel="noopener noreferrer" class="link-item" onclick="playClickSound()">
-          <span class="link-left">
-            <span class="icon-box">f</span>
-            <span>
-              <span class="link-title">فيسبوك</span>
-              <span class="link-sub">Facebook Profile</span>
-            </span>
-          </span>
-          <span class="arrow">←</span>
-        </a>
+      <!-- Channels & Service Request -->
+      <section class="panel">
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="links">
+            <svg class="ico" viewBox="0 0 24 24">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>روابط التواصل</span>
+          </button>
 
-        <a href="https://www.instagram.com/ahmedhanybelal?dmpr=enFrbHVwMXc1Znhp" target="_blank" rel="noopener noreferrer" class="link-item" onclick="playClickSound()">
-          <span class="link-left">
-            <span class="icon-box">◎</span>
-            <span>
-              <span class="link-title">إنستجرام</span>
-              <span class="link-sub">@ahmedhanybelal</span>
-            </span>
-          </span>
-          <span class="arrow">←</span>
-        </a>
+          <button type="button" class="tab-btn" data-tab="request">
+            <svg class="ico" viewBox="0 0 24 24">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            </svg>
+            <span>طلب الخدمات</span>
+          </button>
+        </div>
 
-        <a href="https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8" target="_blank" rel="noopener noreferrer" class="link-item" onclick="playClickSound()">
-          <span class="link-left">
-            <span class="icon-box">📍</span>
-            <span>
-              <span class="link-title">موقع Waves Printing</span>
-              <span class="link-sub">فتح الموقع على خرائط جوجل</span>
-            </span>
-          </span>
-          <span class="arrow">←</span>
-        </a>
-      </div>
-    </section>
-  </main>
+        <!-- Tab 1: Contact & Social Links -->
+        <div class="tab-view active" id="view-links">
+          <div class="links-grid">
+            <a href="mailto:Ahmefbelal2@gmail.com" class="link-row">
+              <span class="link-main">
+                <span class="link-badge">
+                  <svg class="ico" viewBox="0 0 24 24">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <span class="link-meta">
+                  <span class="link-label">البريد الإلكتروني</span>
+                  <span class="link-desc ltr">Ahmefbelal2@gmail.com</span>
+                </span>
+              </span>
+              <span class="link-go">
+                <svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </span>
+            </a>
 
-  <div class="toast" id="toast">تم تجهيز ملف جهة الاتصال</div>
+            <a href="https://www.facebook.com/share/1MoxzTt5Be/" target="_blank" rel="noopener noreferrer" class="link-row">
+              <span class="link-main">
+                <span class="link-badge">
+                  <svg class="ico" viewBox="0 0 24 24">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                  </svg>
+                </span>
+                <span class="link-meta">
+                  <span class="link-label">فيسبوك</span>
+                  <span class="link-desc ltr">Facebook Profile</span>
+                </span>
+              </span>
+              <span class="link-go">
+                <svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </span>
+            </a>
 
-  <script>
-    let audioCtx = null;
-    let soundEnabled = true;
+            <a href="https://www.instagram.com/ahmedhanybelal?dmpr=enFrbHVwMXc1Znhp" target="_blank" rel="noopener noreferrer" class="link-row">
+              <span class="link-main">
+                <span class="link-badge">
+                  <svg class="ico" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </span>
+                <span class="link-meta">
+                  <span class="link-label">إنستجرام</span>
+                  <span class="link-desc ltr">@ahmedhanybelal</span>
+                </span>
+              </span>
+              <span class="link-go">
+                <svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </span>
+            </a>
 
-    const soundToggle = document.getElementById('soundToggle');
-    const soundIcon = document.getElementById('soundIcon');
-    const toast = document.getElementById('toast');
+            <a href="https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8" target="_blank" rel="noopener noreferrer" class="link-row">
+              <span class="link-main">
+                <span class="link-badge">
+                  <svg class="ico" viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <span class="link-meta">
+                  <span class="link-label">موقع Waves Printing</span>
+                  <span class="link-desc">فتح الموقع على خرائط جوجل</span>
+                </span>
+              </span>
+              <span class="link-go">
+                <svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
 
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2400);
-    }
+        <!-- Tab 2: Service Request Builder -->
+        <div class="tab-view" id="view-request">
+          <div class="service-choices" id="serviceChoices">
+            <button type="button" class="choice-btn selected" data-service="تصميم هوية بصرية">
+              <span class="choice-ico">
+                <svg class="ico" viewBox="0 0 24 24">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                </svg>
+              </span>
+              <span>تصميم هوية بصرية</span>
+            </button>
 
-    function playSynthTone(freq = 520, duration = 0.09, type = 'sine') {
-      if (!soundEnabled) return;
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+            <button type="button" class="choice-btn" data-service="تغليف وعبوات كرتون">
+              <span class="choice-ico">
+                <svg class="ico" viewBox="0 0 24 24">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </span>
+              <span>تغليف وعبوات كرتون</span>
+            </button>
 
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.25, audioCtx.currentTime + duration);
-
-        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {}
-    }
-
-    function playClickSound() {
-      playSynthTone(580, 0.08, 'triangle');
-    }
-
-    soundToggle.addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
-      if (soundEnabled) playSynthTone(640, 0.1, 'sine');
-      showToast(soundEnabled ? 'تم تفعيل الصوت' : 'تم كتم الصوت');
-    });
-
-    document.getElementById('saveVcardBtn').addEventListener('click', () => {
-      playSynthTone(720, 0.12, 'triangle');
-      const vcard = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        'N:بلال;أحمد;;;',
-        'FN:أحمد بلال',
-        'ORG:Waves Printing',
-        'TITLE:مصمم جرافيك',
-        'TEL;TYPE=CELL,VOICE:01021699718',
-        'EMAIL;TYPE=PREF,INTERNET:Ahmefbelal2@gmail.com',
-        'URL:https://www.instagram.com/ahmedhanybelal?dmpr=enFrbHVwMXc1Znhp',
-        'URL;TYPE=Facebook:https://www.facebook.com/share/1MoxzTt5Be/',
-        'URL;TYPE=Location:https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8',
-        'END:VCARD'
-      ].join('\r\n');
-
-      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Ahmed_Belal_Waves_Printing.vcf';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('تم تحميل ملف جهة الاتصال (.vcf)');
-    });
-  </script>
-</body>
-</html>
+            <button type="button" class="choice-btn" data-service="مطبوعات وتجهيز طباعي">
+              <span class="choice-ico">
+                <svg class="ico" viewBox="0 0 24 24">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-
