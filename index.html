@@ -1,1960 +1,1115 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ahmed Belal | Portfolio</title>
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        /* CSS Variables & Themes */
-        :root {
-            --primary: #00f2fe;
-            --primary-dark: #4facfe;
-            --accent: #ff007f;
-            --bg-dark: #0a0e17;
-            --bg-card-dark: rgba(16, 24, 40, 0.78);
-            --text-dark: #f3f4f6;
-            --text-muted-dark: #9ca3af;
-            --border-dark: rgba(255, 255, 255, 0.08);
-            --nav-bg: rgba(10, 14, 23, 0.72);
-
-            --bg-light: #f8fafc;
-            --bg-card-light: rgba(255, 255, 255, 0.88);
-            --text-light: #0f172a;
-            --text-muted-light: #64748b;
-            --border-light: rgba(0, 0, 0, 0.08);
-
-            --bg: var(--bg-dark);
-            --bg-card: var(--bg-card-dark);
-            --text: var(--text-dark);
-            --text-muted: var(--text-muted-dark);
-            --border: var(--border-dark);
-            --font-ar: 'Cairo', sans-serif;
-            --font-en: 'Poppins', sans-serif;
-            --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .light-theme {
-            --bg: var(--bg-light);
-            --bg-card: var(--bg-card-light);
-            --text: var(--text-light);
-            --text-muted: var(--text-muted-light);
-            --border: var(--border-light);
-            --nav-bg: rgba(248, 250, 252, 0.78);
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: var(--font-ar);
-            overflow-x: hidden;
-            transition: background-color 0.4s, color 0.4s;
-        }
-
-        body.en {
-            font-family: var(--font-en);
-        }
-
-        /* Scroll Progress Bar */
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 0%;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            z-index: 1200;
-            transition: width 0.1s linear;
-        }
-
-        /* Custom Cursor */
-        .custom-cursor {
-            width: 8px;
-            height: 8px;
-            background: var(--primary);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 10000;
-            transform: translate(-50%, -50%);
-            transition: width 0.2s, height 0.2s, background-color 0.2s, opacity 0.2s;
-        }
-
-        .custom-cursor-follower {
-            width: 32px;
-            height: 32px;
-            border: 2px solid rgba(0, 242, 254, 0.4);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
-            transition: transform 0.12s ease-out, border-color 0.2s, width 0.2s, height 0.2s;
-        }
-
-        .hovered .custom-cursor {
-            width: 14px;
-            height: 14px;
-            background: var(--accent);
-        }
-
-        .hovered .custom-cursor-follower {
-            width: 46px;
-            height: 46px;
-            border-color: var(--accent);
-            background: rgba(255, 0, 127, 0.12);
-        }
-
-        @media (pointer: coarse) {
-            .custom-cursor, .custom-cursor-follower { display: none; }
-        }
-
-        /* Interactive Canvas Background */
-        #particles-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* Glassmorphism Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background: var(--nav-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border);
-            padding: 0.9rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: var(--transition);
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            background: linear-gradient(45deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-decoration: none;
-            letter-spacing: 0.5px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: var(--transition);
-            position: relative;
-            padding: 0.45rem 0;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            transition: var(--transition);
-        }
-
-        .nav-links a:hover::after, .nav-links a.active::after {
-            width: 100%;
-        }
-
-        .nav-controls {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .btn-toggle {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text);
-            cursor: pointer;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-            font-size: 0.95rem;
-        }
-
-        .btn-toggle:hover, .btn-toggle.active-sound {
-            transform: scale(1.08);
-            border-color: var(--primary);
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.25);
-        }
-
-        .burger {
-            display: none;
-            flex-direction: column;
-            gap: 6px;
-            cursor: pointer;
-        }
-
-        .burger span {
-            width: 25px;
-            height: 2px;
-            background: var(--text);
-            transition: var(--transition);
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 0 10%;
-            position: relative;
-            overflow: hidden;
-            padding-top: 85px;
-        }
-
-        .hero-container {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 3rem;
-            align-items: center;
-            width: 100%;
-        }
-
-        .hero-content {
-            z-index: 2;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(0, 242, 254, 0.1);
-            border: 1px solid rgba(0, 242, 254, 0.3);
-            color: var(--primary);
-            padding: 0.5rem 1rem;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .hero-badge:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 18px rgba(0, 242, 254, 0.25);
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #10b981;
-            box-shadow: 0 0 8px #10b981;
-            animation: pulseDot 2s infinite;
-        }
-
-        @keyframes pulseDot {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.35); opacity: 0.7; }
-        }
-
-        .hero-title {
-            font-size: 3.5rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-        }
-
-        .hero-title span {
-            background: linear-gradient(45deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .typewriter-container {
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            min-height: 2.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .cursor-blink {
-            animation: blink 0.7s infinite;
-        }
-
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-
-        .hero-desc {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            line-height: 1.7;
-            margin-bottom: 2.2rem;
-            max-width: 600px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 0.9rem 2rem;
-            border-radius: 30px;
-            font-weight: 700;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            transition: var(--transition);
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        .btn-primary {
-            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
-            color: #fff;
-            border: none;
-            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.28);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 30px rgba(0, 242, 254, 0.45);
-        }
-
-        .btn-secondary {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--primary);
-            transform: translateY(-4px);
-            background: rgba(0, 242, 254, 0.06);
-        }
-
-        .hero-img-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        .hero-avatar-wrapper {
-            position: relative;
-            width: 320px;
-            height: 320px;
-            border-radius: 50%;
-            padding: 10px;
-            background: linear-gradient(45deg, var(--primary), var(--accent));
-            box-shadow: 0 0 50px rgba(0, 242, 254, 0.28);
-            animation: float 6s ease-in-out infinite;
-            cursor: pointer;
-        }
-
-        .hero-avatar-wrapper img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 6px solid var(--bg);
-            transition: transform 0.4s ease;
-        }
-
-        .hero-avatar-wrapper:hover img {
-            transform: scale(1.04) rotate(2deg);
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        /* Sections General */
-        section {
-            padding: 6rem 10% 4rem;
-            position: relative;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 3.5rem;
-        }
-
-        .section-tag {
-            color: var(--primary);
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 800;
-        }
-
-        .section-title span {
-            background: linear-gradient(45deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* About Section */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-stats {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 2rem 1.5rem;
-            text-align: center;
-            transition: var(--transition);
-        }
-
-        .stat-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--primary);
-            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.12);
-        }
-
-        .stat-num {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .about-tabs {
-            display: flex;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .about-tab-btn {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 0.55rem 1.2rem;
-            border-radius: 25px;
-            cursor: pointer;
-            font-weight: 600;
-            font-family: inherit;
-            transition: var(--transition);
-        }
-
-        .about-tab-btn.active, .about-tab-btn:hover {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-
-        .about-panel {
-            display: none;
-            animation: fadeIn 0.35s ease;
-        }
-
-        .about-panel.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Skills Section + Interactive Playground */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-group {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 2rem;
-            transition: var(--transition);
-        }
-
-        .skill-group:hover {
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            border-color: rgba(0, 242, 254, 0.35);
-        }
-
-        .skill-group-title {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary);
-        }
-
-        .skill-item {
-            margin-bottom: 1.25rem;
-            cursor: pointer;
-        }
-
-        .skill-info {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .skill-bar-bg {
-            height: 8px;
-            background: rgba(128, 128, 128, 0.18);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .skill-bar-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            border-radius: 4px;
-            width: 0;
-            transition: width 1.4s cubic-bezier(0.1, 1, 0.1, 1);
-        }
-
-        .interactive-lab {
-            margin-top: 2.5rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1.25rem;
-        }
-
-        .swatch-group {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        .swatch-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 2px solid transparent;
-            cursor: pointer;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .swatch-btn:hover, .swatch-btn.selected {
-            transform: scale(1.15);
-            border-color: var(--text);
-        }
-
-        /* Projects Section */
-        .projects-toolbar {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 2.5rem;
-            flex-wrap: wrap;
-        }
-
-        .project-search {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 0.6rem 1.2rem;
-            border-radius: 30px;
-            font-family: inherit;
-            font-size: 0.9rem;
-            min-width: 230px;
-            transition: var(--transition);
-        }
-
-        .project-search:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 12px rgba(0, 242, 254, 0.2);
-        }
-
-        .project-filters {
-            display: flex;
-            justify-content: center;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 0.6rem 1.4rem;
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: 600;
-            font-family: inherit;
-            transition: var(--transition);
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            overflow: hidden;
-            transition: var(--transition);
-            position: relative;
-            transform-style: preserve-3d;
-        }
-
-        .project-card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 15px 35px rgba(0, 242, 254, 0.15);
-        }
-
-        .project-img {
-            height: 190px;
-            background: linear-gradient(135deg, rgba(0, 242, 254, 0.14), rgba(255, 0, 127, 0.12));
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 3rem;
-        }
-
-        .project-content {
-            padding: 1.5rem;
-        }
-
-        .project-tags {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 0.8rem;
-            flex-wrap: wrap;
-        }
-
-        .project-tag {
-            font-size: 0.75rem;
-            background: rgba(0, 242, 254, 0.12);
-            color: var(--primary);
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-weight: 600;
-        }
-
-        .project-title {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            font-weight: 700;
-        }
-
-        .project-desc {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.55;
-            margin-bottom: 1.5rem;
-        }
-
-        .project-links {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .project-link {
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            font-size: 0.85rem;
-            transition: var(--transition);
-            cursor: pointer;
-        }
-
-        .project-link:hover {
-            color: var(--primary);
-        }
-
-        /* Contact Section */
-        .contact-container {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 3rem;
-        }
-
-        .contact-info-box {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .info-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 1.4rem 1.5rem;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            transition: var(--transition);
-        }
-
-        .info-item-left {
-            display: flex;
-            align-items: center;
-            gap: 1.15rem;
-        }
-
-        .info-item:hover {
-            transform: translateX(-5px);
-            border-color: var(--primary);
-        }
-
-        .info-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: rgba(0, 242, 254, 0.12);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 1.2rem;
-            flex-shrink: 0;
-        }
-
-        .info-details h4 {
-            font-size: 1rem;
-            margin-bottom: 0.2rem;
-        }
-
-        .info-details p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .copy-btn {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .copy-btn:hover {
-            color: var(--primary);
-            border-color: var(--primary);
-        }
-
-        .contact-form-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 2.5rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-            position: relative;
-        }
-
-        .form-control {
-            width: 100%;
-            background: rgba(128, 128, 128, 0.05);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1rem;
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.95rem;
-            transition: var(--transition);
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
-        }
-
-        textarea.form-control {
-            resize: vertical;
-            min-height: 140px;
-        }
-
-        /* Footer & Scroll Top */
-        footer {
-            background: rgba(0, 0, 0, 0.25);
-            padding: 3rem 10% 2rem;
-            border-top: 1px solid var(--border);
-            text-align: center;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .social-link {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text);
-            text-decoration: none;
-            font-size: 1.2rem;
-            transition: var(--transition);
-        }
-
-        .social-link:hover {
-            background: var(--primary);
-            color: #fff;
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.3);
-        }
-
-        .scroll-top-btn {
-            position: fixed;
-            bottom: 24px;
-            inset-inline-end: 24px;
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, var(--primary), var(--accent));
-            color: #fff;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.3);
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(15px);
-            transition: var(--transition);
-            z-index: 950;
-        }
-
-        .scroll-top-btn.visible {
-            opacity: 1;
-            pointer-events: all;
-            transform: translateY(0);
-        }
-
-        /* Toast Notification */
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            inset-inline-start: 24px;
-            background: var(--bg-card);
-            border: 1px solid var(--primary);
-            color: var(--text);
-            padding: 0.85rem 1.35rem;
-            border-radius: 14px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-            z-index: 1300;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-weight: 600;
-            font-size: 0.9rem;
-            opacity: 0;
-            transform: translateY(15px);
-            pointer-events: none;
-            transition: var(--transition);
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Project Modal */
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(8px);
-            z-index: 1100;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: var(--transition);
-        }
-
-        .modal.active {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        .modal-content {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            max-width: 620px;
-            width: 92%;
-            padding: 2.2rem;
-            position: relative;
-            transform: scale(0.88);
-            transition: var(--transition);
-        }
-
-        .modal.active .modal-content {
-            transform: scale(1);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 1.4rem;
-            inset-inline-end: 1.4rem;
-            background: none;
-            border: none;
-            color: var(--text);
-            font-size: 1.6rem;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .modal-close:hover {
-            color: var(--accent);
-        }
-
-        /* Responsive */
-        @media (max-width: 992px) {
-            .hero-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .hero-badge, .hero-buttons {
-                justify-content: center;
-            }
-            .typewriter-container {
-                justify-content: center;
-            }
-            .hero-img-container {
-                order: -1;
-            }
-            .hero-avatar-wrapper {
-                width: 250px;
-                height: 250px;
-            }
-            .about-grid, .contact-container {
-                grid-template-columns: 1fr;
-            }
-            .burger {
-                display: flex;
-            }
-            .nav-links {
-                position: fixed;
-                top: 68px;
-                left: -100%;
-                width: 100%;
-                height: calc(100vh - 68px);
-                background: var(--bg);
-                flex-direction: column;
-                padding: 3rem;
-                transition: 0.4s ease;
-                border-top: 1px solid var(--border);
-            }
-            .nav-links.active {
-                left: 0;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>أحمد بلال | Graphic Designer - Waves Printing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070709;
+      --card-bg: rgba(16, 16, 20, 0.76);
+      --orange: #ff6a00;
+      --orange-bright: #ff9100;
+      --orange-glow: rgba(255, 106, 0, 0.45);
+      --orange-soft: rgba(255, 106, 0, 0.14);
+      --text: #f5f5f7;
+      --muted: #9a9aa6;
+      --border: rgba(255, 106, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Outfit', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      overflow-x: hidden;
+      position: relative;
+      perspective: 1100px;
+    }
+
+    /* Animated Photoshop Grid Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 106, 0, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 106, 0, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      animation: moveGrid 18s linear infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @keyframes moveGrid {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(36px, 36px); }
+    }
+
+    /* Glowing Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: #ff6a00;
+      top: -60px;
+      right: -60px;
+    }
+    .orb-2 {
+      width: 240px;
+      height: 240px;
+      background: #ff3c00;
+      bottom: -50px;
+      left: -50px;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 25px) scale(1.15); }
+    }
+
+    /* Interactive Particles Canvas */
+    #ps-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Floating Design Tool Elements */
+    .floating-tools {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .tool-chip {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 106, 0, 0.35);
+      background: rgba(15, 15, 20, 0.65);
+      color: var(--orange);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      border-radius: 10px;
+      box-shadow: 0 0 18px rgba(255, 106, 0, 0.18);
+      backdrop-filter: blur(4px);
+      animation: driftTool linear infinite;
+      opacity: 0.55;
+    }
+
+    @keyframes driftTool {
+      0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.55; }
+      90% { opacity: 0.55; }
+      100% { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Main Card with 3D Tilt & Spotlight */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 410px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 22px 22px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.72),
+        0 0 35px rgba(255, 106, 0, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
+      animation: cardEnter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .card::before, .card::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--orange);
+      border-style: solid;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .card::before {
+      top: 12px;
+      right: 12px;
+      border-width: 2px 2px 0 0;
+    }
+    .card::after {
+      bottom: 12px;
+      left: 12px;
+      border-width: 0 0 2px 2px;
+    }
+
+    .spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 20%),
+        rgba(255, 106, 0, 0.16),
+        transparent 70%
+      );
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .card > *:not(.spotlight) {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Mute / Sound Toggle Button */
+    .sound-btn {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--orange);
+      border: 1px solid rgba(255, 106, 0, 0.5);
+      color: #09090b;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 15px var(--orange-glow);
+      transition: all 0.25s ease;
+      z-index: 5;
+    }
+    .sound-btn.muted {
+      background: rgba(255, 106, 0, 0.12);
+      border-color: rgba(255, 106, 0, 0.35);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: none;
+    }
+    .sound-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #09090b;
+      animation: pulseDot 1.4s infinite;
+    }
+    .sound-btn.muted .sound-dot {
+      background: var(--muted);
+      animation: none;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
+
+    /* Avatar with Glowing Rotating Ring */
+    .avatar-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      margin: 16px auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--orange), transparent 40%, #ff9900 70%, transparent 90%, var(--orange));
+      animation: spinRing 4s linear infinite;
+      box-shadow: 0 0 28px var(--orange-glow);
+      transition: transform 0.35s ease;
+    }
+    .avatar-wrap:hover .avatar-ring {
+      animation-duration: 1.6s;
+    }
+
+    @keyframes spinRing {
+      100% { transform: rotate(360deg); }
+    }
+
+    .avatar-inner {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: #111115;
+      border: 3px solid #070709;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--orange);
+      text-shadow: 0 0 18px var(--orange-glow);
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: 2px;
+      left: 2px;
+      background: #141419;
+      border: 1px solid var(--orange);
+      color: #ffb884;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+    .avatar-wrap:hover .avatar-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      margin-bottom: 2px;
+    }
+    .en-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--orange-soft);
+      border: 1px solid rgba(255, 106, 0, 0.35);
+      color: #ffbe8f;
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .company {
+      font-family: 'Outfit', 'Cairo', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .company span {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Mode Switcher Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--orange-soft);
+      color: #ffd0ad;
+      border: 1px solid rgba(255, 106, 0, 0.4);
+      box-shadow: 0 0 14px rgba(255, 106, 0, 0.15);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeTab 0.25s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Save Contact Primary Button */
+    .save-btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-bright));
+      color: #09090b;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(255, 106, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 14px;
+    }
+
+    .save-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(255, 106, 0, 0.55);
+    }
+    .save-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Action Buttons Grid */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: stretch;
+      gap: 7px;
+    }
+
+    .action-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 11px 14px;
+      color: var(--text);
+      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .action-btn:hover {
+      background: rgba(255, 106, 0, 0.12);
+      border-color: var(--orange);
+      transform: translateX(-3px);
+      box-shadow: 0 6px 20px rgba(255, 106, 0, 0.18);
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .copy-chip {
+      width: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+      color: #ffb682;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .copy-chip:hover {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+      color: #fff;
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: right;
+    }
+
+    .icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--orange-soft);
+      border: 1px solid rgba(255, 106, 0, 0.3);
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .btn-sub {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .arrow {
+      color: var(--orange);
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    /* Services / Studio Tab */
+    .services-box {
+      text-align: right;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .services-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffbe8f;
+      margin-bottom: 10px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: var(--orange-soft);
+      border: 1px solid rgba(255, 106, 0, 0.3);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tag:hover, .tag.selected {
+      background: var(--orange);
+      color: #09090b;
+      border-color: var(--orange);
+    }
+    .quick-brief-btn {
+      width: 100%;
+      border: 1px solid rgba(255, 106, 0, 0.45);
+      background: rgba(255, 106, 0, 0.14);
+      color: #ffd2b3;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .quick-brief-btn:hover {
+      background: var(--orange);
+      color: #09090b;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 16px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      color: #6b6b78;
+      letter-spacing: 1px;
+    }
+    .footer span {
+      color: var(--orange);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--orange);
+      color: #000;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 20px;
+      border-radius: 99px;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(255, 106, 0, 0.45);
+      transition: transform 0.3s ease;
+      white-space: nowrap;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Hidden photo input for instant preview */
+    #photoInput {
+      display: none;
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Scroll Progress -->
-    <div class="scroll-progress" id="scroll-progress"></div>
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <canvas id="ps-canvas"></canvas>
 
-    <!-- Custom Cursor -->
-    <div class="custom-cursor" id="cursor"></div>
-    <div class="custom-cursor-follower" id="cursor-follower"></div>
+  <!-- Floating Design Elements -->
+  <div class="floating-tools" id="floatingTools"></div>
 
-    <!-- Canvas Background -->
-    <canvas id="particles-canvas"></canvas>
+  <main class="card" id="tiltCard">
+    <div class="spotlight" id="spotlight"></div>
 
-    <!-- Navigation -->
-    <nav>
-        <a href="#" class="logo" data-en="Ahmed Belal" data-ar="أحمد بلال">أحمد بلال</a>
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#hero" class="active" data-en="Home" data-ar="الرئيسية">الرئيسية</a></li>
-            <li><a href="#about" data-en="About" data-ar="من أنا">من أنا</a></li>
-            <li><a href="#skills" data-en="Skills" data-ar="المهارات">المهارات</a></li>
-            <li><a href="#projects" data-en="Projects" data-ar="المشاريع">المشاريع</a></li>
-            <li><a href="#contact" data-en="Contact" data-ar="اتصل بي">اتصل بي</a></li>
-        </ul>
-        <div class="nav-controls">
-            <button class="btn-toggle" id="sound-toggle" title="تفعيل/كتم الصوت التفاعلي">
-                <i class="fas fa-volume-mute"></i>
-            </button>
-            <button class="btn-toggle" id="theme-toggle" title="تبديل الوضع">
-                <i class="fas fa-moon"></i>
-            </button>
-            <button class="btn-toggle" id="lang-toggle" title="Switch Language">
-                <i class="fas fa-language"></i>
-            </button>
-            <div class="burger" id="burger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <div class="hero-badge" id="status-badge" title="اضغط لتوليد نبضة تفاعلية">
-                    <span class="status-dot"></span>
-                    <span data-en="Available for New Projects" data-ar="متاح للمشاريع الجديدة">متاح للمشاريع الجديدة</span>
-                </div>
-                <h1 class="hero-title">
-                    <span data-en="Hello, I'm" data-ar="مرحباً، أنا">مرحباً، أنا</span><br>
-                    <span>Ahmed Belal</span>
-                </h1>
-                <div class="typewriter-container">
-                    <span id="typewriter-text"></span><span class="cursor-blink">|</span>
-                </div>
-                <p class="hero-desc" data-en="Crafting high-performance web applications, interactive user experiences, and robust digital solutions with modern technology." data-ar="أقوم بتطوير تطبيقات ويب عالية الأداء، وتجارب مستخدم تفاعلية، وحلول برمجية متكاملة باستخدام أحدث التقنيات.">
-                    أقوم بتطوير تطبيقات ويب عالية الأداء، وتجارب مستخدم تفاعلية، وحلول برمجية متكاملة باستخدام أحدث التقنيات.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">
-                        <span data-en="View Projects" data-ar="عرض مشاريعي">عرض مشاريعي</span>
-                        <i class="fas fa-arrow-left arrow-icon"></i>
-                    </a>
-                    <a href="#contact" class="btn btn-secondary">
-                        <span data-en="Contact Me" data-ar="تواصل معي">تواصل معي</span>
-                        <i class="far fa-envelope"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-img-container">
-                <div class="hero-avatar-wrapper" id="avatar-pulse" title="انقر لإرسال موجة طاقة">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="Ahmed Belal" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png'">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about">
-        <div class="section-header">
-            <span class="section-tag" data-en="ABOUT ME" data-ar="من أنا">من أنا</span>
-            <h2 class="section-title"><span data-en="My Story &" data-ar="نبذة عن">نبذة عن</span> <span data-en="Passions" data-ar="شغفي">شغفي</span></h2>
-        </div>
-        <div class="about-grid">
-            <div class="about-stats">
-                <div class="stat-card">
-                    <div class="stat-num" data-target="3">0</div>
-                    <p data-en="Years Experience" data-ar="سنوات خبرة">سنوات خبرة</p>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-num" data-target="25">0</div>
-                    <p data-en="Completed Projects" data-ar="مشاريع منجزة">مشاريع منجزة</p>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-num" data-target="15">0</div>
-                    <p data-en="Happy Clients" data-ar="عملاء سعداء">عملاء سعداء</p>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-num" data-target="150">0</div>
-                    <p data-en="Contributions" data-ar="مساهمات برمجية">مساهمات برمجية</p>
-                </div>
-            </div>
-
-            <div>
-                <div class="about-tabs">
-                    <button class="about-tab-btn active" data-tab="story" data-en="Who I Am" data-ar="من هو أحمد؟">من هو أحمد؟</button>
-                    <button class="about-tab-btn" data-tab="workflow" data-en="My Workflow" data-ar="منهجية العمل">منهجية العمل</button>
-                    <button class="about-tab-btn" data-tab="services" data-en="Services" data-ar="الخدمات">الخدمات</button>
-                </div>
-
-                <div class="about-panel active" id="tab-story">
-                    <h3 style="font-size: 1.7rem; margin-bottom: 0.9rem;" data-en="Who is Ahmed Belal?" data-ar="من هو أحمد بلال؟">من هو أحمد بلال؟</h3>
-                    <p style="line-height: 1.85; color: var(--text-muted); margin-bottom: 1.5rem;" data-en="I am a passionate software developer specializing in building modern web applications. I focus on writing clean, scalable code, and delivering seamless user interfaces that leave a lasting impression." data-ar="أنا مطور برمجيات شغوف متخصص في بناء تطبيقات الويب الحديثة. أركز على كتابة كود نظيف وقابل للتوسع، وتقديم واجهات مستخدم سلسة وتفاعلية تترك انطباعاً متميزاً.">
-                        أنا مطور برمجيات شغوف متخصص في بناء تطبيقات الويب الحديثة. أركز على كتابة كود نظيف وقابل للتوسع، وتقديم واجهات مستخدم سلسة وتفاعلية تترك انطباعاً متميزاً.
-                    </p>
-                </div>
-
-                <div class="about-panel" id="tab-workflow">
-                    <h3 style="font-size: 1.7rem; margin-bottom: 0.9rem;" data-en="From Idea to Production" data-ar="من الفكرة إلى الإطلاق">من الفكرة إلى الإطلاق</h3>
-                    <p style="line-height: 1.85; color: var(--text-muted); margin-bottom: 1.5rem;" data-en="Every project starts with understanding user goals, prototyping interactive flows, writing modular code, and optimizing performance across all screen sizes." data-ar="يبدأ كل مشروع بفهم أهداف المستخدم، وبناء نماذج تفاعلية سريعة، وكتابة كود منظم وقابل للصيانة، مع تحسين السرعة والأداء على مختلف الأجهزة.">
-                        يبدأ كل مشروع بفهم أهداف المستخدم، وبناء نماذج تفاعلية سريعة، وكتابة كود منظم وقابل للصيانة، مع تحسين السرعة والأداء على مختلف الأجهزة.
-                    </p>
-                </div>
-
-                <div class="about-panel" id="tab-services">
-                    <h3 style="font-size: 1.7rem; margin-bottom: 0.9rem;" data-en="What I Deliver" data-ar="ماذا أقدم؟">ماذا أقدم؟</h3>
-                    <p style="line-height: 1.85; color: var(--text-muted); margin-bottom: 1.5rem;" data-en="Responsive web applications, interactive landing pages, REST API integrations, and modern UI implementations tailored to your brand." data-ar="تطبيقات ويب متجاوبة، وصفحات هبوط تفاعلية، وربط واجهات برمجية (APIs)، وتنفيذ واجهات عصرية تعكس هوية مشروعك.">
-                        تطبيقات ويب متجاوبة، وصفحات هبوط تفاعلية، وربط واجهات برمجية (APIs)، وتنفيذ واجهات عصرية تعكس هوية مشروعك.
-                    </p>
-                </div>
-
-                <a href="#contact" class="btn btn-primary" id="start-project-btn">
-                    <span data-en="Start a Project" data-ar="ابدأ مشروعك الآن">ابدأ مشروعك الآن</span>
-                    <i class="fas fa-rocket"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills">
-        <div class="section-header">
-            <span class="section-tag" data-en="MY TOOLKIT" data-ar="مهاراتي التقنية">مهاراتي التقنية</span>
-            <h2 class="section-title"><span data-en="Technologies &" data-ar="التقنيات و">التقنيات و</span> <span data-en="Tools" data-ar="الأدوات">الأدوات</span></h2>
-        </div>
-        <div class="skills-container">
-            <div class="skill-group">
-                <div class="skill-group-title">
-                    <i class="fas fa-code"></i>
-                    <h3 data-en="Frontend Development" data-ar="تطوير الواجهات">تطوير الواجهات</h3>
-                </div>
-                <div class="skill-item" title="انقر لإعادة تحريك الشريط">
-                    <div class="skill-info"><span>HTML5 / CSS3</span><span>95%</span></div>
-                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="95%"></div></div>
-                </div>
-                <div class="skill-item" title="انقر لإعادة تحريك الشريط">
-                    <div class="skill-info"><span>JavaScript (ES6+)</span><span>90%</span></div>
-                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div>
-                </div>
-                <div class="skill-item" title="انقر لإعادة تحريك الشريط">
-                    <div class="skill-info"><span>React.js / Next.js</span><span>85%</span></div>
-                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85%"></div></div>
-                </div>
-            </div>
-
-            <div class="skill-group">
-                <div class="skill-group-title">
-                    <i class="fas fa-server"></i>
-                    <h3 data-en="Backend Development" data-ar="تطوير الخلفيات">تطوير الخلفيات</h3>
-                </div>
-                <div class="skill-item" title="انقر لإعادة تحريك الشريط">
-                    <div class="skill-info"><span>Node.js / Express</span><span>80%</span></div>
-                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80%"></div></div>
-                </div>
-                <div class="skill-item" title="انقر لإعادة تحريك الشريط">
-                    <div class="skill-info"><span>Python / Django</span><span>75%</span></div>
-                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="75%"></div></div>
-                </div>
-                <div class="skill-item" title="انقر لإعادة تحريك الشريط">
-                    <div class="skill-info"><span>Databases (SQL / MongoDB)</span><span>80%</span></div>
-                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80%"></div></div>
-                </div>
-            </div>
-
-            <div class="skill-group">
-                <div class="skill-group-title">
-                    <i class="fas fa-tools"></i>
-                    <h3 data-en="Tools & Others" data-ar="أدوات وبيئة العمل">أدوات وبيئة العمل</h3>
-                </div>
-                <div class="skill-item" title="انقر لإعادة تحريك الشريط">
-                    <div class="skill-info"><span>Git & GitHub</span><span>90%</span></div>
-                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div>
-                </div>
-                <div class="skill-item" title="انقر لإعادة تحريك الشريط">
-                    <div class="skill-info"><span>UI/UX Design (Figma)</span><span>75%</span></div>
-                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="75%"></div></div>
-                </div>
-                <div class="skill-item" title="انقر لإعادة تحريك الشريط">
-                    <div class="skill-info"><span>RESTful APIs</span><span>88%</span></div>
-                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88%"></div></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Interactive Color & Canvas Lab -->
-        <div class="interactive-lab">
-            <div>
-                <strong data-en="Interactive Accent & Canvas Lab" data-ar="مختبر الألوان والتفاعل الحي">مختبر الألوان والتفاعل الحي</strong>
-                <p style="color: var(--text-muted); font-size: 0.88rem;" data-en="Pick an accent color or burst particles across the background." data-ar="اختر لوناً مميزاً للواجهة أو أطلق موجة جسيمات في الخلفية.">اختر لوناً مميزاً للواجهة أو أطلق موجة جسيمات في الخلفية.</p>
-            </div>
-            <div class="swatch-group">
-                <button class="swatch-btn selected" data-color="#00f2fe" data-dark="#4facfe" style="background: #00f2fe;" title="Cyan"></button>
-                <button class="swatch-btn" data-color="#ff007f" data-dark="#c026d3" style="background: #ff007f;" title="Magenta"></button>
-                <button class="swatch-btn" data-color="#10b981" data-dark="#059669" style="background: #10b981;" title="Emerald"></button>
-                <button class="swatch-btn" data-color="#f59e0b" data-dark="#d97706" style="background: #f59e0b;" title="Amber"></button>
-                <button class="btn btn-secondary" id="burst-btn" style="padding: 0.5rem 1.1rem; font-size: 0.85rem;">
-                    <i class="fas fa-sparkles"></i>
-                    <span data-en="Burst" data-ar="انفجار جسيمات">انفجار جسيمات</span>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects">
-        <div class="section-header">
-            <span class="section-tag" data-en="PORTFOLIO" data-ar="معرض الأعمال">معرض الأعمال</span>
-            <h2 class="section-title"><span data-en="Featured" data-ar="أبرز">أبرز</span> <span data-en="Projects" data-ar="المشاريع">المشاريع</span></h2>
-        </div>
-
-        <div class="projects-toolbar">
-            <input type="text" class="project-search" id="project-search" placeholder="ابحث عن مشروع أو تقنية..." data-en-placeholder="Search project or tech..." data-ar-placeholder="ابحث عن مشروع أو تقنية...">
-            <div class="project-filters">
-                <button class="filter-btn active" data-filter="all" data-en="All" data-ar="الكل">الكل</button>
-                <button class="filter-btn" data-filter="web" data-en="Web Apps" data-ar="تطبيقات ويب">تطبيقات ويب</button>
-                <button class="filter-btn" data-filter="design" data-en="UI/UX" data-ar="تصاميم">تصاميم</button>
-                <button class="filter-btn" data-filter="other" data-en="Other" data-ar="أخرى">أخرى</button>
-            </div>
-        </div>
-
-        <div class="projects-grid" id="projects-grid">
-            <!-- Project 1 -->
-            <div class="project-card" data-category="web" data-extra-en="Includes Stripe & PayPal checkout, inventory alerts, and real-time sales analytics." data-extra-ar="يتضمن إتمام دفع متكامل، وتنبيهات المخزون، وإحصائيات مبيعات لحظية.">
-                <div class="project-img">
-                    <i class="fas fa-shopping-cart"></i>
-                </div>
-                <div class="project-content">
-                    <div class="project-tags">
-                        <span class="project-tag">React</span>
-                        <span class="project-tag">Node.js</span>
-                    </div>
-                    <h3 class="project-title" data-en="E-Commerce Platform" data-ar="منصة تجارة إلكترونية">منصة تجارة إلكترونية</h3>
-                    <p class="project-desc" data-en="Full-featured online store with payment gateway integration and dynamic admin dashboard." data-ar="متجر إلكتروني متكامل يدعم بوابات الدفع ولوحة تحكم متقدمة لإدارة المنتجات والطلبات.">
-                        متجر إلكتروني متكامل يدعم بوابات الدفع ولوحة تحكم متقدمة لإدارة المنتجات والطلبات.
-                    </p>
-                    <div class="project-links">
-                        <a href="#" class="project-link view-details"><i class="fas fa-info-circle"></i> <span data-en="Details" data-ar="التفاصيل">التفاصيل</span></a>
-                        <a href="https://github.com/Benklenton" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 2 -->
-            <div class="project-card" data-category="web" data-extra-en="Real-time WebSocket updates, drag-and-drop Kanban columns, and role permissions." data-extra-ar="تحديثات فورية، ولوحات كانبان بالسحب والإفلات، وصلاحيات متعددة للفرق.">
-                <div class="project-img">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="project-content">
-                    <div class="project-tags">
-                        <span class="project-tag">Vue.js</span>
-                        <span class="project-tag">Firebase</span>
-                    </div>
-                    <h3 class="project-title" data-en="Task Management System" data-ar="نظام إدارة المهام">نظام إدارة المهام</h3>
-                    <p class="project-desc" data-en="Collaborative tool for teams with real-time updates, kanban boards, and chat." data-ar="أداة تعاونية لفرق العمل تدعم التحديث اللحظي ولوحات كانبان ومحادثات تفاعلية.">
-                        أداة تعاونية لفرق العمل تدعم التحديث اللحظي ولوحات كانبان ومحادثات تفاعلية.
-                    </p>
-                    <div class="project-links">
-                        <a href="#" class="project-link view-details"><i class="fas fa-info-circle"></i> <span data-en="Details" data-ar="التفاصيل">التفاصيل</span></a>
-                        <a href="https://github.com/Benklenton" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="project-card" data-category="design" data-extra-en="Interactive component library, dark/light tokens, and smooth micro-interactions." data-extra-ar="مكتبة مكونات تفاعلية، وهوية لونية متكاملة، وحركات انتقالية سلسة.">
-                <div class="project-img">
-                    <i class="fas fa-paint-brush"></i>
-                </div>
-                <div class="project-content">
-                    <div class="project-tags">
-                        <span class="project-tag">Figma</span>
-                        <span class="project-tag">UI/UX</span>
-                    </div>
-                    <h3 class="project-title" data-en="FinTech App Design" data-ar="تصميم تطبيق مالي">تصميم تطبيق مالي</h3>
-                    <p class="project-desc" data-en="Modern and sleek mobile wallet UI concept focused on intuitive transactions." data-ar="مفهوم تصميم عصري لمحفظة مالية على الجوال يركز على سهولة الاستخدام والتحويلات.">
-                        مفهوم تصميم عصري لمحفظة مالية على الجوال يركز على سهولة الاستخدام والتحويلات.
-                    </p>
-                    <div class="project-links">
-                        <a href="#" class="project-link view-details"><i class="fas fa-info-circle"></i> <span data-en="Details" data-ar="التفاصيل">التفاصيل</span></a>
-                        <a href="https://github.com/Benklenton" target="_blank" class="project-link"><i class="fab fa-github"></i> GitHub</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="section-header">
-            <span class="section-tag" data-en="GET IN TOUCH" data-ar="تواصل معي">تواصل معي</span>
-            <h2 class="section-title"><span data-en="Let's Build" data-ar="لنصنع">لنصنع</span> <span data-en="Something Great" data-ar="شيئاً عظيماً">شيئاً عظيماً</span></h2>
-        </div>
-        <div class="contact-container">
-            <div class="contact-info-box">
-                <div class="info-item">
-                    <div class="info-item-left">
-                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
-                        <div class="info-details">
-                            <h4 data-en="Email" data-ar="البريد الإلكتروني">البريد الإلكتروني</h4>
-                            <p id="email-val">Ahmefbelal2@gmail.com</p>
-                        </div>
-                    </div>
-                    <button class="copy-btn" data-copy="Ahmefbelal2@gmail.com" title="نسخ البريد"><i class="far fa-copy"></i></button>
-                </div>
-                <div class="info-item">
-                    <div class="info-item-left">
-                        <div class="info-icon"><i class="fas fa-phone"></i></div>
-                        <div class="info-details">
-                            <h4 data-en="Phone" data-ar="الهاتف">الهاتف</h4>
-                            <p id="phone-val">01021699718</p>
-                        </div>
-                    </div>
-                    <button class="copy-btn" data-copy="01021699718" title="نسخ الرقم"><i class="far fa-copy"></i></button>
-                </div>
-                <div class="info-item">
-                    <div class="info-item-left">
-                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
-                        <div class="info-details">
-                            <h4 data-en="Location" data-ar="الموقع">الموقع</h4>
-                            <p data-en="Tanta, Egypt" data-ar="طنطا، مصر">طنطا، مصر</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="contact-form-box">
-                <form id="contact-form">
-                    <div class="form-group">
-                        <input type="text" class="form-control" id="name" required placeholder="الاسم" data-en-placeholder="Your Name" data-ar-placeholder="الاسم">
-                    </div>
-                    <div class="form-group">
-                        <input type="email" class="form-control" id="email" required placeholder="البريد الإلكتروني" data-en-placeholder="Your Email" data-ar-placeholder="البريد الإلكتروني">
-                    </div>
-                    <div class="form-group">
-                        <textarea class="form-control" id="message" required placeholder="رسالتك" data-en-placeholder="Your Message" data-ar-placeholder="رسالتك"></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">
-                        <span data-en="Send Message" data-ar="إرسال الرسالة">إرسال الرسالة</span>
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="social-links">
-            <a href="https://github.com/Benklenton" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
-            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
-            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-        </div>
-        <p>&copy; <span id="year"></span> Ahmed Belal. <span data-en="All Rights Reserved." data-ar="جميع الحقوق محفوظة.">جميع الحقوق محفوظة.</span></p>
-    </footer>
-
-    <!-- Scroll To Top Button -->
-    <button class="scroll-top-btn" id="scroll-top" title="العودة للأعلى">
-        <i class="fas fa-arrow-up"></i>
+    <button class="sound-btn" id="soundToggle" type="button" onclick="toggleMute(event)">
+      <span class="sound-dot"></span>
+      <span id="soundLabel">كتم الصوت</span>
     </button>
 
-    <!-- Toast Notification -->
-    <div class="toast" id="toast">
-        <i class="fas fa-check-circle" style="color: var(--primary);"></i>
-        <span id="toast-msg">تم النسخ</span>
+    <div class="avatar-wrap" onclick="triggerPhotoPicker()" title="اضغط لتجربة معاينة صورة شخصية">
+      <div class="avatar-ring"></div>
+      <div class="avatar-inner" id="avatarInner">
+        <span id="avatarInitials">AB</span>
+      </div>
+      <span class="avatar-badge">معاينة صورة</span>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)" />
+
+    <h1>أحمد بلال</h1>
+    <div class="en-name">Ahmed Belal</div>
+
+    <div class="role-pill">✦ مصمم جرافيك • Graphic Designer</div>
+    <div class="company">Works at <span>Waves Printing</span></div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" onclick="switchTab('contact', this)">التواصل السريع</button>
+      <button class="tab-btn" type="button" onclick="switchTab('services', this)">الخدمات والطباعة</button>
     </div>
 
-    <!-- Project Details Modal -->
-    <div class="modal" id="project-modal">
-        <div class="modal-content">
-            <button class="modal-close" id="modal-close">&times;</button>
-            <div id="modal-tags" class="project-tags" style="margin-bottom: 0.75rem;"></div>
-            <h3 id="modal-title" style="margin-bottom: 0.85rem; font-size: 1.7rem;"></h3>
-            <p id="modal-desc" style="color: var(--text-muted); line-height: 1.75; margin-bottom: 0.9rem;"></p>
-            <p id="modal-extra" style="color: var(--primary); font-size: 0.92rem; line-height: 1.65; margin-bottom: 1.6rem;"></p>
-            <div class="modal-footer" style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                <a href="#contact" id="modal-inquiry-btn" class="btn btn-primary" style="padding: 0.65rem 1.5rem;">
-                    <i class="fas fa-paper-plane"></i>
-                    <span data-en="Request Similar" data-ar="اطلب مشروعاً مشابهاً">اطلب مشروعاً مشابهاً</span>
-                </a>
-                <a href="https://github.com/Benklenton" target="_blank" class="btn btn-secondary" style="padding: 0.65rem 1.5rem;">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
+    <div class="tab-panel active" id="tab-contact">
+      <button class="save-btn" type="button" onclick="saveVCard()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        حفظ جهة الاتصال (Save Contact)
+      </button>
+
+      <div class="actions">
+        <div class="action-row">
+          <a class="action-btn" href="tel:+201021699718" onclick="playClick()">
+            <div class="btn-left">
+              <div class="icon-box">📞</div>
+              <div>
+                <div class="btn-title">اتصال مباشر</div>
+                <div class="btn-sub">01021699718</div>
+              </div>
             </div>
+            <span class="arrow">←</span>
+          </a>
+          <button class="copy-chip" type="button" title="نسخ الرقم" onclick="copyText('+201021699718', 'تم نسخ رقم الهاتف ✅')">نسخ</button>
         </div>
+
+        <a class="action-btn" href="https://wa.me/201021699718" target="_blank" rel="noopener" onclick="playClick()">
+          <div class="btn-left">
+            <div class="icon-box">💬</div>
+            <div>
+              <div class="btn-title">واتساب</div>
+              <div class="btn-sub">Chat on WhatsApp</div>
+            </div>
+          </div>
+          <span class="arrow">←</span>
+        </a>
+
+        <div class="action-row">
+          <a class="action-btn" href="mailto:Ahmefbelal2@gmail.com" onclick="playClick()">
+            <div class="btn-left">
+              <div class="icon-box">✉️</div>
+              <div>
+                <div class="btn-title">البريد الإلكتروني</div>
+                <div class="btn-sub">Ahmefbelal2@gmail.com</div>
+              </div>
+            </div>
+            <span class="arrow">←</span>
+          </a>
+          <button class="copy-chip" type="button" title="نسخ البريد" onclick="copyText('Ahmefbelal2@gmail.com', 'تم نسخ البريد الإلكتروني ✅')">نسخ</button>
+        </div>
+
+        <a class="action-btn" href="https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8" target="_blank" rel="noopener" onclick="playClick()">
+          <div class="btn-left">
+            <div class="icon-box">📍</div>
+            <div>
+              <div class="btn-title">موقع العمل</div>
+              <div class="btn-sub">Waves Printing</div>
+            </div>
+          </div>
+          <span class="arrow">←</span>
+        </a>
+      </div>
     </div>
 
-    <!-- JavaScript For Interactivity -->
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
+    <div class="tab-panel" id="tab-services">
+      <div class="services-box">
+        <div class="services-title">اختر نوع التصميم المطلوب لإرسال طلب سريع عبر واتساب:</div>
+        <div class="tags" id="serviceTags">
+          <span class="tag selected" onclick="selectService(this)">هوية بصرية</span>
+          <span class="tag" onclick="selectService(this)">مطبوعات وتغليف</span>
+          <span class="tag" onclick="selectService(this)">سوشيال ميديا</span>
+          <span class="tag" onclick="selectService(this)">بنرات ولوحات</span>
+          <span class="tag" onclick="selectService(this)">بروفات طباعة CMYK</span>
+        </div>
+        <button class="quick-brief-btn" type="button" onclick="sendServiceWhatsApp()">
+          💬 إرسال طلب تصميم عبر واتساب
+        </button>
+      </div>
+    </div>
 
-        let currentLang = 'ar';
-        let soundEnabled = false;
-        let audioCtx = null;
+    <div class="footer">NFC DIGITAL CARD • <span>DESIGNED BY AHMED BELAL</span></div>
+  </main>
 
-        function playClickSound(freq = 520, duration = 0.06) {
-            if (!soundEnabled) return;
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + duration);
-            } catch (_) {}
+  <div class="toast" id="toast">تم تجهيز ملف جهة الاتصال ✅</div>
+
+  <script>
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // Copy to Clipboard
+    function copyText(val, msg) {
+      playClick();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast(msg)).catch(() => fallbackCopy(val, msg));
+      } else {
+        fallbackCopy(val, msg);
+      }
+    }
+    function fallbackCopy(val, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    // Tabs & Services
+    let selectedService = 'هوية بصرية';
+    function switchTab(name, btn) {
+      playClick();
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+    }
+    function selectService(el) {
+      playClick();
+      document.querySelectorAll('#serviceTags .tag').forEach(t => t.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedService = el.textContent.trim();
+    }
+    function sendServiceWhatsApp() {
+      playClick();
+      const text = encodeURIComponent(`مرحباً أستاذ أحمد، أرغب في الاستفسار عن تصميم (${selectedService}) عبر Waves Printing.`);
+      window.open(`https://wa.me/201021699718?text=${text}`, '_blank', 'noopener');
+    }
+
+    // Instant Photo Preview
+    function triggerPhotoPicker() {
+      playClick();
+      document.getElementById('photoInput').click();
+    }
+    function previewPhoto(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const inner = document.getElementById('avatarInner');
+        inner.innerHTML = `<img src="${reader.result}" alt="Ahmed Belal">`;
+        showToast('تم تحديث معاينة الصورة ✅');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 3D Card Tilt & Spotlight
+    const card = document.getElementById('tiltCard');
+    const spotlight = document.getElementById('spotlight');
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y / rect.height) - 0.5) * -10;
+      const ry = ((x / rect.width) - 0.5) * 10;
+      card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      spotlight.style.setProperty('--mx', `${x}px`);
+      spotlight.style.setProperty('--my', `${y}px`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    // 1. Floating Design Tool Chips
+    const tools = ['Ai', 'T', '✎', '⌘', '⬚', '◈', '⊞', '✂', 'CMYK', 'RGB', '300dpi', '✦'];
+    const container = document.getElementById('floatingTools');
+    for (let i = 0; i < 15; i++) {
+      const el = document.createElement('div');
+      el.className = 'tool-chip';
+      const size = Math.random() * 24 + 34;
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.fontSize = (size * 0.34) + 'px';
+      el.style.left = (Math.random() * 94) + '%';
+      el.style.animationDuration = (Math.random() * 14 + 12) + 's';
+      el.style.animationDelay = (-Math.random() * 20) + 's';
+      el.textContent = tools[i % tools.length];
+      container.appendChild(el);
+    }
+
+    // 2. Interactive Particles Canvas + Click Burst
+    const canvas = document.getElementById('ps-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [], bursts = [];
+    const pointer = { x: -999, y: -999 };
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.addEventListener('pointermove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    });
+
+    window.addEventListener('pointerdown', (e) => {
+      for (let k = 0; k < 10; k++) {
+        const angle = (Math.PI * 2 * k) / 10 + Math.random() * 0.3;
+        const speed = Math.random() * 2.6 + 1.2;
+        bursts.push({
+          x: e.clientX,
+          y: e.clientY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 0.9,
+          r: Math.random() * 2.4 + 1.2
+        });
+      }
+    });
+
+    for (let i = 0; i < 38; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2 + 1,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: (Math.random() - 0.5) * 0.65
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+
+      particles.forEach((p, i) => {
+        const dxp = p.x - pointer.x;
+        const dyp = p.y - pointer.y;
+        const distP = Math.hypot(dxp, dyp);
+        if (distP < 95 && distP > 0) {
+          p.x += (dxp / distP) * 1.1;
+          p.y += (dyp / distP) * 1.1;
         }
 
-        const toast = document.getElementById('toast');
-        const toastMsg = document.getElementById('toast-msg');
-        let toastTimer = null;
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
 
-        function showToast(msg) {
-            toastMsg.textContent = msg;
-            toast.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 106, 0, 0.55)';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 110) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(255, 106, 0, ${0.14 * (1 - dist / 110)})`;
+            ctx.stroke();
+          }
         }
+      });
 
-        // Sound Toggle
-        const soundToggle = document.getElementById('sound-toggle');
-        soundToggle.addEventListener('click', () => {
-            soundEnabled = !soundEnabled;
-            soundToggle.classList.toggle('active-sound', soundEnabled);
-            soundToggle.innerHTML = soundEnabled ? '<i class="fas fa-volume-up"></i>' : '<i class="fas fa-volume-mute"></i>';
-            playClickSound(680, 0.09);
-            showToast(soundEnabled
-                ? (currentLang === 'ar' ? 'تم تفعيل الصوت التفاعلي' : 'Interactive sound enabled')
-                : (currentLang === 'ar' ? 'تم كتم الصوت' : 'Sound muted'));
-        });
-
-        // Custom Cursor Movement
-        const cursor = document.getElementById('cursor');
-        const follower = document.getElementById('cursor-follower');
-
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-            setTimeout(() => {
-                follower.style.left = e.clientX + 'px';
-                follower.style.top = e.clientY + 'px';
-            }, 45);
-        });
-
-        document.querySelectorAll('a, button, .project-card, .filter-btn, .skill-item, .hero-badge, .hero-avatar-wrapper').forEach(item => {
-            item.addEventListener('mouseenter', () => document.body.classList.add('hovered'));
-            item.addEventListener('mouseleave', () => document.body.classList.remove('hovered'));
-            item.addEventListener('click', () => playClickSound(540, 0.05));
-        });
-
-        // Theme Toggle
-        const themeToggle = document.getElementById('theme-toggle');
-        themeToggle.addEventListener('click', () => {
-            document.body.classList.toggle('light-theme');
-            const isLight = document.body.classList.contains('light-theme');
-            themeToggle.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-        });
-
-        // Language Toggle (AR / EN)
-        const langToggle = document.getElementById('lang-toggle');
-        langToggle.addEventListener('click', () => {
-            currentLang = currentLang === 'ar' ? 'en' : 'ar';
-            document.documentElement.lang = currentLang;
-            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-            document.body.classList.toggle('en', currentLang === 'en');
-
-            document.querySelectorAll('[data-en]').forEach(el => {
-                el.textContent = el.getAttribute(`data-${currentLang}`);
-            });
-
-            document.querySelectorAll('[data-en-placeholder]').forEach(el => {
-                el.placeholder = el.getAttribute(`data-${currentLang}-placeholder`);
-            });
-
-            resetTypewriter();
-        });
-
-        // Interactive Typewriter
-        const stringsAr = ["مطور واجهات أمامية", "مطور تطبيقات ويب", "مهندس برمجيات شغوف"];
-        const stringsEn = ["Frontend Developer", "Web Applications Developer", "Passionate Software Engineer"];
-        let stringIdx = 0;
-        let charIdx = 0;
-        let isDeleting = false;
-        let typeTimer = null;
-        const typewriterEl = document.getElementById('typewriter-text');
-
-        function type() {
-            const currentStrings = currentLang === 'ar' ? stringsAr : stringsEn;
-            const currentText = currentStrings[stringIdx];
-
-            if (isDeleting) {
-                typewriterEl.textContent = currentText.substring(0, charIdx - 1);
-                charIdx--;
-            } else {
-                typewriterEl.textContent = currentText.substring(0, charIdx + 1);
-                charIdx++;
-            }
-
-            let typeSpeed = isDeleting ? 40 : 95;
-            if (!isDeleting && charIdx === currentText.length) {
-                typeSpeed = 1400;
-                isDeleting = true;
-            } else if (isDeleting && charIdx === 0) {
-                isDeleting = false;
-                stringIdx = (stringIdx + 1) % currentStrings.length;
-                typeSpeed = 450;
-            }
-            typeTimer = setTimeout(type, typeSpeed);
+      for (let b = bursts.length - 1; b >= 0; b--) {
+        const sp = bursts[b];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.alpha -= 0.03;
+        if (sp.alpha <= 0) {
+          bursts.splice(b, 1);
+          continue;
         }
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 145, 0, ${sp.alpha})`;
+        ctx.fill();
+      }
 
-        function resetTypewriter() {
-            clearTimeout(typeTimer);
-            stringIdx = 0;
-            charIdx = 0;
-            isDeleting = false;
-            typewriterEl.textContent = '';
-            type();
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // 3. Sleek Autoplay Ambient Sound + Mute Button
+    let audioCtx = null;
+    let isMuted = false;
+    let ambientStarted = false;
+    let masterGain = null;
+    let pulseTimer = null;
+
+    function createSleekAmbient() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        return audioCtx.resume();
+      }
+      return Promise.resolve();
+    }
+
+    function startAmbientSound() {
+      if (ambientStarted || isMuted) return;
+      createSleekAmbient().then(() => {
+        if (!audioCtx || audioCtx.state !== 'running' || ambientStarted || isMuted) return;
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        masterGain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 1.4);
+        masterGain.connect(audioCtx.destination);
+
+        const padFreqs = [87.31, 130.81, 174.61, 220.00, 261.63];
+        padFreqs.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const subGain = audioCtx.createGain();
+          const filter = audioCtx.createBiquadFilter();
+
+          osc.type = i === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          osc.detune.setValueAtTime((i - 2) * 4.5, audioCtx.currentTime);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(520, audioCtx.currentTime);
+
+          subGain.gain.setValueAtTime(i === 0 ? 0.45 : 0.16, audioCtx.currentTime);
+
+          osc.connect(filter);
+          filter.connect(subGain);
+          subGain.connect(masterGain);
+          osc.start();
+        });
+
+        pulseTimer = setInterval(() => {
+          if (!audioCtx || audioCtx.state !== 'running' || isMuted || !masterGain) return;
+          const chime = audioCtx.createOscillator();
+          const chimeGain = audioCtx.createGain();
+          const notes = [440, 523.25, 659.25, 587.33];
+          const note = notes[Math.floor(Math.random() * notes.length)];
+
+          chime.type = 'sine';
+          chime.frequency.setValueAtTime(note, audioCtx.currentTime);
+
+          chimeGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          chimeGain.gain.exponentialRampToValueAtTime(0.018, audioCtx.currentTime + 0.15);
+          chimeGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+
+          chime.connect(chimeGain);
+          chimeGain.connect(masterGain);
+          chime.start();
+          chime.stop(audioCtx.currentTime + 1.45);
+        }, 3200);
+
+        ambientStarted = true;
+        updateMuteUI();
+      }).catch(() => {});
+    }
+
+    function updateMuteUI() {
+      const btn = document.getElementById('soundToggle');
+      const label = document.getElementById('soundLabel');
+      if (isMuted) {
+        btn.classList.add('muted');
+        label.textContent = 'تشغيل الصوت';
+      } else {
+        btn.classList.remove('muted');
+        label.textContent = 'كتم الصوت';
+      }
+    }
+
+    function toggleMute(e) {
+      if (e) e.stopPropagation();
+      isMuted = !isMuted;
+      updateMuteUI();
+
+      if (isMuted) {
+        if (masterGain && audioCtx) {
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.setValueAtTime(masterGain.gain.value || 0.01, audioCtx.currentTime);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
         }
-
-        type();
-
-        // About Tabs
-        const tabBtns = document.querySelectorAll('.about-tab-btn');
-        const tabPanels = document.querySelectorAll('.about-panel');
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                tabBtns.forEach(b => b.classList.remove('active'));
-                tabPanels.forEach(p => p.classList.remove('active'));
-                btn.classList.add('active');
-                document.getElementById(`tab-${btn.getAttribute('data-tab')}`).classList.add('active');
-            });
-        });
-
-        // Clickable Skill Bars Replay
-        document.querySelectorAll('.skill-item').forEach(item => {
-            item.addEventListener('click', () => {
-                const fill = item.querySelector('.skill-bar-fill');
-                const targetWidth = fill.getAttribute('data-width');
-                fill.style.transition = 'none';
-                fill.style.width = '0%';
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
-                        fill.style.transition = 'width 0.9s cubic-bezier(0.1, 1, 0.1, 1)';
-                        fill.style.width = targetWidth;
-                    });
-                });
-            });
-        });
-
-        // Accent Swatches & Particle Burst
-        const swatches = document.querySelectorAll('.swatch-btn');
-        let activeParticleRgb = '0, 242, 254';
-
-        function hexToRgb(hex) {
-            const clean = hex.replace('#', '');
-            const num = parseInt(clean, 16);
-            return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+      } else {
+        if (!ambientStarted) {
+          startAmbientSound();
+        } else if (masterGain && audioCtx) {
+          createSleekAmbient().then(() => {
+            masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+            masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            masterGain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.6);
+          });
         }
+        playClick();
+      }
+    }
 
-        swatches.forEach(btn => {
-            btn.addEventListener('click', () => {
-                swatches.forEach(s => s.classList.remove('selected'));
-                btn.classList.add('selected');
-                const color = btn.getAttribute('data-color');
-                const dark = btn.getAttribute('data-dark');
-                document.documentElement.style.setProperty('--primary', color);
-                document.documentElement.style.setProperty('--primary-dark', dark);
-                activeParticleRgb = hexToRgb(color);
-                playClickSound(620, 0.07);
-            });
-        });
+    function playClick() {
+      if (isMuted) return;
+      createSleekAmbient().then(() => {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(560, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(210, audioCtx.currentTime + 0.075);
+        gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.085);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.085);
+      }).catch(() => {});
+    }
 
-        // Project Filter + Search
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const projectCards = document.querySelectorAll('.project-card');
-        const projectSearch = document.getElementById('project-search');
-        let activeCategory = 'all';
+    window.addEventListener('DOMContentLoaded', () => {
+      startAmbientSound();
+    });
 
-        function applyProjectFilters() {
-            const q = projectSearch.value.trim().toLowerCase();
-            projectCards.forEach(card => {
-                const catMatch = activeCategory === 'all' || card.getAttribute('data-category') === activeCategory;
-                const textMatch = !q || card.innerText.toLowerCase().includes(q);
-                card.style.display = (catMatch && textMatch) ? 'block' : 'none';
-            });
-        }
+    const unlockOnInteraction = () => {
+      if (!isMuted) {
+        startAmbientSound();
+      }
+    };
+    window.addEventListener('pointerdown', unlockOnInteraction, { once: true });
+    window.addEventListener('keydown', unlockOnInteraction, { once: true });
 
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                activeCategory = btn.getAttribute('data-filter');
-                applyProjectFilters();
-            });
-        });
+    // 4. Save Contact (vCard Download)
+    function saveVCard() {
+      playClick();
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:Ahmed Belal - أحمد بلال',
+        'N:Belal;Ahmed;;;',
+        'ORG:Waves Printing',
+        'TITLE:Graphic Designer - مصمم جرافيك',
+        'TEL;TYPE=CELL:+201021699718',
+        'EMAIL:Ahmefbelal2@gmail.com',
+        'URL:https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8',
+        'NOTE:Graphic Designer at Waves Printing',
+        'END:VCARD'
+      ].join('\n');
 
-        projectSearch.addEventListener('input', applyProjectFilters);
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Ahmed_Belal_Waves_Printing.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
 
-        // 3D Tilt Effect on Cards
-        projectCards.forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const angleX = -((rect.height / 2) - y) / 14;
-                const angleY = ((rect.width / 2) - x) / 14;
-                card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) translateY(-6px)`;
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-            });
-        });
-
-        // Scroll Animations, Progress Bar & Active Nav
-        const skillSection = document.getElementById('skills');
-        const skillBars = document.querySelectorAll('.skill-bar-fill');
-        const statNums = document.querySelectorAll('.stat-num');
-        const scrollProgress = document.getElementById('scroll-progress');
-        const scrollTopBtn = document.getElementById('scroll-top');
-        let animatedSkills = false;
-        let animatedStats = false;
-
-        function animateNumbers() {
-            statNums.forEach(num => {
-                const target = +num.getAttribute('data-target');
-                let count = 0;
-                const step = Math.max(1, target / 45);
-                const updateCount = () => {
-                    count += step;
-                    if (count < target) {
-                        num.textContent = Math.ceil(count) + '+';
-                        setTimeout(updateCount, 24);
-                    } else {
-                        num.textContent = target + '+';
-                    }
-                };
-                updateCount();
-            });
-        }
-
-        window.addEventListener('scroll', () => {
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-            scrollProgress.style.width = `${progress}%`;
-            scrollTopBtn.classList.toggle('visible', window.scrollY > 350);
-
-            const screenPos = window.innerHeight / 1.2;
-            if (skillSection.getBoundingClientRect().top < screenPos && !animatedSkills) {
-                skillBars.forEach(bar => bar.style.width = bar.getAttribute('data-width'));
-                animatedSkills = true;
-            }
-            if (document.getElementById('about').getBoundingClientRect().top < screenPos && !animatedStats) {
-                animateNumbers();
-                animatedStats = true;
-            }
-
-            let current = '';
-            document.querySelectorAll('section').forEach(section => {
-                if (pageYOffset >= section.offsetTop - 130) {
-                    current = section.getAttribute('id');
-                }
-            });
-            document.querySelectorAll('.nav-links a').forEach(a => {
-                a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
-            });
-        });
-
-        scrollTopBtn.addEventListener('click', () => {
-            playClickSound(700, 0.07);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // Copy Contact Info
-        document.querySelectorAll('.copy-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const val = btn.getAttribute('data-copy');
-                navigator.clipboard?.writeText(val).catch(() => {});
-                playClickSound(760, 0.06);
-                showToast(currentLang === 'ar' ? `تم نسخ: ${val}` : `Copied: ${val}`);
-            });
-        });
-
-        // Mobile Burger Menu
-        const burger = document.getElementById('burger');
-        const navLinks = document.getElementById('nav-links');
-        burger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            burger.classList.toggle('toggle');
-        });
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => navLinks.classList.remove('active'));
-        });
-
-        // Project Modal Interaction
-        const modal = document.getElementById('project-modal');
-        const modalClose = document.getElementById('modal-close');
-        const modalTitle = document.getElementById('modal-title');
-        const modalDesc = document.getElementById('modal-desc');
-        const modalExtra = document.getElementById('modal-extra');
-        const modalTags = document.getElementById('modal-tags');
-        const modalInquiryBtn = document.getElementById('modal-inquiry-btn');
-
-        document.querySelectorAll('.view-details').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                const card = btn.closest('.project-card');
-                modalTitle.textContent = card.querySelector('.project-title').textContent;
-                modalDesc.textContent = card.querySelector('.project-desc').textContent;
-                modalExtra.textContent = card.getAttribute(`data-extra-${currentLang}`) || '';
-                modalTags.innerHTML = card.querySelector('.project-tags').innerHTML;
-                modal.classList.add('active');
-            });
-        });
-
-        modalInquiryBtn.addEventListener('click', () => {
-            modal.classList.remove('active');
-            const msgField = document.getElementById('message');
-            const prefix = currentLang === 'ar' ? 'استفسار بخصوص مشروع: ' : 'Inquiry regarding project: ';
-            msgField.value = `${prefix}${modalTitle.textContent}`;
-        });
-
-        modalClose.addEventListener('click', () => modal.classList.remove('active'));
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) modal.classList.remove('active');
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') modal.classList.remove('active');
-        });
-
-        // Interactive Canvas Particles + Constellation Lines + Pulse
-        const canvas = document.getElementById('particles-canvas');
-        const ctx = canvas.getContext('2d');
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', () => {
-            resizeCanvas();
-            initParticles();
-        });
-
-        const particles = [];
-        const mouse = { x: null, y: null, radius: 135 };
-
-        window.addEventListener('mousemove', (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-        });
-        window.addEventListener('mouseleave', () => {
-            mouse.x = null;
-            mouse.y = null;
-        });
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.45;
-                this.vy = (Math.random() - 0.5) * 0.45;
-                this.size = Math.random() * 2.2 + 1;
-                this.baseX = this.x;
-                this.baseY = this.y;
-            }
-
-            draw() {
-                const isLight = document.body.classList.contains('light-theme');
-                ctx.fillStyle = isLight ? `rgba(37, 99, 235, 0.35)` : `rgba(${activeParticleRgb}, 0.5)`;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            update() {
-                this.baseX += this.vx;
-                this.baseY += this.vy;
-                if (this.baseX < 0 || this.baseX > canvas.width) this.vx *= -1;
-                if (this.baseY < 0 || this.baseY > canvas.height) this.vy *= -1;
-
-                if (mouse.x != null && mouse.y != null) {
-                    const dx = mouse.x - this.x;
-                    const dy = mouse.y - this.y;
-                    const distance = Math.hypot(dx, dy);
-                    if (distance < mouse.radius) {
-                        const force = (mouse.radius - distance) / mouse.radius;
-                        this.x -= (dx / (distance || 1)) * force * 4.5;
-                        this.y -= (dy / (distance || 1)) * force * 4.5;
-                    } else {
-                        this.x += (this.baseX - this.x) / 18;
-                        this.y += (this.baseY - this.y) / 18;
-                    }
-                } else {
-                    this.x += (this.baseX - this.x) / 18;
-                    this.y += (this.baseY - this.y) / 18;
-                }
-            }
-        }
-
-        function initParticles() {
-            particles.length = 0;
-            const count = Math.min(95, Math.floor((canvas.width * canvas.height) / 13000));
-            for (let i = 0; i < count; i++) particles.push(new Particle());
-        }
-        initParticles();
-
-        function burstParticles() {
-            const cx = mouse.x ?? canvas.width / 2;
-            const cy = mouse.y ?? canvas.height / 2;
-            particles.forEach(p => {
-                const dx = p.x - cx;
-                const dy = p.y - cy;
-                const dist = Math.hypot(dx, dy) || 1;
-                p.x += (dx / dist) * 65;
-                p.y += (dy / dist) * 65;
-            });
-            playClickSound(820, 0.08);
-        }
-
-        document.getElementById('burst-btn').addEventListener('click', burstParticles);
-        document.getElementById('avatar-pulse').addEventListener('click', burstParticles);
-        document.getElementById('status-badge').addEventListener('click', burstParticles);
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            const isLight = document.body.classList.contains('light-theme');
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-                for (let j = i + 1; j < particles.length; j++) {
-                    const d = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
-                    if (d < 105) {
-                        const alpha = (1 - d / 105) * 0.16;
-                        ctx.strokeStyle = isLight ? `rgba(37, 99, 235, ${alpha})` : `rgba(${activeParticleRgb}, ${alpha})`;
-                        ctx.lineWidth = 0.8;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
-
-        // Contact Form Interactive Submit
-        const form = document.getElementById('contact-form');
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const nameVal = document.getElementById('name').value.trim();
-            const submitBtn = form.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerHTML;
-
-            submitBtn.innerHTML = currentLang === 'ar'
-                ? 'جاري الإرسال... <i class="fas fa-spinner fa-spin"></i>'
-                : 'Sending... <i class="fas fa-spinner fa-spin"></i>';
-            submitBtn.style.pointerEvents = 'none';
-
-            setTimeout(() => {
-                submitBtn.innerHTML = currentLang === 'ar'
-                    ? 'تم الإرسال بنجاح! <i class="fas fa-check"></i>'
-                    : 'Sent Successfully! <i class="fas fa-check"></i>';
-                submitBtn.style.background = '#10b981';
-                showToast(currentLang === 'ar'
-                    ? `شكراً ${nameVal}، تم استلام رسالتك بنجاح.`
-                    : `Thanks ${nameVal}, your message was received.`);
-                form.reset();
-                setTimeout(() => {
-                    submitBtn.innerHTML = originalText;
-                    submitBtn.style.background = '';
-                    submitBtn.style.pointerEvents = 'all';
-                }, 2800);
-            }, 1100);
-        });
-    </script>
+      showToast('تم تجهيز ملف جهة الاتصال ✅');
+    }
+  </script>
 </body>
 </html>
