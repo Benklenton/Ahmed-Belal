@@ -9,17 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #060608;
-      --surface: rgba(15, 15, 20, 0.86);
+      --bg: #070609;
+      --surface: rgba(17, 14, 21, 0.88);
       --surface-soft: rgba(255, 255, 255, 0.035);
-      --surface-hover: rgba(255, 106, 0, 0.11);
-      --orange: #ff6a00;
-      --orange-bright: #ff941a;
-      --orange-glow: rgba(255, 106, 0, 0.36);
-      --orange-soft: rgba(255, 106, 0, 0.13);
-      --text: #f7f7fa;
-      --muted: #9b9ba8;
-      --border: rgba(255, 106, 0, 0.24);
+      --surface-hover: rgba(255, 77, 90, 0.12);
+      --accent: #ff4d5a;
+      --accent-bright: #ff8a4c;
+      --accent-gold: #ffc278;
+      --accent-glow: rgba(255, 77, 90, 0.36);
+      --accent-soft: rgba(255, 77, 90, 0.14);
+      --text: #f7f6fa;
+      --muted: #a19dae;
+      --border: rgba(255, 77, 90, 0.25);
       --line: rgba(255, 255, 255, 0.075);
     }
 
@@ -33,8 +34,8 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 85% 10%, rgba(255, 106, 0, 0.13), transparent 42%),
-        radial-gradient(circle at 12% 90%, rgba(255, 68, 0, 0.09), transparent 45%),
+        radial-gradient(circle at 85% 12%, rgba(255, 77, 90, 0.14), transparent 44%),
+        radial-gradient(circle at 14% 88%, rgba(255, 138, 76, 0.1), transparent 46%),
         var(--bg);
       color: var(--text);
       font-family: 'Cairo', 'Outfit', sans-serif;
@@ -52,8 +53,8 @@
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255, 106, 0, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 106, 0, 0.045) 1px, transparent 1px);
+        linear-gradient(rgba(255, 77, 90, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 138, 76, 0.045) 1px, transparent 1px);
       background-size: 48px 48px;
       animation: gridDrift 28s linear infinite;
       z-index: 0;
@@ -79,14 +80,14 @@
     .orb-1 {
       width: 340px;
       height: 340px;
-      background: #ff6a00;
+      background: #ff4d5a;
       top: -90px;
       right: -80px;
     }
     .orb-2 {
       width: 280px;
       height: 280px;
-      background: #e64500;
+      background: #ff8a4c;
       bottom: -80px;
       left: -70px;
       animation-delay: -6s;
@@ -119,7 +120,7 @@
       -webkit-backdrop-filter: blur(22px);
       box-shadow:
         0 26px 70px rgba(0, 0, 0, 0.78),
-        0 0 42px rgba(255, 106, 0, 0.12),
+        0 0 42px rgba(255, 77, 90, 0.13),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
       text-align: center;
       overflow: hidden;
@@ -129,10 +130,10 @@
     }
 
     .card:hover {
-      border-color: rgba(255, 106, 0, 0.42);
+      border-color: rgba(255, 77, 90, 0.44);
       box-shadow:
         0 30px 80px rgba(0, 0, 0, 0.85),
-        0 0 54px rgba(255, 106, 0, 0.18),
+        0 0 54px rgba(255, 77, 90, 0.19),
         inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
@@ -141,7 +142,7 @@
       inset: 0;
       background: radial-gradient(
         320px circle at var(--mx, 50%) var(--my, 20%),
-        rgba(255, 106, 0, 0.14),
+        rgba(255, 77, 90, 0.15),
         transparent 72%
       );
       pointer-events: none;
@@ -196,15 +197,15 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, var(--orange), transparent 36%, var(--orange-bright) 72%, transparent 90%, var(--orange));
+      background: conic-gradient(from 0deg, var(--accent), transparent 36%, var(--accent-bright) 72%, transparent 90%, var(--accent));
       animation: ringRotate 5s linear infinite;
-      box-shadow: 0 0 28px var(--orange-glow);
+      box-shadow: 0 0 28px var(--accent-glow);
       transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
 
     .avatar-wrap:hover .avatar-ring {
       animation-duration: 1.8s;
-      box-shadow: 0 0 38px rgba(255, 106, 0, 0.62);
+      box-shadow: 0 0 38px rgba(255, 77, 90, 0.62);
     }
 
     @keyframes ringRotate {
@@ -216,8 +217,8 @@
       width: 108px;
       height: 108px;
       border-radius: 50%;
-      background: #101015;
-      border: 3px solid #08080b;
+      background: #120f17;
+      border: 3px solid #08070b;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -225,8 +226,8 @@
       font-family: 'Outfit', sans-serif;
       font-size: 38px;
       font-weight: 800;
-      color: var(--orange);
-      text-shadow: 0 0 18px var(--orange-glow);
+      color: var(--accent-bright);
+      text-shadow: 0 0 18px var(--accent-glow);
       transition: transform 0.3s ease;
     }
 
@@ -244,9 +245,9 @@
       position: absolute;
       bottom: 2px;
       left: 2px;
-      background: #14141b;
-      border: 1px solid var(--orange);
-      color: #ffc399;
+      background: #17121d;
+      border: 1px solid var(--accent);
+      color: var(--accent-gold);
       font-size: 10px;
       font-weight: 700;
       padding: 2px 8px;
@@ -267,7 +268,7 @@
       font-weight: 900;
       line-height: 1.25;
       margin-bottom: 3px;
-      background: linear-gradient(135deg, #ffffff 35%, #ffc59c 100%);
+      background: linear-gradient(135deg, #ffffff 35%, var(--accent-gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -278,7 +279,7 @@
       font-weight: 700;
       letter-spacing: 2.4px;
       text-transform: uppercase;
-      color: var(--orange);
+      color: var(--accent-bright);
       margin-bottom: 12px;
     }
 
@@ -286,9 +287,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--orange-soft);
-      border: 1px solid rgba(255, 106, 0, 0.34);
-      color: #ffc296;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 77, 90, 0.36);
+      color: var(--accent-gold);
       padding: 6px 15px;
       border-radius: 99px;
       font-size: 12.5px;
@@ -298,8 +299,8 @@
     }
 
     @keyframes softGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); }
-      50% { box-shadow: 0 0 18px rgba(255, 106, 0, 0.22); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 90, 0); }
+      50% { box-shadow: 0 0 18px rgba(255, 77, 90, 0.22); }
     }
 
     .company {
@@ -314,50 +315,6 @@
       font-weight: 700;
     }
 
-    /* Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      padding: 4px;
-      border-radius: 15px;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-family: 'Cairo', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8.5px 10px;
-      border-radius: 11px;
-      cursor: pointer;
-      transition: all 0.24s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--orange-soft);
-      color: #ffd5b8;
-      border-color: rgba(255, 106, 0, 0.42);
-      box-shadow: 0 0 16px rgba(255, 106, 0, 0.16);
-    }
-
-    .tab-panel {
-      display: none;
-      animation: panelFade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .tab-panel.active {
-      display: block;
-    }
-    @keyframes panelFade {
-      from { opacity: 0; transform: translateY(7px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     /* Save Contact Button */
     .save-btn {
       position: relative;
@@ -366,8 +323,8 @@
       border: none;
       border-radius: 16px;
       padding: 13.5px 16px;
-      background: linear-gradient(135deg, var(--orange), var(--orange-bright));
-      color: #09090b;
+      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+      color: #09080c;
       font-family: 'Cairo', sans-serif;
       font-size: 15px;
       font-weight: 900;
@@ -376,7 +333,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 26px rgba(255, 106, 0, 0.34);
+      box-shadow: 0 10px 26px rgba(255, 77, 90, 0.35);
       transition: transform 0.22s ease, box-shadow 0.25s ease;
       margin-bottom: 14px;
     }
@@ -401,7 +358,7 @@
 
     .save-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(255, 106, 0, 0.52);
+      box-shadow: 0 14px 34px rgba(255, 77, 90, 0.52);
     }
     .save-btn:active {
       transform: scale(0.98);
@@ -436,14 +393,14 @@
 
     .action-btn:hover {
       background: var(--surface-hover);
-      border-color: rgba(255, 106, 0, 0.65);
+      border-color: rgba(255, 77, 90, 0.65);
       transform: translateX(-4px);
-      box-shadow: 0 8px 24px rgba(255, 106, 0, 0.16);
+      box-shadow: 0 8px 24px rgba(255, 77, 90, 0.16);
     }
 
     .action-btn:hover .icon-box {
       transform: scale(1.08) rotate(-3deg);
-      border-color: var(--orange);
+      border-color: var(--accent-bright);
     }
 
     .action-btn:hover .arrow {
@@ -459,7 +416,7 @@
       border-radius: 15px;
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, 0.025);
-      color: #ffbc8c;
+      color: var(--accent-gold);
       font-family: 'Cairo', sans-serif;
       font-size: 12px;
       font-weight: 700;
@@ -471,8 +428,8 @@
       flex-shrink: 0;
     }
     .copy-chip:hover {
-      border-color: var(--orange);
-      background: var(--orange-soft);
+      border-color: var(--accent);
+      background: var(--accent-soft);
       color: #fff;
       transform: translateY(-1px);
     }
@@ -488,9 +445,9 @@
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: var(--orange-soft);
-      border: 1px solid rgba(255, 106, 0, 0.28);
-      color: var(--orange);
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 77, 90, 0.3);
+      color: var(--accent-bright);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -513,66 +470,10 @@
     }
 
     .arrow {
-      color: var(--orange);
+      color: var(--accent-bright);
       font-size: 16px;
       font-weight: bold;
       transition: transform 0.22s ease;
-    }
-
-    /* Services Tab */
-    .services-box {
-      text-align: right;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
-    }
-    .services-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #ffc296;
-      margin-bottom: 12px;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .tag {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 99px;
-      background: var(--orange-soft);
-      border: 1px solid rgba(255, 106, 0, 0.3);
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .tag:hover, .tag.selected {
-      background: var(--orange);
-      color: #09090b;
-      border-color: var(--orange);
-      transform: translateY(-1px);
-    }
-    .quick-brief-btn {
-      width: 100%;
-      border: 1px solid rgba(255, 106, 0, 0.45);
-      background: rgba(255, 106, 0, 0.15);
-      color: #ffd6b8;
-      font-family: 'Cairo', sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 11px;
-      border-radius: 13px;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-    .quick-brief-btn:hover {
-      background: var(--orange);
-      color: #09090b;
-      box-shadow: 0 8px 22px rgba(255, 106, 0, 0.35);
     }
 
     /* Footer */
@@ -580,11 +481,11 @@
       margin-top: 18px;
       font-family: 'Outfit', sans-serif;
       font-size: 11px;
-      color: #70707e;
+      color: #777484;
       letter-spacing: 1.2px;
     }
     .footer span {
-      color: var(--orange);
+      color: var(--accent-bright);
     }
 
     /* Toast */
@@ -593,14 +494,14 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(85px);
-      background: linear-gradient(135deg, var(--orange), var(--orange-bright));
-      color: #09090b;
+      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+      color: #09080c;
       font-weight: 800;
       font-size: 13px;
       padding: 10px 22px;
       border-radius: 99px;
       z-index: 100;
-      box-shadow: 0 12px 28px rgba(255, 106, 0, 0.45);
+      box-shadow: 0 12px 28px rgba(255, 77, 90, 0.45);
       transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
       white-space: nowrap;
     }
@@ -730,84 +631,61 @@
 
     <!-- Interactive Column -->
     <section class="interactive-col">
-      <div class="tabs anim-item anim-2" role="tablist">
-        <button class="tab-btn active" type="button" onclick="switchTab('contact', this)">التواصل السريع</button>
-        <button class="tab-btn" type="button" onclick="switchTab('services', this)">الخدمات والطباعة</button>
-      </div>
+      <button class="save-btn anim-item anim-3" type="button" onclick="saveVCard()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        حفظ جهة الاتصال (Save Contact)
+      </button>
 
-      <div class="tab-panel active" id="tab-contact">
-        <button class="save-btn anim-item anim-3" type="button" onclick="saveVCard()">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-          حفظ جهة الاتصال (Save Contact)
-        </button>
-
-        <div class="actions anim-item anim-4">
-          <div class="action-row">
-            <a class="action-btn" href="tel:+201021699718">
-              <div class="btn-left">
-                <div class="icon-box">📞</div>
-                <div>
-                  <div class="btn-title">اتصال مباشر</div>
-                  <div class="btn-sub">01021699718</div>
-                </div>
-              </div>
-              <span class="arrow">←</span>
-            </a>
-            <button class="copy-chip" type="button" title="نسخ الرقم" onclick="copyText('+201021699718', 'تم نسخ رقم الهاتف ✅')">نسخ</button>
-          </div>
-
-          <a class="action-btn" href="https://wa.me/201021699718" target="_blank" rel="noopener">
+      <div class="actions anim-item anim-4">
+        <div class="action-row">
+          <a class="action-btn" href="tel:+201021699718">
             <div class="btn-left">
-              <div class="icon-box">💬</div>
+              <div class="icon-box">📞</div>
               <div>
-                <div class="btn-title">واتساب</div>
-                <div class="btn-sub">Chat on WhatsApp</div>
+                <div class="btn-title">اتصال مباشر</div>
+                <div class="btn-sub">01021699718</div>
               </div>
             </div>
             <span class="arrow">←</span>
           </a>
+          <button class="copy-chip" type="button" title="نسخ الرقم" onclick="copyText('+201021699718', 'تم نسخ رقم الهاتف ✅')">نسخ</button>
+        </div>
 
-          <div class="action-row">
-            <a class="action-btn" href="mailto:Ahmefbelal2@gmail.com">
-              <div class="btn-left">
-                <div class="icon-box">✉️</div>
-                <div>
-                  <div class="btn-title">البريد الإلكتروني</div>
-                  <div class="btn-sub">Ahmefbelal2@gmail.com</div>
-                </div>
-              </div>
-              <span class="arrow">←</span>
-            </a>
-            <button class="copy-chip" type="button" title="نسخ البريد" onclick="copyText('Ahmefbelal2@gmail.com', 'تم نسخ البريد الإلكتروني ✅')">نسخ</button>
+        <a class="action-btn" href="https://wa.me/201021699718" target="_blank" rel="noopener">
+          <div class="btn-left">
+            <div class="icon-box">💬</div>
+            <div>
+              <div class="btn-title">واتساب</div>
+              <div class="btn-sub">Chat on WhatsApp</div>
+            </div>
           </div>
+          <span class="arrow">←</span>
+        </a>
 
-          <a class="action-btn" href="https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8" target="_blank" rel="noopener">
+        <div class="action-row">
+          <a class="action-btn" href="mailto:Ahmefbelal2@gmail.com">
             <div class="btn-left">
-              <div class="icon-box">📍</div>
+              <div class="icon-box">✉️</div>
               <div>
-                <div class="btn-title">موقع العمل</div>
-                <div class="btn-sub">Waves Printing</div>
+                <div class="btn-title">البريد الإلكتروني</div>
+                <div class="btn-sub">Ahmefbelal2@gmail.com</div>
               </div>
             </div>
             <span class="arrow">←</span>
           </a>
+          <button class="copy-chip" type="button" title="نسخ البريد" onclick="copyText('Ahmefbelal2@gmail.com', 'تم نسخ البريد الإلكتروني ✅')">نسخ</button>
         </div>
-      </div>
 
-      <div class="tab-panel" id="tab-services">
-        <div class="services-box">
-          <div class="services-title">اختر نوع التصميم المطلوب لإرسال طلب سريع عبر واتساب:</div>
-          <div class="tags" id="serviceTags">
-            <span class="tag selected" onclick="selectService(this)">هوية بصرية</span>
-            <span class="tag" onclick="selectService(this)">مطبوعات وتغليف</span>
-            <span class="tag" onclick="selectService(this)">سوشيال ميديا</span>
-            <span class="tag" onclick="selectService(this)">بنرات ولوحات</span>
-            <span class="tag" onclick="selectService(this)">بروفات طباعة CMYK</span>
+        <a class="action-btn" href="https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8" target="_blank" rel="noopener">
+          <div class="btn-left">
+            <div class="icon-box">📍</div>
+            <div>
+              <div class="btn-title">موقع العمل</div>
+              <div class="btn-sub">Waves Printing</div>
+            </div>
           </div>
-          <button class="quick-brief-btn" type="button" onclick="sendServiceWhatsApp()">
-            💬 إرسال طلب تصميم عبر واتساب
-          </button>
-        </div>
+          <span class="arrow">←</span>
+        </a>
       </div>
     </section>
 
@@ -843,24 +721,6 @@
       document.execCommand('copy');
       document.body.removeChild(ta);
       showToast(msg);
-    }
-
-    // Tabs & Services
-    let selectedService = 'هوية بصرية';
-    function switchTab(name, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('tab-' + name).classList.add('active');
-    }
-    function selectService(el) {
-      document.querySelectorAll('#serviceTags .tag').forEach(t => t.classList.remove('selected'));
-      el.classList.add('selected');
-      selectedService = el.textContent.trim();
-    }
-    function sendServiceWhatsApp() {
-      const text = encodeURIComponent(`مرحباً أستاذ أحمد، أرغب في الاستفسار عن تصميم (${selectedService}) عبر Waves Printing.`);
-      window.open(`https://wa.me/201021699718?text=${text}`, '_blank', 'noopener');
     }
 
     // Instant Photo Preview
@@ -961,7 +821,7 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 106, 0, 0.42)';
+        ctx.fillStyle = 'rgba(255, 77, 90, 0.42)';
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -971,7 +831,7 @@
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(255, 106, 0, ${0.11 * (1 - dist / 110)})`;
+            ctx.strokeStyle = `rgba(255, 138, 76, ${0.11 * (1 - dist / 110)})`;
             ctx.stroke();
           }
         }
@@ -988,7 +848,7 @@
         }
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 148, 26, ${sp.alpha})`;
+        ctx.fillStyle = `rgba(255, 138, 76, ${sp.alpha})`;
         ctx.fill();
       }
 
@@ -1021,6 +881,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      showToast('تم تحميل ملف جهة الاتصال ✅');
     }
   </script>
 </body>
