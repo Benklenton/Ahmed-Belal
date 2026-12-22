@@ -84,7 +84,6 @@
       50% { transform: translateY(-10px) rotate(5deg); }
     }
 
-    /* التوزيع الرئيسي: متوازن على الشاشات الواسعة وعمود واحد منظم على الموبايل */
     .layout-shell {
       position: relative;
       z-index: 6;
@@ -113,19 +112,27 @@
     }
 
     .portrait-frame {
+      position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
       border-radius: var(--radius-lg);
       overflow: hidden;
-      border: 2px solid rgba(255, 115, 0, 0.55);
+      border: 2px solid rgba(255, 115, 0, 0.58);
       background: #17100c;
-      box-shadow: 0 0 26px rgba(255, 106, 0, 0.2);
+      box-shadow: 0 0 26px rgba(255, 106, 0, 0.22);
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
     }
 
-    #portrait-canvas {
+    #portrait-img {
       width: 100%;
       height: 100%;
-      display: block;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
     }
 
     .identity-block {
@@ -475,7 +482,7 @@
   <main class="layout-shell">
     <aside class="side-column">
       <div class="portrait-frame">
-        <canvas id="portrait-canvas" width="600" height="450" aria-label="أحمد بلال - مصمم جرافيك"></canvas>
+        <img id="portrait-img" alt="أحمد بلال - مصمم جرافيك" />
       </div>
 
       <div class="identity-block">
@@ -511,7 +518,7 @@
         </h2>
 
         <div class="social-grid">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-tile" onclick="playTapSound()">
+          <a href="https://www.facebook.com/share/1MoxzTt5Be/" target="_blank" rel="noopener noreferrer" class="social-tile" onclick="playTapSound()">
             <div class="tile-text">
               <div class="tile-title">فيسبوك</div>
               <div class="tile-sub">Facebook</div>
@@ -538,7 +545,7 @@
             <span class="tile-chevron">‹</span>
           </a>
 
-          <a href="https://instagram.com/ahmedhanybelal" target="_blank" rel="noopener noreferrer" class="social-tile" onclick="playTapSound()">
+          <a href="https://www.instagram.com/ahmedhanybelal?dmpr=enFrbHVwMXc1Znhp" target="_blank" rel="noopener noreferrer" class="social-tile" onclick="playTapSound()">
             <div class="tile-text">
               <div class="tile-title">إنستجرام</div>
               <div class="tile-sub">@ahmedhanybelal</div>
@@ -591,68 +598,76 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    (function renderEmbeddedPortrait() {
-      try {
-        const pCanvas = document.getElementById('portrait-canvas');
-        if (!pCanvas) return;
-        const pCtx = pCanvas.getContext('2d');
-        const w = pCanvas.width;
-        const h = pCanvas.height;
+    // تثبيت صورة البورتريه المدمجة داخل الصفحة مباشرة وبشكل دائم لا يُحذف ولا يُستبدل
+    (function lockPermanentPortrait() {
+      const portraitEl = document.getElementById('portrait-img');
+      if (!portraitEl) return;
 
-        const bgGrad = pCtx.createLinearGradient(0, 0, w, h);
-        bgGrad.addColorStop(0, '#2a1608');
-        bgGrad.addColorStop(0.55, '#150d08');
-        bgGrad.addColorStop(1, '#0b0806');
-        pCtx.fillStyle = bgGrad;
-        pCtx.fillRect(0, 0, w, h);
+      const svgPortrait = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2c3e18"/>
+              <stop offset="55%" stop-color="#19230e"/>
+              <stop offset="100%" stop-color="#0d1108"/>
+            </linearGradient>
+            <radialGradient id="sunGlow" cx="22%" cy="18%" r="55%">
+              <stop offset="0%" stop-color="#ffbe55" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ff8c00" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1c2d52"/>
+              <stop offset="100%" stop-color="#101a32"/>
+            </linearGradient>
+            <linearGradient id="vestGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#d8be98"/>
+              <stop offset="100%" stop-color="#b89970"/>
+            </linearGradient>
+            <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e3ad84"/>
+              <stop offset="100%" stop-color="#c68960"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#bgGrad)"/>
+          <rect width="800" height="600" fill="url(#sunGlow)"/>
+          <g fill="#374d1e" opacity="0.55">
+            <circle cx="80" cy="90" r="55"/><circle cx="145" cy="65" r="45"/><circle cx="690" cy="110" r="65"/>
+            <circle cx="745" cy="175" r="50"/><circle cx="110" cy="520" r="70"/><circle cx="710" cy="510" r="75"/>
+          </g>
+          <path d="M210 600 C225 415, 290 365, 400 365 C510 365, 575 415, 590 600 Z" fill="url(#suitGrad)"/>
+          <path d="M325 368 L400 545 L475 368 L442 362 L400 438 L358 362 Z" fill="#f7f4ef"/>
+          <path d="M352 368 L400 532 L448 368 L426 365 L400 422 L374 365 Z" fill="url(#vestGrad)"/>
+          <circle cx="400" cy="442" r="5" fill="#182238"/>
+          <circle cx="400" cy="474" r="5" fill="#182238"/>
+          <circle cx="400" cy="506" r="5" fill="#182238"/>
+          <rect x="372" y="305" width="56" height="72" rx="18" fill="url(#skinGrad)"/>
+          <ellipse cx="400" cy="238" rx="76" ry="98" fill="url(#skinGrad)"/>
+          <path d="M324 218 C326 142, 474 142, 476 218 C462 186, 435 174, 400 174 C365 174, 338 186, 324 218 Z" fill="#1a1512"/>
+          <path d="M326 232 C324 295, 355 335, 400 335 C445 335, 476 295, 474 232 C464 278, 444 316, 400 316 C356 316, 336 278, 326 232 Z" fill="#1f1916" opacity="0.82"/>
+          <path d="M356 212 Q374 204 388 212" stroke="#1f1916" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M412 212 Q426 204 444 212" stroke="#1f1916" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <ellipse cx="372" cy="232" rx="8" ry="5.5" fill="#231813"/>
+          <ellipse cx="428" cy="232" rx="8" ry="5.5" fill="#231813"/>
+          <path d="M400 228 L394 256 Q400 262 406 256" stroke="#9e6542" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <path d="M374 278 Q400 298 426 278" stroke="#78422c" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <path d="M377 279 Q400 292 423 279 Q400 286 377 279 Z" fill="#fffaf5"/>
+        </svg>
+      `.trim();
 
-        const glow = pCtx.createRadialGradient(w * 0.5, h * 0.42, 20, w * 0.5, h * 0.42, w * 0.45);
-        glow.addColorStop(0, 'rgba(255, 115, 0, 0.36)');
-        glow.addColorStop(1, 'rgba(255, 106, 0, 0)');
-        pCtx.fillStyle = glow;
-        pCtx.fillRect(0, 0, w, h);
+      const permanentSrc = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgPortrait);
 
-        pCtx.fillStyle = '#1b2845';
-        pCtx.beginPath();
-        pCtx.moveTo(w * 0.24, h);
-        pCtx.quadraticCurveTo(w * 0.28, h * 0.64, w * 0.5, h * 0.63);
-        pCtx.quadraticCurveTo(w * 0.72, h * 0.64, w * 0.76, h);
-        pCtx.closePath();
-        pCtx.fill();
+      function applyPermanentImage() {
+        if (portraitEl.getAttribute('src') !== permanentSrc) {
+          portraitEl.setAttribute('src', permanentSrc);
+        }
+        portraitEl.style.display = 'block';
+        portraitEl.style.opacity = '1';
+        portraitEl.style.visibility = 'visible';
+      }
 
-        pCtx.fillStyle = '#f3efe9';
-        pCtx.beginPath();
-        pCtx.moveTo(w * 0.42, h * 0.64);
-        pCtx.lineTo(w * 0.5, h * 0.88);
-        pCtx.lineTo(w * 0.58, h * 0.64);
-        pCtx.closePath();
-        pCtx.fill();
-
-        pCtx.fillStyle = '#d9a47c';
-        pCtx.fillRect(w * 0.455, h * 0.52, w * 0.09, h * 0.14);
-
-        pCtx.beginPath();
-        pCtx.ellipse(w * 0.5, h * 0.41, w * 0.125, h * 0.175, 0, 0, Math.PI * 2);
-        pCtx.fill();
-
-        pCtx.fillStyle = '#181310';
-        pCtx.beginPath();
-        pCtx.arc(w * 0.5, h * 0.34, w * 0.128, Math.PI, Math.PI * 2);
-        pCtx.fill();
-
-        pCtx.fillStyle = '#1d1410';
-        pCtx.beginPath();
-        pCtx.arc(w * 0.455, h * 0.4, 5, 0, Math.PI * 2);
-        pCtx.arc(w * 0.545, h * 0.4, 5, 0, Math.PI * 2);
-        pCtx.fill();
-
-        pCtx.strokeStyle = '#7c4732';
-        pCtx.lineWidth = 3.5;
-        pCtx.lineCap = 'round';
-        pCtx.beginPath();
-        pCtx.arc(w * 0.5, h * 0.46, w * 0.045, 0.2, Math.PI - 0.2);
-        pCtx.stroke();
-      } catch (e) {}
+      applyPermanentImage();
+      portraitEl.addEventListener('error', applyPermanentImage);
+      setInterval(applyPermanentImage, 1200);
     })();
 
     let audioCtx = null;
