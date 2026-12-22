@@ -6,20 +6,21 @@
   <title>أحمد بلال | Graphic Designer - Waves Printing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070709;
-      --surface: rgba(16, 16, 21, 0.82);
-      --surface-elevated: rgba(24, 24, 31, 0.9);
+      --bg: #060608;
+      --surface: rgba(15, 15, 20, 0.86);
+      --surface-soft: rgba(255, 255, 255, 0.035);
+      --surface-hover: rgba(255, 106, 0, 0.11);
       --orange: #ff6a00;
-      --orange-bright: #ff9500;
-      --orange-glow: rgba(255, 106, 0, 0.45);
-      --orange-soft: rgba(255, 106, 0, 0.14);
-      --text: #f6f6f8;
-      --muted: #9e9eab;
-      --border: rgba(255, 106, 0, 0.28);
-      --glass-border: rgba(255, 255, 255, 0.08);
+      --orange-bright: #ff941a;
+      --orange-glow: rgba(255, 106, 0, 0.36);
+      --orange-soft: rgba(255, 106, 0, 0.13);
+      --text: #f7f7fa;
+      --muted: #9b9ba8;
+      --border: rgba(255, 106, 0, 0.24);
+      --line: rgba(255, 255, 255, 0.075);
     }
 
     * {
@@ -31,69 +32,72 @@
 
     body {
       min-height: 100vh;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 85% 10%, rgba(255, 106, 0, 0.13), transparent 42%),
+        radial-gradient(circle at 12% 90%, rgba(255, 68, 0, 0.09), transparent 45%),
+        var(--bg);
       color: var(--text);
       font-family: 'Cairo', 'Outfit', sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 14px;
+      padding: 22px 16px;
       overflow-x: hidden;
       position: relative;
       perspective: 1200px;
     }
 
-    /* Animated Grid Background */
+    /* Subtle Editorial Grid */
     .bg-grid {
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255, 106, 0, 0.065) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 106, 0, 0.065) 1px, transparent 1px);
-      background-size: 38px 38px;
-      animation: moveGrid 20s linear infinite;
+        linear-gradient(rgba(255, 106, 0, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 106, 0, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: gridDrift 28s linear infinite;
       z-index: 0;
       pointer-events: none;
-      mask-image: radial-gradient(circle at center, #000 45%, transparent 100%);
+      mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 35%, transparent 88%);
     }
 
-    @keyframes moveGrid {
+    @keyframes gridDrift {
       0% { transform: translate(0, 0); }
-      100% { transform: translate(38px, 38px); }
+      100% { transform: translate(48px, 48px); }
     }
 
-    /* Glowing Orbs */
+    /* Ambient Glow Orbs */
     .orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.34;
+      filter: blur(100px);
+      opacity: 0.26;
       pointer-events: none;
       z-index: 0;
-      animation: floatOrb 11s ease-in-out infinite alternate;
+      animation: orbBreath 13s ease-in-out infinite alternate;
     }
     .orb-1 {
-      width: 300px;
-      height: 300px;
+      width: 340px;
+      height: 340px;
       background: #ff6a00;
-      top: -70px;
-      right: -70px;
+      top: -90px;
+      right: -80px;
     }
     .orb-2 {
-      width: 260px;
-      height: 260px;
-      background: #ff3b00;
-      bottom: -60px;
-      left: -60px;
-      animation-delay: -5s;
+      width: 280px;
+      height: 280px;
+      background: #e64500;
+      bottom: -80px;
+      left: -70px;
+      animation-delay: -6s;
     }
 
-    @keyframes floatOrb {
+    @keyframes orbBreath {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(34px, 28px) scale(1.16); }
+      100% { transform: translate(26px, 22px) scale(1.12); }
     }
 
-    /* Interactive Particles Canvas */
+    /* Subtle Interactive Canvas */
     #ps-canvas {
       position: fixed;
       inset: 0;
@@ -101,113 +105,47 @@
       pointer-events: none;
     }
 
-    /* Floating Design Tool Elements */
-    .floating-tools {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .tool-chip {
-      position: absolute;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(255, 106, 0, 0.38);
-      background: rgba(15, 15, 20, 0.68);
-      color: var(--orange);
-      font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      border-radius: 11px;
-      box-shadow: 0 0 18px rgba(255, 106, 0, 0.2);
-      backdrop-filter: blur(4px);
-      animation: driftTool linear infinite;
-      opacity: 0.58;
-    }
-
-    @keyframes driftTool {
-      0% { transform: translateY(106vh) rotate(0deg) scale(0.92); opacity: 0; }
-      12% { opacity: 0.58; }
-      50% { transform: translateY(45vh) rotate(180deg) scale(1.05); }
-      88% { opacity: 0.58; }
-      100% { transform: translateY(-16vh) rotate(360deg) scale(0.95); opacity: 0; }
-    }
-
-    /* Main Card Container (Mobile First) */
+    /* Main Card */
     .card {
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 415px;
+      max-width: 400px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 28px 22px 22px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      border-radius: 30px;
+      padding: 30px 22px 22px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.75),
-        0 0 40px rgba(255, 106, 0, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        0 26px 70px rgba(0, 0, 0, 0.78),
+        0 0 42px rgba(255, 106, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       text-align: center;
       overflow: hidden;
       transform-style: preserve-3d;
-      transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
-      animation: cardEnter 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transition: transform 0.22s ease-out, box-shadow 0.35s ease, border-color 0.35s ease;
+      animation: cardRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .card:hover {
-      border-color: rgba(255, 106, 0, 0.48);
+      border-color: rgba(255, 106, 0, 0.42);
       box-shadow:
-        0 28px 70px rgba(0, 0, 0, 0.82),
-        0 0 50px rgba(255, 106, 0, 0.24),
+        0 30px 80px rgba(0, 0, 0, 0.85),
+        0 0 54px rgba(255, 106, 0, 0.18),
         inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    /* Corner Crop Marks */
-    .card::before, .card::after {
-      content: '';
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: var(--orange);
-      border-style: solid;
-      opacity: 0.9;
-      pointer-events: none;
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-    .card::before {
-      top: 12px;
-      right: 12px;
-      border-width: 2px 2px 0 0;
-    }
-    .card::after {
-      bottom: 12px;
-      left: 12px;
-      border-width: 0 0 2px 2px;
-    }
-    .card:hover::before {
-      transform: translate(-3px, 3px);
-      opacity: 1;
-    }
-    .card:hover::after {
-      transform: translate(3px, -3px);
-      opacity: 1;
     }
 
     .spotlight {
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        300px circle at var(--mx, 50%) var(--my, 20%),
-        rgba(255, 106, 0, 0.18),
+        320px circle at var(--mx, 50%) var(--my, 20%),
+        rgba(255, 106, 0, 0.14),
         transparent 72%
       );
       pointer-events: none;
       z-index: 0;
-      transition: opacity 0.25s ease;
     }
 
     .card > *:not(.spotlight) {
@@ -215,70 +153,71 @@
       z-index: 1;
     }
 
-    @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(28px) scale(0.95); }
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(26px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Staggered Item Reveal */
-    .stagger-item {
+    /* Smooth Stagger Animation */
+    .anim-item {
       opacity: 0;
-      transform: translateY(14px);
-      animation: itemReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform: translateY(12px);
+      animation: itemFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .stagger-1 { animation-delay: 0.12s; }
-    .stagger-2 { animation-delay: 0.2s; }
-    .stagger-3 { animation-delay: 0.28s; }
-    .stagger-4 { animation-delay: 0.36s; }
-    .stagger-5 { animation-delay: 0.44s; }
+    .anim-1 { animation-delay: 0.12s; }
+    .anim-2 { animation-delay: 0.2s; }
+    .anim-3 { animation-delay: 0.28s; }
+    .anim-4 { animation-delay: 0.36s; }
+    .anim-5 { animation-delay: 0.44s; }
 
-    @keyframes itemReveal {
+    @keyframes itemFadeUp {
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Avatar with Glowing Rotating Ring */
+    /* Avatar */
     .avatar-wrap {
       position: relative;
-      width: 120px;
-      height: 120px;
-      margin: 8px auto 14px;
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      animation: avatarFloat 4.5s ease-in-out infinite;
+      animation: gentleHover 4.8s ease-in-out infinite;
     }
 
-    @keyframes avatarFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+    @keyframes gentleHover {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
 
     .avatar-ring {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, var(--orange), transparent 38%, #ff9900 72%, transparent 90%, var(--orange));
-      animation: spinRing 4.2s linear infinite;
-      box-shadow: 0 0 30px var(--orange-glow);
+      background: conic-gradient(from 0deg, var(--orange), transparent 36%, var(--orange-bright) 72%, transparent 90%, var(--orange));
+      animation: ringRotate 5s linear infinite;
+      box-shadow: 0 0 28px var(--orange-glow);
       transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
+
     .avatar-wrap:hover .avatar-ring {
-      animation-duration: 1.5s;
-      box-shadow: 0 0 40px rgba(255, 106, 0, 0.72);
+      animation-duration: 1.8s;
+      box-shadow: 0 0 38px rgba(255, 106, 0, 0.62);
     }
 
-    @keyframes spinRing {
+    @keyframes ringRotate {
       100% { transform: rotate(360deg); }
     }
 
     .avatar-inner {
       position: relative;
-      width: 110px;
-      height: 110px;
+      width: 108px;
+      height: 108px;
       border-radius: 50%;
-      background: #111116;
-      border: 3px solid #070709;
+      background: #101015;
+      border: 3px solid #08080b;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -305,15 +244,15 @@
       position: absolute;
       bottom: 2px;
       left: 2px;
-      background: #14141a;
+      background: #14141b;
       border: 1px solid var(--orange);
-      color: #ffb884;
+      color: #ffc399;
       font-size: 10px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 99px;
       opacity: 0;
-      transform: translateY(5px);
+      transform: translateY(4px);
       transition: all 0.22s ease;
       pointer-events: none;
     }
@@ -322,24 +261,25 @@
       transform: translateY(0);
     }
 
-    /* Typography */
+    /* Name & Role */
     h1 {
       font-size: 27px;
       font-weight: 900;
-      letter-spacing: 0.3px;
-      margin-bottom: 2px;
-      background: linear-gradient(120deg, #ffffff 30%, #ffbe8f 100%);
+      line-height: 1.25;
+      margin-bottom: 3px;
+      background: linear-gradient(135deg, #ffffff 35%, #ffc59c 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
     .en-name {
       font-family: 'Outfit', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 2.2px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
       color: var(--orange);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .role-pill {
@@ -347,52 +287,53 @@
       align-items: center;
       gap: 6px;
       background: var(--orange-soft);
-      border: 1px solid rgba(255, 106, 0, 0.38);
-      color: #ffbe8f;
-      padding: 5px 15px;
+      border: 1px solid rgba(255, 106, 0, 0.34);
+      color: #ffc296;
+      padding: 6px 15px;
       border-radius: 99px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 6px;
-      animation: pillPulse 3.2s ease-in-out infinite;
+      margin-bottom: 8px;
+      animation: softGlow 3.6s ease-in-out infinite;
     }
 
-    @keyframes pillPulse {
+    @keyframes softGlow {
       0%, 100% { box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); }
-      50% { box-shadow: 0 0 18px rgba(255, 106, 0, 0.24); }
+      50% { box-shadow: 0 0 18px rgba(255, 106, 0, 0.22); }
     }
 
     .company {
       font-family: 'Outfit', 'Cairo', sans-serif;
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
+
     .company span {
       color: var(--text);
       font-weight: 700;
     }
 
-    /* Mode Switcher Tabs */
+    /* Tabs */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--glass-border);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
       padding: 4px;
       border-radius: 15px;
       margin-bottom: 14px;
     }
 
     .tab-btn {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
       font-family: 'Cairo', sans-serif;
       font-size: 13px;
       font-weight: 700;
-      padding: 8px 10px;
+      padding: 8.5px 10px;
       border-radius: 11px;
       cursor: pointer;
       transition: all 0.24s ease;
@@ -400,31 +341,31 @@
 
     .tab-btn.active {
       background: var(--orange-soft);
-      color: #ffd3b3;
-      border: 1px solid rgba(255, 106, 0, 0.45);
-      box-shadow: 0 0 16px rgba(255, 106, 0, 0.18);
+      color: #ffd5b8;
+      border-color: rgba(255, 106, 0, 0.42);
+      box-shadow: 0 0 16px rgba(255, 106, 0, 0.16);
     }
 
     .tab-panel {
       display: none;
-      animation: fadeTab 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: panelFade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .tab-panel.active {
       display: block;
     }
-    @keyframes fadeTab {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(7px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Save Contact Primary Button with Shimmer */
+    /* Save Contact Button */
     .save-btn {
       position: relative;
       overflow: hidden;
       width: 100%;
       border: none;
       border-radius: 16px;
-      padding: 13px 16px;
+      padding: 13.5px 16px;
       background: linear-gradient(135deg, var(--orange), var(--orange-bright));
       color: #09090b;
       font-family: 'Cairo', sans-serif;
@@ -435,7 +376,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 26px rgba(255, 106, 0, 0.38);
+      box-shadow: 0 10px 26px rgba(255, 106, 0, 0.34);
       transition: transform 0.22s ease, box-shadow 0.25s ease;
       margin-bottom: 14px;
     }
@@ -445,28 +386,28 @@
       position: absolute;
       top: 0;
       left: -120%;
-      width: 60%;
+      width: 55%;
       height: 100%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
       transform: skewX(-22deg);
-      animation: btnShimmer 3.8s ease-in-out infinite;
+      animation: sheenSweep 4.2s ease-in-out infinite;
       pointer-events: none;
     }
 
-    @keyframes btnShimmer {
-      0%, 72% { left: -120%; }
+    @keyframes sheenSweep {
+      0%, 74% { left: -120%; }
       100% { left: 160%; }
     }
 
     .save-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 15px 34px rgba(255, 106, 0, 0.58);
+      box-shadow: 0 14px 34px rgba(255, 106, 0, 0.52);
     }
     .save-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
-    /* Action Buttons Grid */
+    /* Action Rows */
     .actions {
       display: flex;
       flex-direction: column;
@@ -485,24 +426,24 @@
       align-items: center;
       justify-content: space-between;
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
       border-radius: 16px;
       padding: 11px 14px;
       color: var(--text);
-      transition: all 0.24s cubic-bezier(0.2, 0.85, 0.25, 1);
+      transition: all 0.25s cubic-bezier(0.2, 0.85, 0.25, 1);
     }
 
     .action-btn:hover {
-      background: rgba(255, 106, 0, 0.13);
-      border-color: var(--orange);
+      background: var(--surface-hover);
+      border-color: rgba(255, 106, 0, 0.65);
       transform: translateX(-4px);
-      box-shadow: 0 8px 24px rgba(255, 106, 0, 0.2);
+      box-shadow: 0 8px 24px rgba(255, 106, 0, 0.16);
     }
 
     .action-btn:hover .icon-box {
-      transform: scale(1.08) rotate(-4deg);
-      box-shadow: 0 0 14px rgba(255, 106, 0, 0.35);
+      transform: scale(1.08) rotate(-3deg);
+      border-color: var(--orange);
     }
 
     .action-btn:hover .arrow {
@@ -516,9 +457,9 @@
     .copy-chip {
       width: 46px;
       border-radius: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      background: rgba(255, 255, 255, 0.03);
-      color: #ffb884;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.025);
+      color: #ffbc8c;
       font-family: 'Cairo', sans-serif;
       font-size: 12px;
       font-weight: 700;
@@ -548,14 +489,14 @@
       height: 38px;
       border-radius: 12px;
       background: var(--orange-soft);
-      border: 1px solid rgba(255, 106, 0, 0.32);
+      border: 1px solid rgba(255, 106, 0, 0.28);
       color: var(--orange);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 17px;
       flex-shrink: 0;
-      transition: transform 0.24s ease, box-shadow 0.24s ease;
+      transition: transform 0.24s ease, border-color 0.24s ease;
     }
 
     .btn-title {
@@ -578,33 +519,33 @@
       transition: transform 0.22s ease;
     }
 
-    /* Services / Studio Tab */
+    /* Services Tab */
     .services-box {
       text-align: right;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 15px;
+      padding: 16px;
     }
     .services-title {
       font-size: 13px;
       font-weight: 800;
-      color: #ffbe8f;
-      margin-bottom: 11px;
+      color: #ffc296;
+      margin-bottom: 12px;
     }
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 13px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
     .tag {
       font-size: 12px;
       font-weight: 700;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 99px;
       background: var(--orange-soft);
-      border: 1px solid rgba(255, 106, 0, 0.32);
+      border: 1px solid rgba(255, 106, 0, 0.3);
       color: var(--text);
       cursor: pointer;
       transition: all 0.2s ease;
@@ -614,13 +555,12 @@
       color: #09090b;
       border-color: var(--orange);
       transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(255, 106, 0, 0.3);
     }
     .quick-brief-btn {
       width: 100%;
-      border: 1px solid rgba(255, 106, 0, 0.48);
-      background: rgba(255, 106, 0, 0.16);
-      color: #ffd4b5;
+      border: 1px solid rgba(255, 106, 0, 0.45);
+      background: rgba(255, 106, 0, 0.15);
+      color: #ffd6b8;
       font-family: 'Cairo', sans-serif;
       font-size: 13px;
       font-weight: 800;
@@ -632,16 +572,16 @@
     .quick-brief-btn:hover {
       background: var(--orange);
       color: #09090b;
-      box-shadow: 0 8px 22px rgba(255, 106, 0, 0.38);
+      box-shadow: 0 8px 22px rgba(255, 106, 0, 0.35);
     }
 
     /* Footer */
     .footer {
-      margin-top: 16px;
+      margin-top: 18px;
       font-family: 'Outfit', sans-serif;
       font-size: 11px;
-      color: #727280;
-      letter-spacing: 1px;
+      color: #70707e;
+      letter-spacing: 1.2px;
     }
     .footer span {
       color: var(--orange);
@@ -660,7 +600,7 @@
       padding: 10px 22px;
       border-radius: 99px;
       z-index: 100;
-      box-shadow: 0 12px 28px rgba(255, 106, 0, 0.48);
+      box-shadow: 0 12px 28px rgba(255, 106, 0, 0.45);
       transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
       white-space: nowrap;
     }
@@ -673,85 +613,58 @@
     }
 
     /* ==========================================================
-       DESKTOP LAYOUT (900px and above) - Distinct Wide Studio Card
+       DESKTOP LAYOUT (900px+) - Clean, Balanced Two-Column Card
        ========================================================== */
     @media (min-width: 900px) {
       body {
-        padding: 36px 28px;
+        padding: 40px 32px;
       }
 
       .card {
-        max-width: 860px;
-        padding: 34px 34px 26px;
+        max-width: 780px;
+        padding: 36px 36px 24px;
         border-radius: 34px;
         text-align: right;
         display: grid;
-        grid-template-columns: 280px 1fr;
+        grid-template-columns: 245px 1fr;
         grid-template-areas:
           "profile panel"
           "footer footer";
-        column-gap: 32px;
-        row-gap: 18px;
+        column-gap: 34px;
+        row-gap: 20px;
         align-items: center;
-      }
-
-      .card::before {
-        top: 16px;
-        right: 16px;
-        width: 20px;
-        height: 20px;
-      }
-      .card::after {
-        bottom: 16px;
-        left: 16px;
-        width: 20px;
-        height: 20px;
       }
 
       .profile-col {
         grid-area: profile;
         text-align: center;
-        background: var(--surface-elevated);
-        border: 1px solid var(--glass-border);
-        border-radius: 26px;
-        padding: 26px 18px 22px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        padding: 14px 10px;
+        border-left: 1px solid var(--line);
+        padding-left: 28px;
       }
 
       .avatar-wrap {
-        width: 134px;
-        height: 134px;
-        margin: 4px auto 14px;
+        width: 126px;
+        height: 126px;
+        margin: 0 auto 16px;
       }
 
       .avatar-inner {
-        width: 124px;
-        height: 124px;
-        font-size: 42px;
+        width: 116px;
+        height: 116px;
+        font-size: 40px;
       }
 
       h1 {
-        font-size: 29px;
+        font-size: 28px;
       }
 
       .company {
-        margin-bottom: 4px;
+        margin-bottom: 0;
       }
 
       .interactive-col {
         grid-area: panel;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .tabs {
-        margin-bottom: 16px;
-      }
-
-      .save-btn {
-        padding: 14px 18px;
-        font-size: 15.5px;
-        margin-bottom: 16px;
       }
 
       .actions {
@@ -761,24 +674,20 @@
       }
 
       .action-btn {
-        padding: 13px 14px;
+        padding: 12px 13px;
       }
 
       .btn-sub {
         font-size: 11.5px;
       }
 
-      .services-box {
-        padding: 18px;
-      }
-
       .footer {
         grid-area: footer;
-        margin-top: 4px;
-        text-align: center;
-        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        margin-top: 2px;
         padding-top: 14px;
-        font-size: 12px;
+        border-top: 1px solid var(--line);
+        text-align: center;
+        font-size: 11.5px;
       }
     }
 
@@ -798,13 +707,10 @@
   <div class="orb orb-2"></div>
   <canvas id="ps-canvas"></canvas>
 
-  <!-- Floating Design Elements -->
-  <div class="floating-tools" id="floatingTools"></div>
-
   <main class="card" id="tiltCard">
     <div class="spotlight" id="spotlight"></div>
 
-    <!-- Left / Top Profile Column -->
+    <!-- Profile Column -->
     <section class="profile-col">
       <div class="avatar-wrap" onclick="triggerPhotoPicker()" title="اضغط لتجربة معاينة صورة شخصية">
         <div class="avatar-ring"></div>
@@ -815,27 +721,27 @@
       </div>
       <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)" />
 
-      <h1 class="stagger-item stagger-1">أحمد بلال</h1>
-      <div class="en-name stagger-item stagger-1">Ahmed Belal</div>
+      <h1 class="anim-item anim-1">أحمد بلال</h1>
+      <div class="en-name anim-item anim-1">Ahmed Belal</div>
 
-      <div class="role-pill stagger-item stagger-2">✦ مصمم جرافيك • Graphic Designer</div>
-      <div class="company stagger-item stagger-2">Works at <span>Waves Printing</span></div>
+      <div class="role-pill anim-item anim-2">✦ مصمم جرافيك • Graphic Designer</div>
+      <div class="company anim-item anim-2">Works at <span>Waves Printing</span></div>
     </section>
 
-    <!-- Right / Bottom Interactive Column -->
+    <!-- Interactive Column -->
     <section class="interactive-col">
-      <div class="tabs stagger-item stagger-2" role="tablist">
+      <div class="tabs anim-item anim-2" role="tablist">
         <button class="tab-btn active" type="button" onclick="switchTab('contact', this)">التواصل السريع</button>
         <button class="tab-btn" type="button" onclick="switchTab('services', this)">الخدمات والطباعة</button>
       </div>
 
       <div class="tab-panel active" id="tab-contact">
-        <button class="save-btn stagger-item stagger-3" type="button" onclick="saveVCard()">
+        <button class="save-btn anim-item anim-3" type="button" onclick="saveVCard()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
           حفظ جهة الاتصال (Save Contact)
         </button>
 
-        <div class="actions stagger-item stagger-4">
+        <div class="actions anim-item anim-4">
           <div class="action-row">
             <a class="action-btn" href="tel:+201021699718">
               <div class="btn-left">
@@ -905,7 +811,7 @@
       </div>
     </section>
 
-    <div class="footer stagger-item stagger-5">NFC DIGITAL CARD • <span>DESIGNED BY AHMED BELAL</span></div>
+    <div class="footer anim-item anim-5">NFC DIGITAL CARD • <span>DESIGNED BY AHMED BELAL</span></div>
   </main>
 
   <div class="toast" id="toast">تم تجهيز ملف جهة الاتصال ✅</div>
@@ -973,7 +879,7 @@
       reader.readAsDataURL(file);
     }
 
-    // 3D Card Tilt & Spotlight
+    // Subtle 3D Card Tilt & Spotlight
     const card = document.getElementById('tiltCard');
     const spotlight = document.getElementById('spotlight');
     card.addEventListener('pointermove', (e) => {
@@ -981,9 +887,9 @@
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      const tiltStrength = window.innerWidth >= 900 ? 6 : 9;
-      const rx = ((y / rect.height) - 0.5) * -tiltStrength;
-      const ry = ((x / rect.width) - 0.5) * tiltStrength;
+      const depth = window.innerWidth >= 900 ? 4.5 : 7;
+      const rx = ((y / rect.height) - 0.5) * -depth;
+      const ry = ((x / rect.width) - 0.5) * depth;
       card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
       spotlight.style.setProperty('--mx', `${x}px`);
       spotlight.style.setProperty('--my', `${y}px`);
@@ -992,25 +898,7 @@
       card.style.transform = 'rotateX(0deg) rotateY(0deg)';
     });
 
-    // 1. Floating Design Tool Chips
-    const tools = ['Ai', 'T', '✎', '⌘', '⬚', '◈', '⊞', '✂', 'CMYK', 'RGB', '300dpi', '✦'];
-    const container = document.getElementById('floatingTools');
-    const chipCount = window.innerWidth >= 900 ? 18 : 12;
-    for (let i = 0; i < chipCount; i++) {
-      const el = document.createElement('div');
-      el.className = 'tool-chip';
-      const size = Math.random() * 24 + 34;
-      el.style.width = size + 'px';
-      el.style.height = size + 'px';
-      el.style.fontSize = (size * 0.34) + 'px';
-      el.style.left = (Math.random() * 94) + '%';
-      el.style.animationDuration = (Math.random() * 14 + 12) + 's';
-      el.style.animationDelay = (-Math.random() * 20) + 's';
-      el.textContent = tools[i % tools.length];
-      container.appendChild(el);
-    }
-
-    // 2. Interactive Particles Canvas + Click Burst
+    // Subtle Ambient Particles + Click Burst
     const canvas = document.getElementById('ps-canvas');
     const ctx = canvas.getContext('2d');
     let w, h, particles = [], bursts = [];
@@ -1029,28 +917,28 @@
     });
 
     window.addEventListener('pointerdown', (e) => {
-      for (let k = 0; k < 10; k++) {
-        const angle = (Math.PI * 2 * k) / 10 + Math.random() * 0.3;
-        const speed = Math.random() * 2.8 + 1.2;
+      for (let k = 0; k < 8; k++) {
+        const angle = (Math.PI * 2 * k) / 8 + Math.random() * 0.25;
+        const speed = Math.random() * 2.2 + 1;
         bursts.push({
           x: e.clientX,
           y: e.clientY,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          alpha: 0.92,
-          r: Math.random() * 2.4 + 1.2
+          alpha: 0.78,
+          r: Math.random() * 2 + 1
         });
       }
     });
 
-    const pCount = window.innerWidth >= 900 ? 52 : 32;
+    const pCount = window.innerWidth >= 900 ? 36 : 22;
     for (let i = 0; i < pCount; i++) {
       particles.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 2 + 1,
-        vx: (Math.random() - 0.5) * 0.65,
-        vy: (Math.random() - 0.5) * 0.65
+        r: Math.random() * 1.8 + 0.9,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45
       });
     }
 
@@ -1061,9 +949,9 @@
         const dxp = p.x - pointer.x;
         const dyp = p.y - pointer.y;
         const distP = Math.hypot(dxp, dyp);
-        if (distP < 100 && distP > 0) {
-          p.x += (dxp / distP) * 1.15;
-          p.y += (dyp / distP) * 1.15;
+        if (distP < 90 && distP > 0) {
+          p.x += (dxp / distP) * 0.9;
+          p.y += (dyp / distP) * 0.9;
         }
 
         p.x += p.vx;
@@ -1073,17 +961,17 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 106, 0, 0.58)';
+        ctx.fillStyle = 'rgba(255, 106, 0, 0.42)';
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < 115) {
+          if (dist < 110) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(255, 106, 0, ${0.15 * (1 - dist / 115)})`;
+            ctx.strokeStyle = `rgba(255, 106, 0, ${0.11 * (1 - dist / 110)})`;
             ctx.stroke();
           }
         }
@@ -1093,14 +981,14 @@
         const sp = bursts[b];
         sp.x += sp.vx;
         sp.y += sp.vy;
-        sp.alpha -= 0.03;
+        sp.alpha -= 0.032;
         if (sp.alpha <= 0) {
           bursts.splice(b, 1);
           continue;
         }
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 149, 0, ${sp.alpha})`;
+        ctx.fillStyle = `rgba(255, 148, 26, ${sp.alpha})`;
         ctx.fill();
       }
 
@@ -1108,7 +996,7 @@
     }
     animate();
 
-    // 3. Save Contact (vCard Download)
+    // Save Contact (vCard Download)
     function saveVCard() {
       const vcard = [
         'BEGIN:VCARD',
@@ -1133,7 +1021,6 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('تم تحميل ملف جهة الاتصال ✅');
     }
   </script>
 </body>
