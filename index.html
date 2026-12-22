@@ -9,18 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #090807;
-      --card-surface: #150f0b;
-      --card-hover: #1f150e;
-      --border-subtle: rgba(255, 115, 0, 0.25);
-      --border-glow: rgba(255, 128, 16, 0.7);
-      --accent: #ff6a00;
-      --accent-bright: #ff8c24;
-      --accent-soft: rgba(255, 106, 0, 0.16);
-      --text-main: #f8f5f2;
-      --text-muted: #b7aca2;
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      --bg-base: #070605;
+      --bg-panel: rgba(20, 14, 10, 0.92);
+      --bg-panel-hover: rgba(30, 20, 14, 0.96);
+      --bg-field: rgba(11, 8, 6, 0.88);
+      --border-soft: rgba(255, 115, 0, 0.24);
+      --border-glow: rgba(255, 130, 18, 0.72);
+      --orange: #ff6a00;
+      --orange-bright: #ff8f26;
+      --orange-tint: rgba(255, 106, 0, 0.16);
+      --text-primary: #faf6f2;
+      --text-secondary: #bdb0a5;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
       --radius-sm: 10px;
     }
 
@@ -30,24 +32,23 @@
       padding: 0;
     }
 
-    html {
-      background-color: #090807;
-      color: #f8f5f2;
-      font-family: 'Cairo', Tahoma, Arial, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
+    html, body {
+      min-height: 100%;
       width: 100%;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(255, 106, 0, 0.16), transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(255, 120, 15, 0.11), transparent 45%),
-        #090807;
-      color: var(--text-main);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
       overflow-x: hidden;
       line-height: 1.6;
       opacity: 1 !important;
       visibility: visible !important;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255, 106, 0, 0.18), transparent 42%),
+        radial-gradient(circle at 18% 82%, rgba(255, 125, 15, 0.12), transparent 45%),
+        linear-gradient(160deg, #070605 0%, #120b07 52%, #070605 100%);
     }
 
     #particles-canvas {
@@ -59,116 +60,106 @@
       pointer-events: none;
     }
 
-    .audio-toggle {
+    .design-glyphs {
       position: fixed;
-      top: 16px;
-      left: 16px;
-      z-index: 30;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: #140e0a;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
     }
 
-    .audio-toggle.active {
-      border-color: var(--border-glow);
-      color: var(--accent-bright);
+    .glyph {
+      position: absolute;
+      color: rgba(255, 115, 0, 0.16);
+      animation: glyphFloat 10s ease-in-out infinite;
     }
 
-    .page-wrapper {
+    .glyph.g1 { top: 10%; right: 4%; width: 44px; animation-delay: 0s; }
+    .glyph.g2 { top: 12%; left: 5%; width: 46px; animation-delay: -2.5s; }
+    .glyph.g3 { bottom: 16%; left: 6%; width: 40px; animation-delay: -5s; }
+    .glyph.g4 { bottom: 14%; right: 6%; width: 42px; animation-delay: -7.5s; }
+
+    @keyframes glyphFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    /* التوزيع الرئيسي: متوازن على الشاشات الواسعة وعمود واحد منظم على الموبايل */
+    .layout-shell {
       position: relative;
-      z-index: 5;
+      z-index: 6;
       width: 100%;
-      max-width: 1200px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 28px 24px;
+      padding: 32px 28px 40px;
       display: grid;
-      grid-template-columns: minmax(300px, 370px) minmax(0, 1fr);
+      grid-template-columns: minmax(340px, 410px) minmax(0, 1fr);
       gap: 24px;
-      align-items: start;
+      align-items: stretch;
       opacity: 1 !important;
       visibility: visible !important;
     }
 
-    .profile-column {
+    .side-column {
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      background: var(--card-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .profile-header {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 20px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
     }
 
-    .profile-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .profile-name {
-      font-size: 1.7rem;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.25;
-    }
-
-    .profile-role {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--accent-bright);
-    }
-
-    .profile-company {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .avatar-box {
-      width: 88px;
-      height: 88px;
-      flex-shrink: 0;
-      border-radius: var(--radius-md);
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-lg);
       overflow: hidden;
       border: 2px solid rgba(255, 115, 0, 0.55);
-      background: #1b130e;
-      display: grid;
-      place-items: center;
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--accent-bright);
+      background: #17100c;
+      box-shadow: 0 0 26px rgba(255, 106, 0, 0.2);
     }
 
-    .avatar-box img {
+    #portrait-canvas {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
     }
 
-    .action-stack {
+    .identity-block {
+      text-align: right;
+    }
+
+    .identity-name {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .identity-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--orange-bright);
+      margin-bottom: 2px;
+    }
+
+    .identity-org {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .cta-group {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .btn-row {
+    .cta-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
@@ -180,163 +171,206 @@
       justify-content: center;
       gap: 8px;
       padding: 12px 16px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-md);
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
+      transition: all 0.2s ease;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+    .btn-orange {
+      background: linear-gradient(135deg, var(--orange), var(--orange-bright));
       color: #ffffff;
+      box-shadow: 0 6px 20px rgba(255, 106, 0, 0.35);
     }
 
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-main);
-      border-color: var(--border-subtle);
+    .btn-orange:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      border-color: var(--border-soft);
+    }
+
+    .btn-dark:hover {
+      background: var(--orange-tint);
+      border-color: var(--border-glow);
     }
 
     .btn-vcard {
       width: 100%;
       background: rgba(255, 106, 0, 0.1);
-      color: var(--text-main);
-      border-color: rgba(255, 115, 0, 0.35);
+      color: var(--text-primary);
+      border-color: rgba(255, 115, 0, 0.36);
     }
 
-    .content-column {
+    .btn-vcard:hover {
+      background: rgba(255, 106, 0, 0.18);
+      border-color: var(--border-glow);
+    }
+
+    .main-column {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      justify-content: space-between;
+      gap: 22px;
       min-width: 0;
     }
 
-    .panel {
-      background: var(--card-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 22px 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    .card-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
     }
 
-    .panel-title {
-      font-size: 1.02rem;
+    .box-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.05rem;
       font-weight: 800;
-      color: var(--accent-bright);
-      margin-bottom: 14px;
+      color: var(--orange-bright);
+      margin-bottom: 16px;
     }
 
-    .links-grid {
+    .social-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
 
-    .link-card {
+    .social-tile {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      background: #0e0a07;
+      padding: 15px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-field);
       border: 1px solid rgba(255, 115, 0, 0.18);
       text-decoration: none;
-      color: var(--text-main);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
       min-width: 0;
     }
 
-    .link-card:hover {
-      background: var(--card-hover);
+    .social-tile:hover {
+      background: var(--bg-panel-hover);
       border-color: var(--border-glow);
+      transform: translateY(-2px);
     }
 
-    .link-meta {
+    .tile-text {
       flex: 1;
       min-width: 0;
     }
 
-    .link-label {
-      font-size: 0.94rem;
+    .tile-title {
+      font-size: 0.96rem;
       font-weight: 700;
       color: #ffffff;
     }
 
-    .link-sub {
+    .tile-sub {
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .link-icon {
-      width: 36px;
-      height: 36px;
+    .tile-badge {
+      width: 38px;
+      height: 38px;
       flex-shrink: 0;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       display: grid;
       place-items: center;
-      background: var(--accent-soft);
-      color: var(--accent-bright);
+      background: var(--orange-tint);
+      color: var(--orange-bright);
+      border: 1px solid rgba(255, 115, 0, 0.25);
       font-weight: 800;
     }
 
-    .service-tags {
+    .tile-chevron {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .chips-wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .service-chip {
-      padding: 7px 14px;
+    .chip-btn {
+      padding: 7px 15px;
       border-radius: 999px;
       border: 1px solid rgba(255, 115, 0, 0.28);
       background: rgba(255, 255, 255, 0.03);
-      color: var(--text-main);
+      color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .service-chip.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+    .chip-btn:hover {
+      border-color: var(--border-glow);
+      background: rgba(255, 106, 0, 0.12);
+    }
+
+    .chip-btn.active {
+      background: linear-gradient(135deg, var(--orange), var(--orange-bright));
       color: #ffffff;
       border-color: transparent;
+      box-shadow: 0 4px 14px rgba(255, 106, 0, 0.35);
     }
 
-    .form-row {
+    .inputs-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
       margin-bottom: 12px;
     }
 
-    .input-field,
-    .textarea-field {
+    .field-input,
+    .field-textarea {
       width: 100%;
-      background: #0c0806;
+      background: var(--bg-field);
       border: 1px solid rgba(255, 115, 0, 0.24);
-      border-radius: var(--radius-sm);
-      padding: 11px 14px;
-      color: var(--text-main);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .textarea-field {
-      min-height: 80px;
+    .field-input:focus,
+    .field-textarea:focus {
+      border-color: var(--border-glow);
+      box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.15);
+    }
+
+    .field-textarea {
+      min-height: 88px;
       resize: vertical;
       margin-bottom: 14px;
     }
 
-    .form-actions {
+    .submit-row {
       display: grid;
       grid-template-columns: 1fr 1fr 1.35fr;
       gap: 12px;
@@ -344,37 +378,68 @@
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1c120c;
+      background: #1b110b;
       border: 1px solid var(--border-glow);
       color: #ffffff;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 700;
-      z-index: 60;
+      z-index: 80;
       display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
     .toast.show {
       display: block;
     }
 
-    @media (max-width: 960px) {
-      .page-wrapper {
+    @media (max-width: 1024px) {
+      .layout-shell {
         grid-template-columns: 1fr;
         max-width: 680px;
-        padding: 20px 16px 32px;
+        padding: 20px 18px 36px;
+        gap: 18px;
+      }
+
+      .side-column {
+        justify-content: flex-start;
+      }
+
+      .portrait-frame {
+        aspect-ratio: 16 / 10;
+        max-height: 290px;
       }
     }
 
-    @media (max-width: 600px) {
-      .links-grid,
-      .form-row,
-      .form-actions {
+    @media (max-width: 620px) {
+      .layout-shell {
+        padding: 16px 14px 32px;
+        gap: 16px;
+      }
+
+      .side-column,
+      .card-box {
+        padding: 18px;
+        border-radius: 18px;
+      }
+
+      .identity-name {
+        font-size: 1.55rem;
+      }
+
+      .social-grid,
+      .inputs-grid,
+      .submit-row {
         grid-template-columns: 1fr;
+      }
+
+      .btn {
+        padding: 11px 14px;
+        font-size: 0.9rem;
       }
     }
   </style>
@@ -382,93 +447,142 @@
 <body>
   <canvas id="particles-canvas"></canvas>
 
-  <button id="audioToggle" class="audio-toggle active" type="button">
-    <span id="audioIcon">🔊</span>
-    <span id="audioLabel">الصوت مفعل</span>
-  </button>
+  <div class="design-glyphs" aria-hidden="true">
+    <svg class="glyph g1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+      <path d="M2 2l7.586 7.586"></path>
+    </svg>
 
-  <main class="page-wrapper">
-    <aside class="profile-column">
-      <div class="profile-header">
-        <div class="profile-info">
-          <h1 class="profile-name">أحمد بلال</h1>
-          <p class="profile-role">مصمم جرافيك</p>
-          <p class="profile-company">Waves Printing</p>
-        </div>
-        <div class="avatar-box" id="avatarBox">
-          <img src="avatar.jpg" alt="أحمد بلال" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
-          <span>AB</span>
-        </div>
+    <svg class="glyph g2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+      <circle cx="11" cy="11" r="2"></circle>
+    </svg>
+
+    <svg class="glyph g3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"></path>
+      <path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"></path>
+    </svg>
+
+    <svg class="glyph g4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+      <polyline points="2 17 12 22 22 17"></polyline>
+      <polyline points="2 12 12 17 22 12"></polyline>
+    </svg>
+  </div>
+
+  <main class="layout-shell">
+    <aside class="side-column">
+      <div class="portrait-frame">
+        <canvas id="portrait-canvas" width="600" height="450" aria-label="أحمد بلال - مصمم جرافيك"></canvas>
       </div>
 
-      <div class="action-stack">
-        <div class="btn-row">
-          <a href="tel:01021699718" class="btn btn-primary" onclick="playClickTone()">📞 اتصال</a>
-          <a href="https://wa.me/201021699718" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" onclick="playClickTone()">💬 واتساب</a>
+      <div class="identity-block">
+        <h1 class="identity-name">أحمد بلال</h1>
+        <p class="identity-title">مصمم جرافيك</p>
+        <p class="identity-org">Waves Printing</p>
+      </div>
+
+      <div class="cta-group">
+        <div class="cta-pair">
+          <a href="tel:01021699718" class="btn btn-orange" onclick="playTapSound()">
+            <span>📞</span>
+            <span>اتصال</span>
+          </a>
+          <a href="https://wa.me/201021699718" target="_blank" rel="noopener noreferrer" class="btn btn-dark" onclick="playTapSound()">
+            <span>💬</span>
+            <span>واتساب</span>
+          </a>
         </div>
-        <button type="button" class="btn btn-vcard" onclick="downloadVCard()">📇 حفظ جهة الاتصال (vCard)</button>
+
+        <button type="button" class="btn btn-vcard" onclick="saveContactCard()">
+          <span>📇</span>
+          <span>حفظ جهة الاتصال (vCard)</span>
+        </button>
       </div>
     </aside>
 
-    <section class="content-column">
-      <div class="panel">
-        <h2 class="panel-title">🔗 روابط التواصل والموقع</h2>
-        <div class="links-grid">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="link-card" onclick="playClickTone()">
-            <div class="link-meta">
-              <div class="link-label">فيسبوك</div>
-              <div class="link-sub">Facebook</div>
+    <section class="main-column">
+      <div class="card-box">
+        <h2 class="box-heading">
+          <span>🔗</span>
+          <span>روابط التواصل والموقع</span>
+        </h2>
+
+        <div class="social-grid">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-tile" onclick="playTapSound()">
+            <div class="tile-text">
+              <div class="tile-title">فيسبوك</div>
+              <div class="tile-sub">Facebook</div>
             </div>
-            <div class="link-icon">f</div>
+            <div class="tile-badge">f</div>
+            <span class="tile-chevron">‹</span>
           </a>
 
-          <a href="mailto:Ahmefbelal2@gmail.com" class="link-card" onclick="playClickTone()">
-            <div class="link-meta">
-              <div class="link-label">البريد الإلكتروني</div>
-              <div class="link-sub">Ahmefbelal2@gmail.com</div>
+          <a href="mailto:Ahmefbelal2@gmail.com" class="social-tile" onclick="playTapSound()">
+            <div class="tile-text">
+              <div class="tile-title">البريد الإلكتروني</div>
+              <div class="tile-sub">Ahmefbelal2@gmail.com</div>
             </div>
-            <div class="link-icon">✉</div>
+            <div class="tile-badge">✉</div>
+            <span class="tile-chevron">‹</span>
           </a>
 
-          <a href="https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8" target="_blank" rel="noopener noreferrer" class="link-card" onclick="playClickTone()">
-            <div class="link-meta">
-              <div class="link-label">موقع Waves Printing</div>
-              <div class="link-sub">Google Maps</div>
+          <a href="https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8" target="_blank" rel="noopener noreferrer" class="social-tile" onclick="playTapSound()">
+            <div class="tile-text">
+              <div class="tile-title">موقع Waves Printing</div>
+              <div class="tile-sub">Google Maps</div>
             </div>
-            <div class="link-icon">📍</div>
+            <div class="tile-badge">📍</div>
+            <span class="tile-chevron">‹</span>
           </a>
 
-          <a href="https://instagram.com/ahmedhanybelal" target="_blank" rel="noopener noreferrer" class="link-card" onclick="playClickTone()">
-            <div class="link-meta">
-              <div class="link-label">إنستجرام</div>
-              <div class="link-sub">@ahmedhanybelal</div>
+          <a href="https://instagram.com/ahmedhanybelal" target="_blank" rel="noopener noreferrer" class="social-tile" onclick="playTapSound()">
+            <div class="tile-text">
+              <div class="tile-title">إنستجرام</div>
+              <div class="tile-sub">@ahmedhanybelal</div>
             </div>
-            <div class="link-icon">◎</div>
+            <div class="tile-badge">◎</div>
+            <span class="tile-chevron">‹</span>
           </a>
         </div>
       </div>
 
-      <div class="panel">
-        <h2 class="panel-title">☆ طلب الخدمات</h2>
-        <div class="service-tags" id="serviceTags">
-          <button type="button" class="service-chip active" data-service="هوية بصرية">هوية بصرية</button>
-          <button type="button" class="service-chip" data-service="عبوات وتغليف كرتون">عبوات وتغليف كرتون</button>
-          <button type="button" class="service-chip" data-service="مطبوعات تجارية">مطبوعات تجارية</button>
-          <button type="button" class="service-chip" data-service="سوشيال ميديا">سوشيال ميديا</button>
-          <button type="button" class="service-chip" data-service="كروت NFC رقمية">كروت NFC رقمية</button>
+      <div class="card-box">
+        <h2 class="box-heading">
+          <span>☆</span>
+          <span>طلب الخدمات</span>
+        </h2>
+
+        <div class="chips-wrap" id="serviceChips">
+          <button type="button" class="chip-btn active" data-service="هوية بصرية">هوية بصرية</button>
+          <button type="button" class="chip-btn" data-service="عبوات وتغليف كرتون">عبوات وتغليف كرتون</button>
+          <button type="button" class="chip-btn" data-service="مطبوعات تجارية">مطبوعات تجارية</button>
+          <button type="button" class="chip-btn" data-service="سوشيال ميديا">سوشيال ميديا</button>
+          <button type="button" class="chip-btn" data-service="كروت NFC رقمية">كروت NFC رقمية</button>
         </div>
 
-        <div class="form-row">
-          <input type="text" id="clientName" class="input-field" placeholder="اسمك أو اسم النشاط التجاري" />
-          <input type="tel" id="clientPhone" class="input-field" placeholder="رقم هاتف للتواصل (اختياري)" />
+        <div class="inputs-grid">
+          <input type="text" id="senderName" class="field-input" placeholder="اسمك أو اسم النشاط التجاري" />
+          <input type="tel" id="senderPhone" class="field-input" placeholder="رقم هاتف للتواصل (اختياري)" />
         </div>
 
-        <textarea id="serviceDetails" class="textarea-field" placeholder="تفاصيل التصميم أو المقاسات أو الكمية المطلوبة..."></textarea>
+        <textarea id="orderNotes" class="field-textarea" placeholder="تفاصيل التصميم أو المقاسات أو الكمية المطلوبة..."></textarea>
 
-        <div class="form-actions">
-          <button type="button" class="btn btn-secondary" onclick="copyOrderText()">📋 نسخ الطلب</button>
-          <button type="button" class="btn btn-secondary" onclick="sendViaEmail()">✉ إرسال بريد</button>
-          <button type="button" class="btn btn-primary" onclick="sendViaWhatsApp()">➤ إرسال واتساب</button>
+        <div class="submit-row">
+          <button type="button" class="btn btn-dark" onclick="copyOrderDetails()">
+            <span>📋</span>
+            <span>نسخ الطلب</span>
+          </button>
+          <button type="button" class="btn btn-dark" onclick="sendOrderEmail()">
+            <span>✉</span>
+            <span>إرسال بريد</span>
+          </button>
+          <button type="button" class="btn btn-orange" onclick="sendOrderWhatsApp()">
+            <span>➤</span>
+            <span>إرسال واتساب</span>
+          </button>
         </div>
       </div>
     </section>
@@ -477,11 +591,74 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    let audioCtx = null;
-    let soundEnabled = true;
-    let selectedService = 'هوية بصرية';
+    (function renderEmbeddedPortrait() {
+      try {
+        const pCanvas = document.getElementById('portrait-canvas');
+        if (!pCanvas) return;
+        const pCtx = pCanvas.getContext('2d');
+        const w = pCanvas.width;
+        const h = pCanvas.height;
 
-    function ensureAudioContext() {
+        const bgGrad = pCtx.createLinearGradient(0, 0, w, h);
+        bgGrad.addColorStop(0, '#2a1608');
+        bgGrad.addColorStop(0.55, '#150d08');
+        bgGrad.addColorStop(1, '#0b0806');
+        pCtx.fillStyle = bgGrad;
+        pCtx.fillRect(0, 0, w, h);
+
+        const glow = pCtx.createRadialGradient(w * 0.5, h * 0.42, 20, w * 0.5, h * 0.42, w * 0.45);
+        glow.addColorStop(0, 'rgba(255, 115, 0, 0.36)');
+        glow.addColorStop(1, 'rgba(255, 106, 0, 0)');
+        pCtx.fillStyle = glow;
+        pCtx.fillRect(0, 0, w, h);
+
+        pCtx.fillStyle = '#1b2845';
+        pCtx.beginPath();
+        pCtx.moveTo(w * 0.24, h);
+        pCtx.quadraticCurveTo(w * 0.28, h * 0.64, w * 0.5, h * 0.63);
+        pCtx.quadraticCurveTo(w * 0.72, h * 0.64, w * 0.76, h);
+        pCtx.closePath();
+        pCtx.fill();
+
+        pCtx.fillStyle = '#f3efe9';
+        pCtx.beginPath();
+        pCtx.moveTo(w * 0.42, h * 0.64);
+        pCtx.lineTo(w * 0.5, h * 0.88);
+        pCtx.lineTo(w * 0.58, h * 0.64);
+        pCtx.closePath();
+        pCtx.fill();
+
+        pCtx.fillStyle = '#d9a47c';
+        pCtx.fillRect(w * 0.455, h * 0.52, w * 0.09, h * 0.14);
+
+        pCtx.beginPath();
+        pCtx.ellipse(w * 0.5, h * 0.41, w * 0.125, h * 0.175, 0, 0, Math.PI * 2);
+        pCtx.fill();
+
+        pCtx.fillStyle = '#181310';
+        pCtx.beginPath();
+        pCtx.arc(w * 0.5, h * 0.34, w * 0.128, Math.PI, Math.PI * 2);
+        pCtx.fill();
+
+        pCtx.fillStyle = '#1d1410';
+        pCtx.beginPath();
+        pCtx.arc(w * 0.455, h * 0.4, 5, 0, Math.PI * 2);
+        pCtx.arc(w * 0.545, h * 0.4, 5, 0, Math.PI * 2);
+        pCtx.fill();
+
+        pCtx.strokeStyle = '#7c4732';
+        pCtx.lineWidth = 3.5;
+        pCtx.lineCap = 'round';
+        pCtx.beginPath();
+        pCtx.arc(w * 0.5, h * 0.46, w * 0.045, 0.2, Math.PI - 0.2);
+        pCtx.stroke();
+      } catch (e) {}
+    })();
+
+    let audioCtx = null;
+    let activeService = 'هوية بصرية';
+
+    function initAudio() {
       try {
         if (!audioCtx) {
           const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -493,41 +670,32 @@
       } catch (e) {}
     }
 
-    function playClickTone() {
-      if (!soundEnabled) return;
+    function playTapSound() {
       try {
-        ensureAudioContext();
+        initAudio();
         if (!audioCtx) return;
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(640, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(580, now);
+        osc.frequency.exponentialRampToValueAtTime(840, now + 0.09);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.03, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 0.1);
+        osc.stop(now + 0.11);
       } catch (e) {}
     }
 
-    document.getElementById('audioToggle').addEventListener('click', function () {
-      soundEnabled = !soundEnabled;
-      this.classList.toggle('active', soundEnabled);
-      document.getElementById('audioIcon').textContent = soundEnabled ? '🔊' : '🔇';
-      document.getElementById('audioLabel').textContent = soundEnabled ? 'الصوت مفعل' : 'الصوت مكتوم';
-      if (soundEnabled) playClickTone();
-    });
-
-    document.querySelectorAll('.service-chip').forEach((chip) => {
-      chip.addEventListener('click', function () {
-        document.querySelectorAll('.service-chip').forEach((c) => c.classList.remove('active'));
+    document.querySelectorAll('.chip-btn').forEach((btn) => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.chip-btn').forEach((b) => b.classList.remove('active'));
         this.classList.add('active');
-        selectedService = this.dataset.service;
-        playClickTone();
+        activeService = this.dataset.service;
+        playTapSound();
       });
     });
 
@@ -535,43 +703,43 @@
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.add('show');
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
-    function buildOrderSummary() {
-      const name = document.getElementById('clientName').value.trim();
-      const phone = document.getElementById('clientPhone').value.trim();
-      const details = document.getElementById('serviceDetails').value.trim();
-      const lines = ['مرحباً أستاذ أحمد بلال، أرغب في طلب خدمة:', '• الخدمة: ' + selectedService];
-      if (name) lines.push('• الاسم / النشاط: ' + name);
-      if (phone) lines.push('• رقم الهاتف: ' + phone);
-      if (details) lines.push('• التفاصيل: ' + details);
-      return lines.join('\n');
+    function getOrderMessage() {
+      const name = document.getElementById('senderName').value.trim();
+      const phone = document.getElementById('senderPhone').value.trim();
+      const notes = document.getElementById('orderNotes').value.trim();
+      const parts = ['مرحباً أستاذ أحمد بلال، أرغب في طلب خدمة:', '• الخدمة: ' + activeService];
+      if (name) parts.push('• الاسم / النشاط: ' + name);
+      if (phone) parts.push('• رقم الهاتف: ' + phone);
+      if (notes) parts.push('• التفاصيل: ' + notes);
+      return parts.join('\n');
     }
 
-    function sendViaWhatsApp() {
-      playClickTone();
-      window.open('https://wa.me/201021699718?text=' + encodeURIComponent(buildOrderSummary()), '_blank', 'noopener,noreferrer');
+    function sendOrderWhatsApp() {
+      playTapSound();
+      window.open('https://wa.me/201021699718?text=' + encodeURIComponent(getOrderMessage()), '_blank', 'noopener,noreferrer');
     }
 
-    function sendViaEmail() {
-      playClickTone();
+    function sendOrderEmail() {
+      playTapSound();
       window.location.href = 'mailto:Ahmefbelal2@gmail.com?subject=' +
-        encodeURIComponent('طلب خدمة تصميم - ' + selectedService) +
-        '&body=' + encodeURIComponent(buildOrderSummary());
+        encodeURIComponent('طلب خدمة تصميم - ' + activeService) +
+        '&body=' + encodeURIComponent(getOrderMessage());
     }
 
-    function copyOrderText() {
-      playClickTone();
-      const summary = buildOrderSummary();
+    function copyOrderDetails() {
+      playTapSound();
+      const text = getOrderMessage();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(summary).then(() => showToast('تم نسخ تفاصيل الطلب')).catch(() => showToast('تعذر النسخ'));
+        navigator.clipboard.writeText(text).then(() => showToast('تم نسخ تفاصيل الطلب')).catch(() => showToast('تعذر النسخ'));
       }
     }
 
-    function downloadVCard() {
-      playClickTone();
+    function saveContactCard() {
+      playTapSound();
       const vcard = [
         'BEGIN:VCARD',
         'VERSION:3.0',
@@ -597,35 +765,40 @@
     }
 
     try {
-      const canvas = document.getElementById('particles-canvas');
-      const ctx = canvas.getContext('2d');
-      let dots = [];
-      function setupDots() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        dots = Array.from({ length: 36 }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
+      const pCanvas = document.getElementById('particles-canvas');
+      const pCtx = pCanvas.getContext('2d');
+      let sparks = [];
+
+      function resizeSparks() {
+        pCanvas.width = window.innerWidth;
+        pCanvas.height = window.innerHeight;
+        const count = Math.min(45, Math.floor((pCanvas.width * pCanvas.height) / 28000));
+        sparks = Array.from({ length: Math.max(16, count) }, () => ({
+          x: Math.random() * pCanvas.width,
+          y: Math.random() * pCanvas.height,
           r: Math.random() * 2 + 0.8,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          a: Math.random() * 0.4 + 0.18
         }));
       }
-      function renderDots() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = 'rgba(255, 122, 16, 0.35)';
-        for (const d of dots) {
-          d.x = (d.x + d.vx + canvas.width) % canvas.width;
-          d.y = (d.y + d.vy + canvas.height) % canvas.height;
-          ctx.beginPath();
-          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-          ctx.fill();
+
+      function tickSparks() {
+        pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+        for (const s of sparks) {
+          s.x = (s.x + s.vx + pCanvas.width) % pCanvas.width;
+          s.y = (s.y + s.vy + pCanvas.height) % pCanvas.height;
+          pCtx.beginPath();
+          pCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          pCtx.fillStyle = `rgba(255, 125, 16, ${s.a})`;
+          pCtx.fill();
         }
-        requestAnimationFrame(renderDots);
+        requestAnimationFrame(tickSparks);
       }
-      window.addEventListener('resize', setupDots);
-      setupDots();
-      renderDots();
+
+      window.addEventListener('resize', resizeSparks);
+      resizeSparks();
+      tickSparks();
     } catch (e) {}
   </script>
 </body>
