@@ -236,60 +236,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Click Sound Toggle Button (Click SFX only - No Background Music) */
-    .sound-btn {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      background: var(--orange);
-      border: 1px solid rgba(255, 145, 0, 0.65);
-      color: #09090b;
-      padding: 6px 12px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 800;
-      font-family: 'Cairo', sans-serif;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 0 16px var(--orange-glow);
-      transition: all 0.25s ease;
-      z-index: 6;
-    }
-    .sound-btn:hover {
-      transform: translateY(-1px) scale(1.03);
-      box-shadow: 0 0 22px rgba(255, 106, 0, 0.65);
-    }
-    .sound-btn.muted {
-      background: rgba(255, 106, 0, 0.12);
-      border-color: rgba(255, 106, 0, 0.35);
-      color: var(--text);
-      font-weight: 600;
-      box-shadow: none;
-    }
-    .sound-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #09090b;
-      animation: pulseDot 1.6s ease-in-out infinite;
-    }
-    .sound-btn.muted .sound-dot {
-      background: var(--muted);
-      animation: none;
-    }
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.55; }
-    }
-
     /* Avatar with Glowing Rotating Ring */
     .avatar-wrap {
       position: relative;
       width: 120px;
       height: 120px;
-      margin: 14px auto 14px;
+      margin: 8px auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -419,11 +371,6 @@
     .company span {
       color: var(--text);
       font-weight: 700;
-    }
-
-    /* Desktop-only Studio Highlights Strip */
-    .desktop-highlights {
-      display: none;
     }
 
     /* Mode Switcher Tabs */
@@ -735,7 +682,7 @@
 
       .card {
         max-width: 860px;
-        padding: 36px 34px 26px;
+        padding: 34px 34px 26px;
         border-radius: 34px;
         text-align: right;
         display: grid;
@@ -761,32 +708,25 @@
         height: 20px;
       }
 
-      .sound-btn {
-        top: 18px;
-        left: 18px;
-        padding: 7px 14px;
-        font-size: 12.5px;
-      }
-
       .profile-col {
         grid-area: profile;
         text-align: center;
         background: var(--surface-elevated);
         border: 1px solid var(--glass-border);
         border-radius: 26px;
-        padding: 24px 18px 20px;
+        padding: 26px 18px 22px;
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
       }
 
       .avatar-wrap {
-        width: 132px;
-        height: 132px;
-        margin: 6px auto 14px;
+        width: 134px;
+        height: 134px;
+        margin: 4px auto 14px;
       }
 
       .avatar-inner {
-        width: 122px;
-        height: 122px;
+        width: 124px;
+        height: 124px;
         font-size: 42px;
       }
 
@@ -795,38 +735,7 @@
       }
 
       .company {
-        margin-bottom: 14px;
-      }
-
-      .desktop-highlights {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        margin-top: 10px;
-      }
-
-      .spec-box {
-        background: rgba(255, 106, 0, 0.08);
-        border: 1px solid rgba(255, 106, 0, 0.24);
-        border-radius: 14px;
-        padding: 9px 8px;
-        text-align: center;
-        transition: transform 0.2s ease, border-color 0.2s ease;
-      }
-      .spec-box:hover {
-        transform: translateY(-2px);
-        border-color: var(--orange);
-      }
-      .spec-val {
-        font-family: 'Outfit', sans-serif;
-        font-size: 13px;
-        font-weight: 800;
-        color: #ffbe8f;
-      }
-      .spec-lbl {
-        font-size: 11px;
-        color: var(--muted);
-        margin-top: 2px;
+        margin-bottom: 4px;
       }
 
       .interactive-col {
@@ -895,11 +804,6 @@
   <main class="card" id="tiltCard">
     <div class="spotlight" id="spotlight"></div>
 
-    <button class="sound-btn" id="soundToggle" type="button" onclick="toggleMute(event)" title="تشغيل أو كتم صوت النقر">
-      <span class="sound-dot"></span>
-      <span id="soundLabel">صوت النقر: مفعل</span>
-    </button>
-
     <!-- Left / Top Profile Column -->
     <section class="profile-col">
       <div class="avatar-wrap" onclick="triggerPhotoPicker()" title="اضغط لتجربة معاينة صورة شخصية">
@@ -916,17 +820,6 @@
 
       <div class="role-pill stagger-item stagger-2">✦ مصمم جرافيك • Graphic Designer</div>
       <div class="company stagger-item stagger-2">Works at <span>Waves Printing</span></div>
-
-      <div class="desktop-highlights stagger-item stagger-3">
-        <div class="spec-box">
-          <div class="spec-val">CMYK / 300 DPI</div>
-          <div class="spec-lbl">جاهزية الطباعة</div>
-        </div>
-        <div class="spec-box">
-          <div class="spec-val">BRAND & PACK</div>
-          <div class="spec-lbl">هوية وتغليف</div>
-        </div>
-      </div>
     </section>
 
     <!-- Right / Bottom Interactive Column -->
@@ -944,7 +837,7 @@
 
         <div class="actions stagger-item stagger-4">
           <div class="action-row">
-            <a class="action-btn" href="tel:+201021699718" onclick="playClick()">
+            <a class="action-btn" href="tel:+201021699718">
               <div class="btn-left">
                 <div class="icon-box">📞</div>
                 <div>
@@ -957,7 +850,7 @@
             <button class="copy-chip" type="button" title="نسخ الرقم" onclick="copyText('+201021699718', 'تم نسخ رقم الهاتف ✅')">نسخ</button>
           </div>
 
-          <a class="action-btn" href="https://wa.me/201021699718" target="_blank" rel="noopener" onclick="playClick()">
+          <a class="action-btn" href="https://wa.me/201021699718" target="_blank" rel="noopener">
             <div class="btn-left">
               <div class="icon-box">💬</div>
               <div>
@@ -969,7 +862,7 @@
           </a>
 
           <div class="action-row">
-            <a class="action-btn" href="mailto:Ahmefbelal2@gmail.com" onclick="playClick()">
+            <a class="action-btn" href="mailto:Ahmefbelal2@gmail.com">
               <div class="btn-left">
                 <div class="icon-box">✉️</div>
                 <div>
@@ -982,7 +875,7 @@
             <button class="copy-chip" type="button" title="نسخ البريد" onclick="copyText('Ahmefbelal2@gmail.com', 'تم نسخ البريد الإلكتروني ✅')">نسخ</button>
           </div>
 
-          <a class="action-btn" href="https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8" target="_blank" rel="noopener" onclick="playClick()">
+          <a class="action-btn" href="https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8" target="_blank" rel="noopener">
             <div class="btn-left">
               <div class="icon-box">📍</div>
               <div>
@@ -1030,7 +923,6 @@
 
     // Copy to Clipboard
     function copyText(val, msg) {
-      playClick();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(val).then(() => showToast(msg)).catch(() => fallbackCopy(val, msg));
       } else {
@@ -1050,27 +942,23 @@
     // Tabs & Services
     let selectedService = 'هوية بصرية';
     function switchTab(name, btn) {
-      playClick();
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
     }
     function selectService(el) {
-      playClick();
       document.querySelectorAll('#serviceTags .tag').forEach(t => t.classList.remove('selected'));
       el.classList.add('selected');
       selectedService = el.textContent.trim();
     }
     function sendServiceWhatsApp() {
-      playClick();
       const text = encodeURIComponent(`مرحباً أستاذ أحمد، أرغب في الاستفسار عن تصميم (${selectedService}) عبر Waves Printing.`);
       window.open(`https://wa.me/201021699718?text=${text}`, '_blank', 'noopener');
     }
 
     // Instant Photo Preview
     function triggerPhotoPicker() {
-      playClick();
       document.getElementById('photoInput').click();
     }
     function previewPhoto(e) {
@@ -1085,7 +973,7 @@
       reader.readAsDataURL(file);
     }
 
-    // 3D Card Tilt & Spotlight (Desktop / Pointer devices)
+    // 3D Card Tilt & Spotlight
     const card = document.getElementById('tiltCard');
     const spotlight = document.getElementById('spotlight');
     card.addEventListener('pointermove', (e) => {
@@ -1220,62 +1108,8 @@
     }
     animate();
 
-    // 3. Click Sound Effect Only (No Background Music)
-    let audioCtx = null;
-    let isMuted = false;
-
-    function ensureAudioCtx() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') {
-        return audioCtx.resume();
-      }
-      return Promise.resolve();
-    }
-
-    function updateMuteUI() {
-      const btn = document.getElementById('soundToggle');
-      const label = document.getElementById('soundLabel');
-      if (isMuted) {
-        btn.classList.add('muted');
-        label.textContent = 'صوت النقر: مكتوم';
-      } else {
-        btn.classList.remove('muted');
-        label.textContent = 'صوت النقر: مفعل';
-      }
-    }
-
-    function toggleMute(e) {
-      if (e) e.stopPropagation();
-      isMuted = !isMuted;
-      updateMuteUI();
-      if (!isMuted) {
-        playClick();
-      }
-    }
-
-    function playClick() {
-      if (isMuted) return;
-      ensureAudioCtx().then(() => {
-        if (!audioCtx || audioCtx.state !== 'running') return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(580, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.07);
-        gain.gain.setValueAtTime(0.085, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.08);
-      }).catch(() => {});
-    }
-
-    // 4. Save Contact (vCard Download)
+    // 3. Save Contact (vCard Download)
     function saveVCard() {
-      playClick();
       const vcard = [
         'BEGIN:VCARD',
         'VERSION:3.0',
