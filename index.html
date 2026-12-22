@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>أحمد بلال | Graphic Designer - Waves Printing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,14 +10,16 @@
   <style>
     :root {
       --bg: #070709;
-      --card-bg: rgba(16, 16, 20, 0.76);
+      --surface: rgba(16, 16, 21, 0.82);
+      --surface-elevated: rgba(24, 24, 31, 0.9);
       --orange: #ff6a00;
-      --orange-bright: #ff9100;
+      --orange-bright: #ff9500;
       --orange-glow: rgba(255, 106, 0, 0.45);
       --orange-soft: rgba(255, 106, 0, 0.14);
-      --text: #f5f5f7;
-      --muted: #9a9aa6;
-      --border: rgba(255, 106, 0, 0.25);
+      --text: #f6f6f8;
+      --muted: #9e9eab;
+      --border: rgba(255, 106, 0, 0.28);
+      --glass-border: rgba(255, 255, 255, 0.08);
     }
 
     * {
@@ -38,56 +40,57 @@
       padding: 20px 14px;
       overflow-x: hidden;
       position: relative;
-      perspective: 1100px;
+      perspective: 1200px;
     }
 
-    /* Animated Photoshop Grid Background */
+    /* Animated Grid Background */
     .bg-grid {
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255, 106, 0, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 106, 0, 0.06) 1px, transparent 1px);
-      background-size: 36px 36px;
-      animation: moveGrid 18s linear infinite;
+        linear-gradient(rgba(255, 106, 0, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 106, 0, 0.065) 1px, transparent 1px);
+      background-size: 38px 38px;
+      animation: moveGrid 20s linear infinite;
       z-index: 0;
       pointer-events: none;
+      mask-image: radial-gradient(circle at center, #000 45%, transparent 100%);
     }
 
     @keyframes moveGrid {
       0% { transform: translate(0, 0); }
-      100% { transform: translate(36px, 36px); }
+      100% { transform: translate(38px, 38px); }
     }
 
     /* Glowing Orbs */
     .orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.35;
+      filter: blur(85px);
+      opacity: 0.34;
       pointer-events: none;
       z-index: 0;
-      animation: floatOrb 12s ease-in-out infinite alternate;
+      animation: floatOrb 11s ease-in-out infinite alternate;
     }
     .orb-1 {
-      width: 280px;
-      height: 280px;
+      width: 300px;
+      height: 300px;
       background: #ff6a00;
-      top: -60px;
-      right: -60px;
+      top: -70px;
+      right: -70px;
     }
     .orb-2 {
-      width: 240px;
-      height: 240px;
-      background: #ff3c00;
-      bottom: -50px;
-      left: -50px;
+      width: 260px;
+      height: 260px;
+      background: #ff3b00;
+      bottom: -60px;
+      left: -60px;
       animation-delay: -5s;
     }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(30px, 25px) scale(1.15); }
+      100% { transform: translate(34px, 28px) scale(1.16); }
     }
 
     /* Interactive Particles Canvas */
@@ -112,57 +115,68 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(255, 106, 0, 0.35);
-      background: rgba(15, 15, 20, 0.65);
+      border: 1px solid rgba(255, 106, 0, 0.38);
+      background: rgba(15, 15, 20, 0.68);
       color: var(--orange);
       font-family: 'Outfit', sans-serif;
       font-weight: 800;
-      border-radius: 10px;
-      box-shadow: 0 0 18px rgba(255, 106, 0, 0.18);
+      border-radius: 11px;
+      box-shadow: 0 0 18px rgba(255, 106, 0, 0.2);
       backdrop-filter: blur(4px);
       animation: driftTool linear infinite;
-      opacity: 0.55;
+      opacity: 0.58;
     }
 
     @keyframes driftTool {
-      0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
-      10% { opacity: 0.55; }
-      90% { opacity: 0.55; }
-      100% { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+      0% { transform: translateY(106vh) rotate(0deg) scale(0.92); opacity: 0; }
+      12% { opacity: 0.58; }
+      50% { transform: translateY(45vh) rotate(180deg) scale(1.05); }
+      88% { opacity: 0.58; }
+      100% { transform: translateY(-16vh) rotate(360deg) scale(0.95); opacity: 0; }
     }
 
-    /* Main Card with 3D Tilt & Spotlight */
+    /* Main Card Container (Mobile First) */
     .card {
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 410px;
-      background: var(--card-bg);
+      max-width: 415px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 28px;
       padding: 28px 22px 22px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.72),
-        0 0 35px rgba(255, 106, 0, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        0 24px 60px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(255, 106, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
       text-align: center;
       overflow: hidden;
       transform-style: preserve-3d;
-      transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
-      animation: cardEnter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+      animation: cardEnter 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
+    .card:hover {
+      border-color: rgba(255, 106, 0, 0.48);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.82),
+        0 0 50px rgba(255, 106, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Corner Crop Marks */
     .card::before, .card::after {
       content: '';
       position: absolute;
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       border-color: var(--orange);
       border-style: solid;
-      opacity: 0.85;
+      opacity: 0.9;
       pointer-events: none;
+      transition: transform 0.35s ease, opacity 0.35s ease;
     }
     .card::before {
       top: 12px;
@@ -174,14 +188,22 @@
       left: 12px;
       border-width: 0 0 2px 2px;
     }
+    .card:hover::before {
+      transform: translate(-3px, 3px);
+      opacity: 1;
+    }
+    .card:hover::after {
+      transform: translate(3px, -3px);
+      opacity: 1;
+    }
 
     .spotlight {
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        260px circle at var(--mx, 50%) var(--my, 20%),
-        rgba(255, 106, 0, 0.16),
-        transparent 70%
+        300px circle at var(--mx, 50%) var(--my, 20%),
+        rgba(255, 106, 0, 0.18),
+        transparent 72%
       );
       pointer-events: none;
       z-index: 0;
@@ -194,17 +216,33 @@
     }
 
     @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      from { opacity: 0; transform: translateY(28px) scale(0.95); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Mute / Sound Toggle Button */
+    /* Staggered Item Reveal */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: itemReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .stagger-1 { animation-delay: 0.12s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.28s; }
+    .stagger-4 { animation-delay: 0.36s; }
+    .stagger-5 { animation-delay: 0.44s; }
+
+    @keyframes itemReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Click Sound Toggle Button (Click SFX only - No Background Music) */
     .sound-btn {
       position: absolute;
       top: 16px;
       left: 16px;
       background: var(--orange);
-      border: 1px solid rgba(255, 106, 0, 0.5);
+      border: 1px solid rgba(255, 145, 0, 0.65);
       color: #09090b;
       padding: 6px 12px;
       border-radius: 99px;
@@ -215,9 +253,13 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 0 15px var(--orange-glow);
+      box-shadow: 0 0 16px var(--orange-glow);
       transition: all 0.25s ease;
-      z-index: 5;
+      z-index: 6;
+    }
+    .sound-btn:hover {
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 0 22px rgba(255, 106, 0, 0.65);
     }
     .sound-btn.muted {
       background: rgba(255, 106, 0, 0.12);
@@ -231,7 +273,7 @@
       height: 7px;
       border-radius: 50%;
       background: #09090b;
-      animation: pulseDot 1.4s infinite;
+      animation: pulseDot 1.6s ease-in-out infinite;
     }
     .sound-btn.muted .sound-dot {
       background: var(--muted);
@@ -239,32 +281,39 @@
     }
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.5; }
+      50% { transform: scale(1.45); opacity: 0.55; }
     }
 
     /* Avatar with Glowing Rotating Ring */
     .avatar-wrap {
       position: relative;
-      width: 118px;
-      height: 118px;
-      margin: 16px auto 14px;
+      width: 120px;
+      height: 120px;
+      margin: 14px auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      animation: avatarFloat 4.5s ease-in-out infinite;
+    }
+
+    @keyframes avatarFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
 
     .avatar-ring {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, var(--orange), transparent 40%, #ff9900 70%, transparent 90%, var(--orange));
-      animation: spinRing 4s linear infinite;
-      box-shadow: 0 0 28px var(--orange-glow);
-      transition: transform 0.35s ease;
+      background: conic-gradient(from 0deg, var(--orange), transparent 38%, #ff9900 72%, transparent 90%, var(--orange));
+      animation: spinRing 4.2s linear infinite;
+      box-shadow: 0 0 30px var(--orange-glow);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
     .avatar-wrap:hover .avatar-ring {
-      animation-duration: 1.6s;
+      animation-duration: 1.5s;
+      box-shadow: 0 0 40px rgba(255, 106, 0, 0.72);
     }
 
     @keyframes spinRing {
@@ -273,20 +322,25 @@
 
     .avatar-inner {
       position: relative;
-      width: 108px;
-      height: 108px;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
-      background: #111115;
+      background: #111116;
       border: 3px solid #070709;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Outfit', sans-serif;
-      font-size: 36px;
+      font-size: 38px;
       font-weight: 800;
       color: var(--orange);
       text-shadow: 0 0 18px var(--orange-glow);
+      transition: transform 0.3s ease;
+    }
+
+    .avatar-wrap:hover .avatar-inner {
+      transform: scale(1.03);
     }
 
     .avatar-inner img {
@@ -299,16 +353,16 @@
       position: absolute;
       bottom: 2px;
       left: 2px;
-      background: #141419;
+      background: #14141a;
       border: 1px solid var(--orange);
       color: #ffb884;
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 99px;
       opacity: 0;
-      transform: translateY(4px);
-      transition: all 0.2s ease;
+      transform: translateY(5px);
+      transition: all 0.22s ease;
       pointer-events: none;
     }
     .avatar-wrap:hover .avatar-badge {
@@ -318,16 +372,19 @@
 
     /* Typography */
     h1 {
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 900;
       letter-spacing: 0.3px;
       margin-bottom: 2px;
+      background: linear-gradient(120deg, #ffffff 30%, #ffbe8f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .en-name {
       font-family: 'Outfit', sans-serif;
       font-size: 14px;
       font-weight: 600;
-      letter-spacing: 2px;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
       color: var(--orange);
       margin-bottom: 10px;
@@ -338,13 +395,19 @@
       align-items: center;
       gap: 6px;
       background: var(--orange-soft);
-      border: 1px solid rgba(255, 106, 0, 0.35);
+      border: 1px solid rgba(255, 106, 0, 0.38);
       color: #ffbe8f;
-      padding: 5px 14px;
+      padding: 5px 15px;
       border-radius: 99px;
       font-size: 13px;
       font-weight: 700;
       margin-bottom: 6px;
+      animation: pillPulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes pillPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); }
+      50% { box-shadow: 0 0 18px rgba(255, 106, 0, 0.24); }
     }
 
     .company {
@@ -358,15 +421,20 @@
       font-weight: 700;
     }
 
+    /* Desktop-only Studio Highlights Strip */
+    .desktop-highlights {
+      display: none;
+    }
+
     /* Mode Switcher Tabs */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
       padding: 4px;
-      border-radius: 14px;
+      border-radius: 15px;
       margin-bottom: 14px;
     }
 
@@ -378,36 +446,38 @@
       font-size: 13px;
       font-weight: 700;
       padding: 8px 10px;
-      border-radius: 10px;
+      border-radius: 11px;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: all 0.24s ease;
     }
 
     .tab-btn.active {
       background: var(--orange-soft);
-      color: #ffd0ad;
-      border: 1px solid rgba(255, 106, 0, 0.4);
-      box-shadow: 0 0 14px rgba(255, 106, 0, 0.15);
+      color: #ffd3b3;
+      border: 1px solid rgba(255, 106, 0, 0.45);
+      box-shadow: 0 0 16px rgba(255, 106, 0, 0.18);
     }
 
     .tab-panel {
       display: none;
-      animation: fadeTab 0.25s ease;
+      animation: fadeTab 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .tab-panel.active {
       display: block;
     }
     @keyframes fadeTab {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Save Contact Primary Button */
+    /* Save Contact Primary Button with Shimmer */
     .save-btn {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       border: none;
       border-radius: 16px;
-      padding: 13px;
+      padding: 13px 16px;
       background: linear-gradient(135deg, var(--orange), var(--orange-bright));
       color: #09090b;
       font-family: 'Cairo', sans-serif;
@@ -418,14 +488,32 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 25px rgba(255, 106, 0, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 26px rgba(255, 106, 0, 0.38);
+      transition: transform 0.22s ease, box-shadow 0.25s ease;
       margin-bottom: 14px;
+    }
+
+    .save-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: skewX(-22deg);
+      animation: btnShimmer 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes btnShimmer {
+      0%, 72% { left: -120%; }
+      100% { left: 160%; }
     }
 
     .save-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(255, 106, 0, 0.55);
+      box-shadow: 0 15px 34px rgba(255, 106, 0, 0.58);
     }
     .save-btn:active {
       transform: scale(0.97);
@@ -455,14 +543,23 @@
       border-radius: 16px;
       padding: 11px 14px;
       color: var(--text);
-      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: all 0.24s cubic-bezier(0.2, 0.85, 0.25, 1);
     }
 
     .action-btn:hover {
-      background: rgba(255, 106, 0, 0.12);
+      background: rgba(255, 106, 0, 0.13);
       border-color: var(--orange);
-      transform: translateX(-3px);
-      box-shadow: 0 6px 20px rgba(255, 106, 0, 0.18);
+      transform: translateX(-4px);
+      box-shadow: 0 8px 24px rgba(255, 106, 0, 0.2);
+    }
+
+    .action-btn:hover .icon-box {
+      transform: scale(1.08) rotate(-4deg);
+      box-shadow: 0 0 14px rgba(255, 106, 0, 0.35);
+    }
+
+    .action-btn:hover .arrow {
+      transform: translateX(-4px);
     }
 
     .action-btn:active {
@@ -470,12 +567,13 @@
     }
 
     .copy-chip {
-      width: 44px;
-      border-radius: 14px;
+      width: 46px;
+      border-radius: 15px;
       border: 1px solid rgba(255, 255, 255, 0.09);
       background: rgba(255, 255, 255, 0.03);
-      color: #ffb682;
-      font-size: 13px;
+      color: #ffb884;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -488,6 +586,7 @@
       border-color: var(--orange);
       background: var(--orange-soft);
       color: #fff;
+      transform: translateY(-1px);
     }
 
     .btn-left {
@@ -502,19 +601,20 @@
       height: 38px;
       border-radius: 12px;
       background: var(--orange-soft);
-      border: 1px solid rgba(255, 106, 0, 0.3);
+      border: 1px solid rgba(255, 106, 0, 0.32);
       color: var(--orange);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 17px;
       flex-shrink: 0;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
     }
 
     .btn-title {
       font-size: 14px;
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.25;
     }
     .btn-sub {
       font-family: 'Outfit', sans-serif;
@@ -528,6 +628,7 @@
       color: var(--orange);
       font-size: 16px;
       font-weight: bold;
+      transition: transform 0.22s ease;
     }
 
     /* Services / Studio Tab */
@@ -536,27 +637,27 @@
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 18px;
-      padding: 14px;
+      padding: 15px;
     }
     .services-title {
       font-size: 13px;
       font-weight: 800;
       color: #ffbe8f;
-      margin-bottom: 10px;
+      margin-bottom: 11px;
     }
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
     .tag {
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 99px;
       background: var(--orange-soft);
-      border: 1px solid rgba(255, 106, 0, 0.3);
+      border: 1px solid rgba(255, 106, 0, 0.32);
       color: var(--text);
       cursor: pointer;
       transition: all 0.2s ease;
@@ -565,23 +666,26 @@
       background: var(--orange);
       color: #09090b;
       border-color: var(--orange);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(255, 106, 0, 0.3);
     }
     .quick-brief-btn {
       width: 100%;
-      border: 1px solid rgba(255, 106, 0, 0.45);
-      background: rgba(255, 106, 0, 0.14);
-      color: #ffd2b3;
+      border: 1px solid rgba(255, 106, 0, 0.48);
+      background: rgba(255, 106, 0, 0.16);
+      color: #ffd4b5;
       font-family: 'Cairo', sans-serif;
       font-size: 13px;
       font-weight: 800;
-      padding: 10px;
-      border-radius: 12px;
+      padding: 11px;
+      border-radius: 13px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
     }
     .quick-brief-btn:hover {
       background: var(--orange);
       color: #09090b;
+      box-shadow: 0 8px 22px rgba(255, 106, 0, 0.38);
     }
 
     /* Footer */
@@ -589,7 +693,7 @@
       margin-top: 16px;
       font-family: 'Outfit', sans-serif;
       font-size: 11px;
-      color: #6b6b78;
+      color: #727280;
       letter-spacing: 1px;
     }
     .footer span {
@@ -601,25 +705,180 @@
       position: fixed;
       bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: var(--orange);
-      color: #000;
+      transform: translateX(-50%) translateY(85px);
+      background: linear-gradient(135deg, var(--orange), var(--orange-bright));
+      color: #09090b;
       font-weight: 800;
       font-size: 13px;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 99px;
       z-index: 100;
-      box-shadow: 0 10px 25px rgba(255, 106, 0, 0.45);
-      transition: transform 0.3s ease;
+      box-shadow: 0 12px 28px rgba(255, 106, 0, 0.48);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
       white-space: nowrap;
     }
     .toast.show {
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Hidden photo input for instant preview */
     #photoInput {
       display: none;
+    }
+
+    /* ==========================================================
+       DESKTOP LAYOUT (900px and above) - Distinct Wide Studio Card
+       ========================================================== */
+    @media (min-width: 900px) {
+      body {
+        padding: 36px 28px;
+      }
+
+      .card {
+        max-width: 860px;
+        padding: 36px 34px 26px;
+        border-radius: 34px;
+        text-align: right;
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        grid-template-areas:
+          "profile panel"
+          "footer footer";
+        column-gap: 32px;
+        row-gap: 18px;
+        align-items: center;
+      }
+
+      .card::before {
+        top: 16px;
+        right: 16px;
+        width: 20px;
+        height: 20px;
+      }
+      .card::after {
+        bottom: 16px;
+        left: 16px;
+        width: 20px;
+        height: 20px;
+      }
+
+      .sound-btn {
+        top: 18px;
+        left: 18px;
+        padding: 7px 14px;
+        font-size: 12.5px;
+      }
+
+      .profile-col {
+        grid-area: profile;
+        text-align: center;
+        background: var(--surface-elevated);
+        border: 1px solid var(--glass-border);
+        border-radius: 26px;
+        padding: 24px 18px 20px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+
+      .avatar-wrap {
+        width: 132px;
+        height: 132px;
+        margin: 6px auto 14px;
+      }
+
+      .avatar-inner {
+        width: 122px;
+        height: 122px;
+        font-size: 42px;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      .company {
+        margin-bottom: 14px;
+      }
+
+      .desktop-highlights {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .spec-box {
+        background: rgba(255, 106, 0, 0.08);
+        border: 1px solid rgba(255, 106, 0, 0.24);
+        border-radius: 14px;
+        padding: 9px 8px;
+        text-align: center;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+      .spec-box:hover {
+        transform: translateY(-2px);
+        border-color: var(--orange);
+      }
+      .spec-val {
+        font-family: 'Outfit', sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        color: #ffbe8f;
+      }
+      .spec-lbl {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .interactive-col {
+        grid-area: panel;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .tabs {
+        margin-bottom: 16px;
+      }
+
+      .save-btn {
+        padding: 14px 18px;
+        font-size: 15.5px;
+        margin-bottom: 16px;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 11px;
+      }
+
+      .action-btn {
+        padding: 13px 14px;
+      }
+
+      .btn-sub {
+        font-size: 11.5px;
+      }
+
+      .services-box {
+        padding: 18px;
+      }
+
+      .footer {
+        grid-area: footer;
+        margin-top: 4px;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding-top: 14px;
+        font-size: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -636,107 +895,124 @@
   <main class="card" id="tiltCard">
     <div class="spotlight" id="spotlight"></div>
 
-    <button class="sound-btn" id="soundToggle" type="button" onclick="toggleMute(event)">
+    <button class="sound-btn" id="soundToggle" type="button" onclick="toggleMute(event)" title="تشغيل أو كتم صوت النقر">
       <span class="sound-dot"></span>
-      <span id="soundLabel">كتم الصوت</span>
+      <span id="soundLabel">صوت النقر: مفعل</span>
     </button>
 
-    <div class="avatar-wrap" onclick="triggerPhotoPicker()" title="اضغط لتجربة معاينة صورة شخصية">
-      <div class="avatar-ring"></div>
-      <div class="avatar-inner" id="avatarInner">
-        <span id="avatarInitials">AB</span>
+    <!-- Left / Top Profile Column -->
+    <section class="profile-col">
+      <div class="avatar-wrap" onclick="triggerPhotoPicker()" title="اضغط لتجربة معاينة صورة شخصية">
+        <div class="avatar-ring"></div>
+        <div class="avatar-inner" id="avatarInner">
+          <span id="avatarInitials">AB</span>
+        </div>
+        <span class="avatar-badge">معاينة صورة</span>
       </div>
-      <span class="avatar-badge">معاينة صورة</span>
-    </div>
-    <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)" />
+      <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)" />
 
-    <h1>أحمد بلال</h1>
-    <div class="en-name">Ahmed Belal</div>
+      <h1 class="stagger-item stagger-1">أحمد بلال</h1>
+      <div class="en-name stagger-item stagger-1">Ahmed Belal</div>
 
-    <div class="role-pill">✦ مصمم جرافيك • Graphic Designer</div>
-    <div class="company">Works at <span>Waves Printing</span></div>
+      <div class="role-pill stagger-item stagger-2">✦ مصمم جرافيك • Graphic Designer</div>
+      <div class="company stagger-item stagger-2">Works at <span>Waves Printing</span></div>
 
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" type="button" onclick="switchTab('contact', this)">التواصل السريع</button>
-      <button class="tab-btn" type="button" onclick="switchTab('services', this)">الخدمات والطباعة</button>
-    </div>
-
-    <div class="tab-panel active" id="tab-contact">
-      <button class="save-btn" type="button" onclick="saveVCard()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-        حفظ جهة الاتصال (Save Contact)
-      </button>
-
-      <div class="actions">
-        <div class="action-row">
-          <a class="action-btn" href="tel:+201021699718" onclick="playClick()">
-            <div class="btn-left">
-              <div class="icon-box">📞</div>
-              <div>
-                <div class="btn-title">اتصال مباشر</div>
-                <div class="btn-sub">01021699718</div>
-              </div>
-            </div>
-            <span class="arrow">←</span>
-          </a>
-          <button class="copy-chip" type="button" title="نسخ الرقم" onclick="copyText('+201021699718', 'تم نسخ رقم الهاتف ✅')">نسخ</button>
+      <div class="desktop-highlights stagger-item stagger-3">
+        <div class="spec-box">
+          <div class="spec-val">CMYK / 300 DPI</div>
+          <div class="spec-lbl">جاهزية الطباعة</div>
         </div>
-
-        <a class="action-btn" href="https://wa.me/201021699718" target="_blank" rel="noopener" onclick="playClick()">
-          <div class="btn-left">
-            <div class="icon-box">💬</div>
-            <div>
-              <div class="btn-title">واتساب</div>
-              <div class="btn-sub">Chat on WhatsApp</div>
-            </div>
-          </div>
-          <span class="arrow">←</span>
-        </a>
-
-        <div class="action-row">
-          <a class="action-btn" href="mailto:Ahmefbelal2@gmail.com" onclick="playClick()">
-            <div class="btn-left">
-              <div class="icon-box">✉️</div>
-              <div>
-                <div class="btn-title">البريد الإلكتروني</div>
-                <div class="btn-sub">Ahmefbelal2@gmail.com</div>
-              </div>
-            </div>
-            <span class="arrow">←</span>
-          </a>
-          <button class="copy-chip" type="button" title="نسخ البريد" onclick="copyText('Ahmefbelal2@gmail.com', 'تم نسخ البريد الإلكتروني ✅')">نسخ</button>
+        <div class="spec-box">
+          <div class="spec-val">BRAND & PACK</div>
+          <div class="spec-lbl">هوية وتغليف</div>
         </div>
-
-        <a class="action-btn" href="https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8" target="_blank" rel="noopener" onclick="playClick()">
-          <div class="btn-left">
-            <div class="icon-box">📍</div>
-            <div>
-              <div class="btn-title">موقع العمل</div>
-              <div class="btn-sub">Waves Printing</div>
-            </div>
-          </div>
-          <span class="arrow">←</span>
-        </a>
       </div>
-    </div>
+    </section>
 
-    <div class="tab-panel" id="tab-services">
-      <div class="services-box">
-        <div class="services-title">اختر نوع التصميم المطلوب لإرسال طلب سريع عبر واتساب:</div>
-        <div class="tags" id="serviceTags">
-          <span class="tag selected" onclick="selectService(this)">هوية بصرية</span>
-          <span class="tag" onclick="selectService(this)">مطبوعات وتغليف</span>
-          <span class="tag" onclick="selectService(this)">سوشيال ميديا</span>
-          <span class="tag" onclick="selectService(this)">بنرات ولوحات</span>
-          <span class="tag" onclick="selectService(this)">بروفات طباعة CMYK</span>
-        </div>
-        <button class="quick-brief-btn" type="button" onclick="sendServiceWhatsApp()">
-          💬 إرسال طلب تصميم عبر واتساب
+    <!-- Right / Bottom Interactive Column -->
+    <section class="interactive-col">
+      <div class="tabs stagger-item stagger-2" role="tablist">
+        <button class="tab-btn active" type="button" onclick="switchTab('contact', this)">التواصل السريع</button>
+        <button class="tab-btn" type="button" onclick="switchTab('services', this)">الخدمات والطباعة</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-contact">
+        <button class="save-btn stagger-item stagger-3" type="button" onclick="saveVCard()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          حفظ جهة الاتصال (Save Contact)
         </button>
-      </div>
-    </div>
 
-    <div class="footer">NFC DIGITAL CARD • <span>DESIGNED BY AHMED BELAL</span></div>
+        <div class="actions stagger-item stagger-4">
+          <div class="action-row">
+            <a class="action-btn" href="tel:+201021699718" onclick="playClick()">
+              <div class="btn-left">
+                <div class="icon-box">📞</div>
+                <div>
+                  <div class="btn-title">اتصال مباشر</div>
+                  <div class="btn-sub">01021699718</div>
+                </div>
+              </div>
+              <span class="arrow">←</span>
+            </a>
+            <button class="copy-chip" type="button" title="نسخ الرقم" onclick="copyText('+201021699718', 'تم نسخ رقم الهاتف ✅')">نسخ</button>
+          </div>
+
+          <a class="action-btn" href="https://wa.me/201021699718" target="_blank" rel="noopener" onclick="playClick()">
+            <div class="btn-left">
+              <div class="icon-box">💬</div>
+              <div>
+                <div class="btn-title">واتساب</div>
+                <div class="btn-sub">Chat on WhatsApp</div>
+              </div>
+            </div>
+            <span class="arrow">←</span>
+          </a>
+
+          <div class="action-row">
+            <a class="action-btn" href="mailto:Ahmefbelal2@gmail.com" onclick="playClick()">
+              <div class="btn-left">
+                <div class="icon-box">✉️</div>
+                <div>
+                  <div class="btn-title">البريد الإلكتروني</div>
+                  <div class="btn-sub">Ahmefbelal2@gmail.com</div>
+                </div>
+              </div>
+              <span class="arrow">←</span>
+            </a>
+            <button class="copy-chip" type="button" title="نسخ البريد" onclick="copyText('Ahmefbelal2@gmail.com', 'تم نسخ البريد الإلكتروني ✅')">نسخ</button>
+          </div>
+
+          <a class="action-btn" href="https://maps.app.goo.gl/Qv69CuTNwuQJrFAU8" target="_blank" rel="noopener" onclick="playClick()">
+            <div class="btn-left">
+              <div class="icon-box">📍</div>
+              <div>
+                <div class="btn-title">موقع العمل</div>
+                <div class="btn-sub">Waves Printing</div>
+              </div>
+            </div>
+            <span class="arrow">←</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-services">
+        <div class="services-box">
+          <div class="services-title">اختر نوع التصميم المطلوب لإرسال طلب سريع عبر واتساب:</div>
+          <div class="tags" id="serviceTags">
+            <span class="tag selected" onclick="selectService(this)">هوية بصرية</span>
+            <span class="tag" onclick="selectService(this)">مطبوعات وتغليف</span>
+            <span class="tag" onclick="selectService(this)">سوشيال ميديا</span>
+            <span class="tag" onclick="selectService(this)">بنرات ولوحات</span>
+            <span class="tag" onclick="selectService(this)">بروفات طباعة CMYK</span>
+          </div>
+          <button class="quick-brief-btn" type="button" onclick="sendServiceWhatsApp()">
+            💬 إرسال طلب تصميم عبر واتساب
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer stagger-item stagger-5">NFC DIGITAL CARD • <span>DESIGNED BY AHMED BELAL</span></div>
   </main>
 
   <div class="toast" id="toast">تم تجهيز ملف جهة الاتصال ✅</div>
@@ -809,7 +1085,7 @@
       reader.readAsDataURL(file);
     }
 
-    // 3D Card Tilt & Spotlight
+    // 3D Card Tilt & Spotlight (Desktop / Pointer devices)
     const card = document.getElementById('tiltCard');
     const spotlight = document.getElementById('spotlight');
     card.addEventListener('pointermove', (e) => {
@@ -817,8 +1093,9 @@
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      const rx = ((y / rect.height) - 0.5) * -10;
-      const ry = ((x / rect.width) - 0.5) * 10;
+      const tiltStrength = window.innerWidth >= 900 ? 6 : 9;
+      const rx = ((y / rect.height) - 0.5) * -tiltStrength;
+      const ry = ((x / rect.width) - 0.5) * tiltStrength;
       card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
       spotlight.style.setProperty('--mx', `${x}px`);
       spotlight.style.setProperty('--my', `${y}px`);
@@ -830,7 +1107,8 @@
     // 1. Floating Design Tool Chips
     const tools = ['Ai', 'T', '✎', '⌘', '⬚', '◈', '⊞', '✂', 'CMYK', 'RGB', '300dpi', '✦'];
     const container = document.getElementById('floatingTools');
-    for (let i = 0; i < 15; i++) {
+    const chipCount = window.innerWidth >= 900 ? 18 : 12;
+    for (let i = 0; i < chipCount; i++) {
       const el = document.createElement('div');
       el.className = 'tool-chip';
       const size = Math.random() * 24 + 34;
@@ -865,19 +1143,20 @@
     window.addEventListener('pointerdown', (e) => {
       for (let k = 0; k < 10; k++) {
         const angle = (Math.PI * 2 * k) / 10 + Math.random() * 0.3;
-        const speed = Math.random() * 2.6 + 1.2;
+        const speed = Math.random() * 2.8 + 1.2;
         bursts.push({
           x: e.clientX,
           y: e.clientY,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          alpha: 0.9,
+          alpha: 0.92,
           r: Math.random() * 2.4 + 1.2
         });
       }
     });
 
-    for (let i = 0; i < 38; i++) {
+    const pCount = window.innerWidth >= 900 ? 52 : 32;
+    for (let i = 0; i < pCount; i++) {
       particles.push({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -894,9 +1173,9 @@
         const dxp = p.x - pointer.x;
         const dyp = p.y - pointer.y;
         const distP = Math.hypot(dxp, dyp);
-        if (distP < 95 && distP > 0) {
-          p.x += (dxp / distP) * 1.1;
-          p.y += (dyp / distP) * 1.1;
+        if (distP < 100 && distP > 0) {
+          p.x += (dxp / distP) * 1.15;
+          p.y += (dyp / distP) * 1.15;
         }
 
         p.x += p.vx;
@@ -906,17 +1185,17 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 106, 0, 0.55)';
+        ctx.fillStyle = 'rgba(255, 106, 0, 0.58)';
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < 110) {
+          if (dist < 115) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(255, 106, 0, ${0.14 * (1 - dist / 110)})`;
+            ctx.strokeStyle = `rgba(255, 106, 0, ${0.15 * (1 - dist / 115)})`;
             ctx.stroke();
           }
         }
@@ -933,7 +1212,7 @@
         }
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 145, 0, ${sp.alpha})`;
+        ctx.fillStyle = `rgba(255, 149, 0, ${sp.alpha})`;
         ctx.fill();
       }
 
@@ -941,14 +1220,11 @@
     }
     animate();
 
-    // 3. Sleek Autoplay Ambient Sound + Mute Button
+    // 3. Click Sound Effect Only (No Background Music)
     let audioCtx = null;
     let isMuted = false;
-    let ambientStarted = false;
-    let masterGain = null;
-    let pulseTimer = null;
 
-    function createSleekAmbient() {
+    function ensureAudioCtx() {
       if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
@@ -958,71 +1234,15 @@
       return Promise.resolve();
     }
 
-    function startAmbientSound() {
-      if (ambientStarted || isMuted) return;
-      createSleekAmbient().then(() => {
-        if (!audioCtx || audioCtx.state !== 'running' || ambientStarted || isMuted) return;
-
-        masterGain = audioCtx.createGain();
-        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        masterGain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 1.4);
-        masterGain.connect(audioCtx.destination);
-
-        const padFreqs = [87.31, 130.81, 174.61, 220.00, 261.63];
-        padFreqs.forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          const subGain = audioCtx.createGain();
-          const filter = audioCtx.createBiquadFilter();
-
-          osc.type = i === 0 ? 'sine' : 'triangle';
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          osc.detune.setValueAtTime((i - 2) * 4.5, audioCtx.currentTime);
-
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(520, audioCtx.currentTime);
-
-          subGain.gain.setValueAtTime(i === 0 ? 0.45 : 0.16, audioCtx.currentTime);
-
-          osc.connect(filter);
-          filter.connect(subGain);
-          subGain.connect(masterGain);
-          osc.start();
-        });
-
-        pulseTimer = setInterval(() => {
-          if (!audioCtx || audioCtx.state !== 'running' || isMuted || !masterGain) return;
-          const chime = audioCtx.createOscillator();
-          const chimeGain = audioCtx.createGain();
-          const notes = [440, 523.25, 659.25, 587.33];
-          const note = notes[Math.floor(Math.random() * notes.length)];
-
-          chime.type = 'sine';
-          chime.frequency.setValueAtTime(note, audioCtx.currentTime);
-
-          chimeGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-          chimeGain.gain.exponentialRampToValueAtTime(0.018, audioCtx.currentTime + 0.15);
-          chimeGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
-
-          chime.connect(chimeGain);
-          chimeGain.connect(masterGain);
-          chime.start();
-          chime.stop(audioCtx.currentTime + 1.45);
-        }, 3200);
-
-        ambientStarted = true;
-        updateMuteUI();
-      }).catch(() => {});
-    }
-
     function updateMuteUI() {
       const btn = document.getElementById('soundToggle');
       const label = document.getElementById('soundLabel');
       if (isMuted) {
         btn.classList.add('muted');
-        label.textContent = 'تشغيل الصوت';
+        label.textContent = 'صوت النقر: مكتوم';
       } else {
         btn.classList.remove('muted');
-        label.textContent = 'كتم الصوت';
+        label.textContent = 'صوت النقر: مفعل';
       }
     }
 
@@ -1030,56 +1250,28 @@
       if (e) e.stopPropagation();
       isMuted = !isMuted;
       updateMuteUI();
-
-      if (isMuted) {
-        if (masterGain && audioCtx) {
-          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-          masterGain.gain.setValueAtTime(masterGain.gain.value || 0.01, audioCtx.currentTime);
-          masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
-        }
-      } else {
-        if (!ambientStarted) {
-          startAmbientSound();
-        } else if (masterGain && audioCtx) {
-          createSleekAmbient().then(() => {
-            masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-            masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-            masterGain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.6);
-          });
-        }
+      if (!isMuted) {
         playClick();
       }
     }
 
     function playClick() {
       if (isMuted) return;
-      createSleekAmbient().then(() => {
+      ensureAudioCtx().then(() => {
         if (!audioCtx || audioCtx.state !== 'running') return;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(560, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(210, audioCtx.currentTime + 0.075);
-        gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.085);
+        osc.frequency.setValueAtTime(580, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.07);
+        gain.gain.setValueAtTime(0.085, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.085);
+        osc.stop(audioCtx.currentTime + 0.08);
       }).catch(() => {});
     }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      startAmbientSound();
-    });
-
-    const unlockOnInteraction = () => {
-      if (!isMuted) {
-        startAmbientSound();
-      }
-    };
-    window.addEventListener('pointerdown', unlockOnInteraction, { once: true });
-    window.addEventListener('keydown', unlockOnInteraction, { once: true });
 
     // 4. Save Contact (vCard Download)
     function saveVCard() {
@@ -1107,8 +1299,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-
-      showToast('تم تجهيز ملف جهة الاتصال ✅');
+      showToast('تم تحميل ملف جهة الاتصال ✅');
     }
   </script>
 </body>
